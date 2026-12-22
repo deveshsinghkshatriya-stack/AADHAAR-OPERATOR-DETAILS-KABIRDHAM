@@ -62,6 +62,7 @@ table.pt{width:100%;border-collapse:collapse;font-size:13px}.pt td,.pt th{paddin
 .cbp .cbs{width:calc(100% - 12px);margin:6px;padding:7px 10px;border:1px solid var(--bd);border-radius:6px;font-size:14px;font-family:inherit}
 .cbl{max-height:230px;overflow:auto}.cbl div{padding:8px 10px;font-size:13px;cursor:pointer;border-top:1px solid #eef1f5;word-break:break-all}.cbl div:hover,.cbl div.on{background:#e8f1fc}
 .mr{display:flex;gap:8px;align-items:center;padding:8px 0;border-top:1px solid var(--bd)}.mr:first-child{border-top:0}.mr .ml{flex:1;font-weight:600;font-size:14px}.mr input{flex:1}.mr button{white-space:nowrap}.mdel span{flex:1;color:var(--bad);font-weight:600;font-size:13px}
+tr.row.expired td,tr.row.expired:hover td{background:#f8b4b4;color:#5c0000}
 </style></head><body>
 <header><h1>AADHAAR OPERATOR IN HOUSE KIT DETAILS</h1><p>District e-Governance Society, Kabirdham — Kit Details</p></header>
 <div class="bar">
@@ -211,6 +212,17 @@ function persist(){try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){a
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function fixCase(){let ch=0;SCH.forEach(f=>{if(!f.nc||!f.o)return;const m={};f.o.forEach(x=>{m[String(x).toUpperCase()]=x});
  data.forEach(o=>{const v=o[f.k];if(v){const t=m[String(v).toUpperCase()];if(t&&t!==v){o[f.k]=t;ch=1}}})});if(ch)persist()}
+// NSEIT Certificate Validity field and expired-row marking
+const vKey=()=>{const f=SCH.find(x=>x.k!='nsvalid'&&/valid/i.test(x.l))||SCH.find(x=>x.k=='nsvalid');return f&&f.k};
+function applyValidity(){const k=vKey();if(!k)return;const f=SCH.find(x=>x.k==k);
+ if(k=='nsvalid'){if(!f.rn)f.l='NSEIT Certificate Validity'}
+ else if(hasF('nsvalid')){data.forEach(o=>{if(o.nsvalid)o[k]=o.nsvalid;delete o.nsvalid});SCH=SCH.filter(x=>x.k!='nsvalid');if(!DELK.includes('nsvalid')){DELK.push('nsvalid');saveDel()}persist()}
+ saveSchema()}
+function isExpired(o){const s=String(o[vKey()]||'').trim();let m,y,mo,d;
+ if(m=s.match(/^(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{4}|\d{2})$/)){d=+m[1];mo=+m[2];y=+m[3];if(y<100)y+=2000}
+ else if(m=s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/)){y=+m[1];mo=+m[2];d=+m[3]}else return false;
+ const t=new Date(y,mo-1,d);if(t.getMonth()!=mo-1||t.getDate()!=d)return false;
+ return t<new Date(new Date().setHours(0,0,0,0))}
 function render(){
  const q=$('q').value.trim().toLowerCase();
  const list=data.filter(o=>!q||[...SCH.map(f=>o[f.k]),...(o.kit||[]).map(k=>k[0]+' '+k[1])].join(' ').toLowerCase().includes(q));
@@ -219,7 +231,7 @@ function render(){
  $('tb').parentNode.tHead.innerHTML='<tr><th>#</th><th>Photo</th>'+cols.map(c=>`<th>${c[1]}</th>`).join('')+'<th>Kit</th><th>Last Saved</th></tr>';
  $('tb').innerHTML=list.map(o=>{const i=data.indexOf(o);
   const miss=[!o.photo&&'Photo',hasF('kendra')&&!o.kendra&&'Kendra',hasF('block')&&!o.block&&'Block',hasF('tehsil')&&!o.tehsil&&'Tehsil'].filter(Boolean);
-  return `<tr class="row" data-i="${i}"><td>${i+1}</td><td>${o.photo?`<img class="thumb" src="${o.photo}">`:'<div class="thumb ph0">No<br>photo</div>'}</td>${cols.map(c=>c[0]=='name'?`<td><b>${esc(o.name)}</b></td>`:`<td>${esc(o[c[0]])}</td>`).join('')}<td>${miss.length?`<span class="miss">Pending: ${miss.join(', ')}</span>`:'<span class="okc">✔ Complete</span>'}${o.atts&&o.atts.length?' <span title="'+esc(o.atts.map(a=>a.name).join(', '))+'">📎'+(o.atts.length>1?o.atts.length:'')+'</span>':''}</td><td style="white-space:nowrap;font-size:12px">${o.savedAt?esc(fmtDT(o.savedAt)):'—'}</td></tr>`}).join('')||`<tr><td colspan="${cols.length+4}" style="text-align:center;color:#667587;padding:24px">No operators found</td></tr>`;
+  return `<tr class="row${isExpired(o)?' expired':''}" data-i="${i}"><td>${i+1}</td><td>${o.photo?`<img class="thumb" src="${o.photo}">`:'<div class="thumb ph0">No<br>photo</div>'}</td>${cols.map(c=>c[0]=='name'?`<td><b>${esc(o.name)}</b></td>`:`<td>${esc(o[c[0]])}</td>`).join('')}<td>${miss.length?`<span class="miss">Pending: ${miss.join(', ')}</span>`:'<span class="okc">✔ Complete</span>'}${o.atts&&o.atts.length?' <span title="'+esc(o.atts.map(a=>a.name).join(', '))+'">📎'+(o.atts.length>1?o.atts.length:'')+'</span>':''}</td><td style="white-space:nowrap;font-size:12px">${o.savedAt?esc(fmtDT(o.savedAt)):'—'}</td></tr>`}).join('')||`<tr><td colspan="${cols.length+4}" style="text-align:center;color:#667587;padding:24px">No operators found</td></tr>`;
 }
 function openEd(i){
  cur=i;const o=i==null?{name:'',kit:DEVICES.map(()=>['','']),photo:''}:data[i];
@@ -681,5 +693,15 @@ function applyRenames(){const k='aadhaarImp_rename4';try{if(localStorage.getItem
   Object.entries(x.v).forEach(([f,val])=>{if(hasF(f))t[f]=val});
   if(dup&&!dup.photo&&!dup.sign&&!(dup.atts||[]).length&&!(dup.kit||[]).some(r=>r[0]||r[1])){Object.keys(dup).forEach(f=>{if(!t[f]&&f!='id')t[f]=dup[f]});data.splice(data.indexOf(dup),1)}});
  try{localStorage.setItem(KEY,JSON.stringify(data));localStorage.setItem(k,'1')}catch(e){alert('Could not save (storage may be full). Please take a backup.')}}
-load();const nImp=applyImports();applyExcel();applyRenames();ensureIds();fixCase();render();setMS();if(nImp)alert(nImp+' new operators were added from Device_Details.xlsx.');askBackup();
+// NSEIT certificate data from Operator_List.xlsx (applied once per browser)
+const NSX=[["2084_S_KWDMATEPA", "PANCH RAM", "", "NS835926", "26-10-2027"], ["2084_S_KWDKAILSA", "KAILASH KUMAR SAHU", "", "NS756563", "16-05-2026"], ["2084_S_KWDSAHPAR", "PARMANAND SAHU", "", "NS823039", "23-08-2027"], ["2084_S_Rohitkuma", "ROHIT KUMAR SAKAT", "", "NS821023", "22-07-2027"], ["2084_S_Jitenpali", "JITENDRA PALI", "", "NS870134", "31-01-2028"], ["2084_S_Uttamkkwd", "UTTAM KUMAR BHATT", "", "NS841533", "19-11-2027"], ["Rohk_GovKbdm", "ROHIT KUMAR JAISWAL", "", "NS912642", "31-03-2029"], ["2084_S_Ashoksi", "ASHOK KUMAR SINGROUL", "", "NS766864", "22-07-2026"], ["2084_S_moradhwaj", "MORADHWAJ SAHU", "", "NS784759", "19-11-2026"], ["Birek_GovKbdm", "BIRENDRA KUMAR SAHU", "", "NS760905", "13-06-2026"], ["2084_S_KWDBASKGU", "BASANT KUMAR GUPTA", "", "NS824209", "26-08-2027"], ["2084_S_KWDKMRODM", "KAMOD KUMAR", "", "NS833212", "16-10-2027"], ["2084_S_Gopichkwd", "GOPICHAND PATEL", "", "NS833241", "15-10-2027"], ["2084_S_Tiwanpate", "TIWAN PATEL", "", "NS813727", "17-04-2027"], ["2084_S_KWDPAHTIM", "MITHLESH PATLE", "", "NS833371", "15-10-2027"], ["2084_S_Bhikhakwd", "BHIKHAM YADAV", "", "NS833344", "15-10-2027"], ["2084_S_KWDBHUSAU", "BHUPENDRA SAHU", "", "NS841902", "19-11-2027"], ["2084_S_KWDUHAHUB", "BHUVAN SAHU", "", "NS701753", "27-07-2025"], ["2084_S_KWDKUMMAN", "MANOJ KUMAR", "", "NS114539", "12-04-2019"], ["Lokj_GovKbdm", "LOKNATH JAIWAL", "LOKNAATH", "NS757641", "23-05-2026"], ["2084_S_hemantsah", "HEMANT SAHU", "HEMANT", "NS930488", "25-05-2029"], ["Pekls_GovKbdm", "PEKHAN LAL SAHU", "PEKHAN", "NS786213", "25-11-2026"], ["2084_S_KWDJAKMOH", "MOHAMMAD JAKIR", "", "NS857180", "29-12-2027"], ["Chhbp_GovKbdm", "CHHABILAL PATEL", "", "NS822437", "07-08-2027"], ["2084_S_mukeshkam", "MUKESH KUMAR BAGHEL", "", "NS817421", "29-05-2027"], ["Pramdk_GovKbdm", "PRAMOD KHARE", "", "NS766731", "24-07-2026"], ["2084_S_KWDHAVINU", "VISHNU SAHU", "", "NS855682", "26-12-2027"], ["2084_S_KWDRAVIGO", "GOVIND RAM", "", "NS871689", "08-02-2028"], ["2084_S_Sureshkc", "SURESH KUMAR CHANDESHWAR", "", "NS763848", "29-06-2026"], ["2084_S_Samimkhan", "SAMIMUDDIN KHAN", "", "NS915724", "31-03-2029"], ["2084_S_KWDJAPOOS", "POOJA", "", "NS856692", "28-12-2027"], ["2084_S_KWDPOOJKE", "POOJA KESHARWANI", "", "NS839287", "12-11-2027"], ["2084_S_KWDTANKPT", "TANKESHVAR PATEL", "", "NS917156", "03-02-2029"], ["2084_S_Laxmikant", "LAXMI KANT NIRMALKAR", "", "NS820756", "17-07-2027"], ["Ragss_GovKbdm", "RAGHAVENDRA SINGH SONI", "", "NS912597", "31-03-2029"], ["2084_S_Dusaheskw", "DURGESH KUMAR SAHU", "", "NS755768", "09-05-2026"], ["2084_S_MALKANTNA", "KAMAL KANT NAVIK", "", "NS918995", "18-02-2029"], ["2084_S_laxmanpat", "LAXMAN PATEL", "", "NS842926", "24-11-2027"], ["Narp_GovKbdm", "NAROTTAM PATEL", "", "NS760787", "13-06-2026"], ["2084_S_Rohitknir", "ROHIT NIRMALKAR", "", "NS766204", "19-07-2026"], ["2084_S_KWDKRDPAE", "DEEPAK KUMAR", "", "NS817711", "31-05-2027"], ["2084_S_Ramnarkwd", "RAMNARAYAN SAHU", "", "NS873839", "18-02-2028"], ["2084_S_KWDNISGUJ", "JUGESH KUMAR NISHAD", "", "NS869204", "29-01-2028"], ["Vindk_GovKbdm", "VINOD KUMAR GUPTA", "", "NS912631", "26-12-2028"]];
+function applyNseit(){const k='aadhaarImp_nseit';
+ if(!hasF('nsvalid')&&!DELK.includes('nsvalid')){const i=SCH.findIndex(f=>f.k=='nsit');SCH.splice(i<0?SCH.length:i+1,0,{k:'nsvalid',l:'Certificate Validity',t:'text'});saveSchema()}
+ try{if(localStorage.getItem(k))return}catch(_){}
+ NSX.forEach(([id,name,short,no,valid])=>{const by=n=>n&&data.find(d=>UP(d.name).trim()===n);
+  const o=data.find(d=>UP(d.opid)===UP(id))||by(name)||by(short);if(!o)return;
+  if(hasF('nsit'))o.nsit=no;if(hasF('nsvalid'))o.nsvalid=valid;
+  const f=SCH.find(x=>x.k=='nsit');if(f&&f.t=='sel'&&f.o&&!f.o.some(x=>UP(x)===no))f.o.push(no)});
+ saveSchema();try{localStorage.setItem(KEY,JSON.stringify(data));localStorage.setItem(k,'1')}catch(e){alert('Could not save (storage may be full). Please take a backup.')}}
+load();const nImp=applyImports();applyExcel();applyRenames();applyNseit();applyValidity();ensureIds();fixCase();render();setMS();if(nImp)alert(nImp+' new operators were added from Device_Details.xlsx.');askBackup();
 </script></body></html>
