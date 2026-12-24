@@ -78,7 +78,7 @@ tr.row.expired td,tr.row.expired:hover td{background:#f8b4b4;color:#5c0000}
  <button class="sec" id="ae">📚 All PDFs (Editable)</button><button class="sec" id="an">📚 All PDFs (Non-Editable)</button><span class="count" id="cnt"></span>
 </div>
 <div id="ms" style="padding:8px 16px 0;font-size:13px;font-weight:600;color:var(--ok)"></div>
-<div class="wrap"><table class="list"><thead><tr><th>#</th><th>Photo</th><th>Operator Name</th><th>Aadhaar Kendra</th><th>Operator ID</th><th>Block</th><th>Tehsil</th><th>Kit</th><th>Last Saved</th></tr></thead><tbody id="tb"></tbody></table></div>
+<div class="wrap"><table class="list"><thead><tr><th>#</th><th>Photo</th><th>OPERATOR NAME</th><th>AADHAAR KENDRA</th><th>OPERATOR ID</th><th>BLOCK</th><th>TEHSIL</th><th>Kit</th><th>Last Saved</th></tr></thead><tbody id="tb"></tbody></table></div>
 
 <dialog id="dlg"><form method="dialog" id="f" onsubmit="return false">
  <div class="dh"><h2 id="dt">Operator</h2><button type="button" id="amb" title="Switch between automatic and manual saving" style="background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.55);padding:3px 10px;font-size:12px;border-radius:12px;margin-right:8px">Mode: Auto</button><span id="as" style="font-size:12.5px;margin-left:auto;margin-right:12px;background:rgba(255,255,255,.2);padding:3px 10px;border-radius:12px;font-weight:600"></span><button type="button" id="x" aria-label="Close">✕</button></div>
@@ -87,7 +87,7 @@ tr.row.expired td,tr.row.expired:hover td{background:#f8b4b4;color:#5c0000}
    <div><div class="photo" id="pv" title="Photo upload"></div>
     <input type="file" id="pf" accept="image/*" hidden>
     <div style="display:flex;gap:6px;margin-top:8px"><button type="button" class="sec" id="pu" style="padding:6px 10px;font-size:12px">Upload</button><button type="button" class="sec" id="pd" style="padding:6px 10px;font-size:12px">Remove</button></div>
-    <div class="hint">Upload any photo — it will be auto-cropped to passport size (35×45)<div style="margin-top:12px"><label>Signature</label><div class="photo" id="sgv" style="width:140px;height:60px" title="Signature upload"></div>
+    <div class="hint">Upload any photo — it will be auto-cropped to passport size (35×45)<div style="margin-top:12px"><label>SIGNATURE</label><div class="photo" id="sgv" style="width:140px;height:60px" title="Signature upload"></div>
     <input type="file" id="sgf" accept="image/*" hidden>
     <div style="display:flex;gap:6px;margin-top:6px"><button type="button" class="sec" id="sgu" style="padding:6px 10px;font-size:12px">Upload</button><button type="button" class="sec" id="sgd" style="padding:6px 10px;font-size:12px">Remove</button></div>
     <div class="hint">Upload a photo of your signature on white paper — the background is removed automatically</div></div></div></div>
@@ -125,17 +125,17 @@ tr.row.expired td,tr.row.expired:hover td{background:#f8b4b4;color:#5c0000}
 <label class="chk"><input type="checkbox" id="iaddnew" checked> Add new operators if name/ID is not already in the list</label>
 <label class="chk"><input type="checkbox" id="iblank"> Overwrite existing values with blank Excel cells</label>
 <label class="chk" id="inewcolw" style="display:none"><input type="checkbox" id="inewcol"> <span id="inewcoll">Create new form fields for unmatched columns</span></label>
-<div class="hint">Rows are matched by <b>Operator Name</b> first (then Operator ID / Aadhaar No if name differs). All matched columns from the Excel sheet will be updated into each operator's record.</div></div>
+<div class="hint">Rows are matched by <b>OPERATOR NAME</b> first (then OPERATOR ID / AADHAAR NO if name differs). All matched columns from the Excel sheet will be updated into each operator's record.</div></div>
 <div class="df"><button type="button" class="sec" id="icx">Cancel</button><button type="button" id="iok">✔ Import &amp; Update</button></div></dialog>
 <dialog id="bdlg" style="width:min(400px,96vw)"><div class="dh"><h2>💾 Take a Backup</h2></div>
 <div class="db"><p id="binfo" style="margin:0 0 10px;font-weight:600"></p><div class="hint">Your data is stored only in this browser. Take a backup now so that nothing is lost.</div></div>
 <div class="df"><button type="button" class="sec" id="bsk">Skip</button><button type="button" id="bnow">💾 Backup Now</button></div></dialog>
 <dialog id="fdlg" style="width:min(400px,96vw)"><div class="dh"><h2>Add New Field</h2></div>
 <div class="db"><div style="display:grid;gap:12px">
-<div><label>Field Name <span class="req">*</span></label><input type="text" id="fn" data-nc="1" placeholder="e.g. Date of Joining"></div>
-<div><label>Field Type</label><select id="ft"><option value="text">Text</option><option value="num">Number</option><option value="sel">Dropdown (choose from a list)</option></select></div>
-<div id="fow" style="display:none"><label>Dropdown options (comma separated)</label><input type="text" id="fo" data-nc="1" placeholder="Option 1, Option 2, Option 3"></div>
-<div><label>Add after</label><select id="fa"></select></div>
+<div><label>FIELD NAME <span class="req">*</span></label><input type="text" id="fn" placeholder="e.g. DATE OF JOINING"></div>
+<div><label>FIELD TYPE</label><select id="ft"><option value="text">Text</option><option value="num">Number</option><option value="sel">Dropdown (choose from a list)</option></select></div>
+<div id="fow" style="display:none"><label>DROPDOWN OPTIONS (comma separated)</label><input type="text" id="fo" data-nc="1" placeholder="Option 1, Option 2, Option 3"></div>
+<div><label>ADD AFTER</label><select id="fa"></select></div>
 </div></div>
 <div class="df"><button type="button" class="sec" id="fcx">Cancel</button><button type="button" id="fok">Add Field</button></div></dialog>
 <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
@@ -193,28 +193,29 @@ const BLOCKS=["KAWARDHA","BODLA","PANDARIYA","SAHASPUR LOHARA"],TEHSILS=["KAWARD
 const STATIONS=["54263","54264","54265","54266","54267","54268","54269","54270","54271","54272","54273","54274","54275","54276","54277","54278","54281","54282","54283","54284","54285","54286","54287","54289","54291","54295","54296","54297","54298","54299","54300","54301","54302","54304","54305","54306","54307","54308","54309","54310","54311"],MACHINES=["INSYDE CORP.55B93690-E71B-4762-89B6-C2E490646BC3","INSYDE CORP.D72E5394-0C16-96F3-63A0-24D6CAFEFDBC","INSYDE CORP.015A523B-3095-7E71-F3FE-2240767DBCE4","INSYDE CORP.EF014C5A-EB08-7F37-51BC-88365A891085","INSYDE CORP.DA68C18D-E297-B22C-CB9D-0E22333A1A25","INSYDE CORP.B2349ECE-E464-24DF-E1ED-D4D5BD21DFBD","INSYDE CORP.7F1FC0C9-BB7B-B4B6-593E-DE471321BCA6","INSYDE CORP.EF68ADDB-8CEA-06A4-7F98-0F9F97A2BAD8","INSYDE CORP.9F3ADAD8-C05C-43D3-24A8-E6ED741ABB62","INSYDE CORP.A62F9C93-ED67-41F0-F87B-7414B1E09281","INSYDE CORP.689AC7E7-958D-8479-95E7-3F9F370BCF24","INSYDE CORP.DA0E3776-4A49-547E-2C46-DD626FA68452","INSYDE CORP.68B53870-49C8-28DE-2878-D96EF2354C2C","INSYDE CORP.F0705034-B64B-7FB9-E2A9-A29281A5AB8D","INSYDE CORP.754BC018-7FCB-FD48-E8AF-2F82BCF460E8","INSYDE CORP.3A2FE5BF-9DF1-DA92-9D36-562B14CC95A8","INSYDE CORP.B791CF52-2C46-DB92-1EDF-3493EDB06545","INSYDE CORP.09DA345E-D0BA-0006-0E8C-94357B2BCD60","INSYDE CORP.E7594BC1-49AA-6E06-FAF6-0EF7847CF929","INSYDE CORP.CEA1727C-8699-C55D-9824-B33289170CB8","INSYDE CORP.66ECFDE5-1B2C-5D81-F214-E3F2A676CCB4","INSYDE CORP.7F7BAFDA-9611-EC81-7F53-F1077EEA3FD7","INSYDE CORP.DF1F8BB7-608D-7CB7-F1B9-D3B783BAC2F0","INSYDE CORP.16AB9EBD-7D34-E03A-9C6B-4D3EEED277CF","INSYDE CORP.1003E14B-F9E3-16C0-F92A-B67BD2ECF5DE","INSYDE CORP.4B397FB4-FCBF-D04C-4443-BFEDDCC79F82","INSYDE CORP.55CFF49A-480D-BB23-8BAB-1570CCFD9EB6","INSYDE CORP.5529FEB0-8955-ED86-DBA7-BDD13B87989A","INSYDE CORP.24CAC306-B5BA-93A1-08E1-116B5EB700FB","INSYDE CORP.F133C584-82CC-2A0F-BE3F-B14CC3077AE1","INSYDE CORP.5F039BD8-DBE0-19C7-EAA9-1CAB3EE313F0","INSYDE CORP.BFFD021E-D805-D8EE-3668-988BC4F973AD","INSYDE CORP.6EB58777-612B-EB2C-E5F1-5A1D11E6EB6B","INSYDE CORP.4042F43C-02AE-13CA-0369-655E88614820","AMI25BBB602-CA98-48C6-1CC0-D048B49A3804","AMIFC5AA03D-940A-8EA6-8156-22333CBAC8B1","AMI6965944F-971D-69CF-33C6-1D9A482FE961","AMI2956D107-EE7B-8FD0-2D9D-1C97A650AE05","AMIF28F9035-444C-18C8-2FC3-9D7AE0937584","AMI3EA10233-1519-F79E-0BB9-F98296967E33","AMI90A7574E-7D81-F81A-2239-F2C1FF4285DF"];
 const OPIDS=["2084_S_KWDMATEPA","2084_S_KWDKAILSA","2084_S_KWDSAHPAR","2084_S_Rohitkuma","2084_S_Jitenpali","2084_S_Uttamkkwd","Rohk_GovKbdm","2084_S_Ashoksi","2084_S_moradhwaj","Birek_GovKbdm","2084_S_KWDBASKGU","2084_S_KWDKMRODM","2084_S_Gopichkwd","2084_S_Tiwanpate","2084_S_KWDPAHTIM","2084_S_Bhikhakwd","2084_S_KWDBHUSAU","2084_S_KWDUHAHUB","2084_S_KWDKUMMAN","Lokj_GovKbdm","2084_S_hemantsah","Pekls_GovKbdm","2084_S_KWDJAKMOH","Chhbp_GovKbdm","2084_S_mukeshkam","Pramdk_GovKbdm","2084_S_KWDHAVINU","2084_S_KWDRAVIGO","2084_S_Sureshkc","2084_S_Samimkhan","2084_S_KWDJAPOOS","2084_S_KWDPOOJKE","2084_S_KWDTANKPT","2084_S_Laxmikant","Ragss_GovKbdm","2084_S_Dusaheskw","2084_S_MALKANTNA","2084_S_laxmanpat","Narp_GovKbdm","2084_S_Rohitknir","2084_S_KWDKRDPAE","2084_S_Ramnarkwd","2084_S_KWDNISGUJ","Vindk_GovKbdm"],MOBILES=["9399027359","7898025930","9399544937","7999698085","9098915007","9981941597","9754957187","7509362929","8224838463","8719850351","9685926296","9179469891","7224976787","7869062750","7772949353","9993089389","9993493774","9131356129","7509374665","9755710644","8821826690","9179446014","7771884947","9981337681","8319885580","8349231888","7697479412","6261565940","9691161144","9630869401","8085038505","7489498396","7898775728","9424137277","9406208005","9993224668","8817911400","8463072057","8234871052","7898369707","9754968685","7898280532","9516654010","9981697769"],KLOCS=["GRAM PANCHAYAT TARGAON JUNGLE","JANPAD PANCHAYAT S LOHARA","NAGAR PANCHAYAT S LOHARA","GRAM PANCHAYAT KODVAGODAN","GRAM PANCHAYAT CHILPHI","TEHSIL OFFICE KUKDUR","GRAM PANCHAYAT KOSMONDA","GRAM PANCHAYAT DAMAPUR","GRAM PANCHAYAT KOYLARI","GRAM PANCHAYAT SINGHANPURI JUNGLE","GRAM PANCHAYAT PODI","NAGAR PALIKA PANDARIYA","GRAM PANCHAYAT BHAVAN MAHLI","GRAM PANCHAYAT BHAVAN CHIKHALI","GRAM PANCHAYAT JHALMALA","GRAM PANCHAYAT BHAVAN KHARA","GRAM PANCHAYAT BHAVAN UDIYA KALA","GRAM PANCHAYAT BHAVAN BHAGUTOLA","GRAM PANCHAYAT BHAVAN BIRKONA","GRAM PANCHAYAT BHAVAN DASHRANGPUR","GRAM PANCHAYAT BHAVAN RUSE","GRAM PANCHAYAT BHAVAN RANVEERPUR","JANPAD PANCHAYAT KAWARDHA","GRAM PANCHAYAT BHAVAN BHONDA","JANPAD PANCHAYAT BODLA","NAGAR PANCHAYAT BODLA","SDM OFFICE BODLA","GRAM PANCHAYAT BAIJALPUR BODLA","GRAM PANCHAYAT BIDORA S LOHARA","NAGAR PALIKA KAWARDHA","COLLECTOR OFFICE KAWARDHA","DEO OFFICE KAWARDHA","TEHSIL OFFICE KAWARDHA","TEHSIL OFFICE RENGAKHAR KALA","NAGAR PANCHAYAT PIPARIYA","NAGAR PANCHAYAT INDOURI","TEHSIL OFFICE PIPARIYA","SDM OFFICE S LOHARA","TEHSIL OFFICE S LOHARA","TEHSIL OFFICE KUNDA","JANPAD PANCHAYAT PANDARIYA","TEHSIL OFFICE PANDARIYA","SDM OFFICE PANDARIYA","NAGAR PANCHAYAT PANDATARI"],NSITS=["NS835926","NS756563","NS823039","NS821023","NS870134","NS841533","NS912642","NS766864","NS784759","NS760905","NS824209","NS833212","NS833241","NS813727","NS833371","NS833344","NS841902","NS701753","NS114539","NS757641","NS930488","NS786213","NS857180","NS822437","NS817421","NS766731","NS855682","NS871689","NS763848","NS915724","NS856692","NS839287","NS917156","NS820756","NS912597","NS755768","NS918995","NS842926","NS760787","NS766204","NS817711","NS873839","NS869204","NS912631"];
 const DEFSCH=[
- {k:'name',l:'Operator Name',t:'text'},
- {k:'opid',l:'Operator ID',t:'sel',o:OPIDS,nc:1},
- {k:'stid',l:'Station ID',t:'sel',o:STATIONS},
- {k:'mcid',l:'Machine ID',t:'sel',o:MACHINES},
- {k:'block',l:'Block Name',t:'sel',o:BLOCKS},
- {k:'tehsil',l:'Tehsil Name',t:'sel',o:TEHSILS},
- {k:'kloc',l:'Aadhaar Kendra Location',t:'sel',o:KLOCS},
- {k:'nsit',l:'NSEIT Certificate No',t:'sel',o:NSITS},
- {k:'nsvalid',l:'NSEIT Certificate Validity',t:'text'},
- {k:'mobile',l:'Mobile Number',pl:'Mobile No.',t:'sel',num:1,o:MOBILES},
- {k:'email',l:'Email ID',t:'text'},
- {k:'aadhaar',l:'Aadhaar Number',pl:'Aadhaar No.',t:'num'},
- {k:'pan',l:'PAN Card Number',pl:'PAN Card No.',t:'text'},
- {k:'acno',l:'Bank Account Number',pl:'Bank Account No.',t:'num'},
- {k:'bank',l:'Bank Name',t:'text'},
- {k:'branch',l:'Branch Name',t:'text'},
- {k:'addr',l:'Full Address',t:'text',w:1},
- {k:'secdep',l:'Security Deposit Status',t:'sel',o:['YES','NO']},
- {k:'secdate',l:'Security Deposit Date',t:'text'},
+ {k:'name',l:'OPERATOR NAME',t:'text'},
+ {k:'opid',l:'OPERATOR ID',t:'sel',o:OPIDS,nc:1},
+ {k:'stid',l:'STATION ID',t:'sel',o:STATIONS},
+ {k:'mcid',l:'MACHINE ID',t:'sel',o:MACHINES},
+ {k:'block',l:'BLOCK NAME',t:'sel',o:BLOCKS},
+ {k:'tehsil',l:'TEHSIL NAME',t:'sel',o:TEHSILS},
+ {k:'kloc',l:'AADHAAR KENDRA LOCATION',t:'sel',o:KLOCS},
+ {k:'nsit',l:'NSEIT CERTIFICATE NO',t:'sel',o:NSITS},
+ {k:'nsvalid',l:'NSEIT CERTIFICATE VALIDITY',t:'text'},
+ {k:'mobile',l:'MOBILE NUMBER',pl:'MOBILE NO.',t:'sel',num:1,o:MOBILES},
+ {k:'email',l:'EMAIL ID',t:'text'},
+ {k:'aadhaar',l:'AADHAAR NUMBER',pl:'AADHAAR NO.',t:'num'},
+ {k:'pan',l:'PAN CARD NUMBER',pl:'PAN CARD NO.',t:'text'},
+ {k:'acno',l:'BANK ACCOUNT NUMBER',pl:'BANK ACCOUNT NO.',t:'num'},
+ {k:'bank',l:'BANK NAME',t:'text'},
+ {k:'branch',l:'BRANCH NAME',t:'text'},
+ {k:'ifsc',l:'IFSC CODE',t:'text'},
+ {k:'addr',l:'FULL ADDRESS',t:'text',w:1},
+ {k:'secdep',l:'SECURITY DEPOSIT STATUS',t:'sel',o:['YES','NO']},
+ {k:'secdate',l:'SECURITY DEPOSIT DATE',t:'text'},
  {k:'banktxn',l:'BANK TARNSECTION NUMBER',t:'text'},
- {k:'locality',l:'Locality',t:'sel',o:['URBAN','RURAL']},
- {k:'permit18',l:'18+ Permit',t:'sel',o:['YES','NO']},
+ {k:'locality',l:'LOCALITY',t:'sel',o:['URBAN','RURAL']},
+ {k:'permit18',l:'18+ PERMIT',t:'sel',o:['YES','NO']},
  {k:'verdate',l:'ADDHAAR CENTER VERIFICATION DATE',t:'text'}];
 function loadSchema(){try{const s=JSON.parse(localStorage.getItem(FKEY));if(Array.isArray(s)&&s.length&&s.every(f=>f&&f.k&&f.l)){if(!s.some(f=>f.k=='name'))s.unshift(DEFSCH[0]);return s}}catch(e){}return JSON.parse(JSON.stringify(DEFSCH))}
 let SCH=loadSchema(),FIELDS=[],FLD=[];
@@ -259,7 +260,7 @@ function fixCase(){let ch=0;SCH.forEach(f=>{if(!f.nc||!f.o)return;const m={};f.o
  data.forEach(o=>{const v=o[f.k];if(v){const t=m[String(v).toUpperCase()];if(t&&t!==v){o[f.k]=t;ch=1}}})});if(ch)persist()}
 const vKey=()=>{const f=SCH.find(x=>x.k!='nsvalid'&&/valid/i.test(x.l))||SCH.find(x=>x.k=='nsvalid');return f&&f.k};
 function applyValidity(){const k=vKey();if(!k)return;const f=SCH.find(x=>x.k==k);
- if(k=='nsvalid'){if(!f.rn)f.l='NSEIT Certificate Validity'}
+ if(k=='nsvalid'){if(!f.rn)f.l='NSEIT CERTIFICATE VALIDITY'}
  else if(hasF('nsvalid')){data.forEach(o=>{if(o.nsvalid)o[k]=o.nsvalid;delete o.nsvalid});SCH=SCH.filter(x=>x.k!='nsvalid');if(!DELK.includes('nsvalid')){DELK.push('nsvalid');saveDel()}persist()}
  saveSchema()}
 function applyScreenshotFields(){
@@ -268,9 +269,11 @@ function applyScreenshotFields(){
   const i=SCH.findIndex(f=>f.k==after||(afterRx&&afterRx.test(f.l)));
   SCH.splice(i>=0?i+1:SCH.length,0,{k,l,t:'text'});
  };
- add('secdate','Security Deposit Date','secdep',/security\s*deposit\s*status/i,/security\s*deposit\s*date/i);
+ add('ifsc','IFSC CODE','branch',/branch/i,/^ifsc/i);
+ add('secdate','SECURITY DEPOSIT DATE','secdep',/security\s*deposit\s*status/i,/security\s*deposit\s*date/i);
  add('banktxn','BANK TARNSECTION NUMBER','secdate',/security\s*deposit\s*date/i,/bank\s*(tarnsection|transaction)/i);
  add('verdate','ADDHAAR CENTER VERIFICATION DATE','permit18',/18\+\s*permit/i,/a+d+h+a+r.*verification\s*date/i);
+ SCH.forEach(f=>{f.l=UP(f.l);if(f.pl)f.pl=UP(f.pl)});
  saveSchema();
 }
 function valState(o){const s=String(o[vKey()]||'').trim();let m,y,mo,d;
@@ -284,7 +287,7 @@ function render(){
  const q=$('q').value.trim().toLowerCase();
  const list=data.filter(o=>!q||[...SCH.map(f=>o[f.k]),...(o.kit||[]).map(k=>k[0]+' '+k[1])].join(' ').toLowerCase().includes(q));
  $('cnt').textContent=list.length+' / '+data.length+' operators';
- const cols=[['name','Operator Name'],['kendra','Aadhaar Kendra'],['opid','Operator ID'],['block','Block'],['tehsil','Tehsil']].filter(c=>hasF(c[0])).map(c=>{const f=SCH.find(x=>x.k==c[0]);return[c[0],f.rn?f.l:c[1]]});
+ const cols=[['name','OPERATOR NAME'],['kendra','AADHAAR KENDRA'],['opid','OPERATOR ID'],['block','BLOCK'],['tehsil','TEHSIL']].filter(c=>hasF(c[0])).map(c=>{const f=SCH.find(x=>x.k==c[0]);return[c[0],f.rn?f.l:c[1]]});
  $('tb').parentNode.tHead.innerHTML='<tr><th>#</th><th>Photo</th>'+cols.map(c=>`<th>${c[1]}</th>`).join('')+'<th>Kit</th><th>Last Saved</th></tr>';
  $('tb').innerHTML=list.map(o=>{const i=data.indexOf(o);
   const miss=[!o.photo&&'Photo',hasF('kendra')&&!o.kendra&&'Kendra',hasF('block')&&!o.block&&'Block',hasF('tehsil')&&!o.tehsil&&'Tehsil'].filter(Boolean);
@@ -303,7 +306,7 @@ function renderFields(v){
  $('fl').innerHTML=SCH.map(f=>{const val=v[f.k]||'';let inp;
   if(f.t=='sel'){inp=`<div class="cb"><input type="hidden" id="${f.k}" value="${esc(val)}"><button type="button" class="cbb${val?'':' ph'}" data-cb="${f.k}">${val?esc(val):'-- Select --'}</button><div class="cbp" hidden><input type="search" class="cbs" placeholder="Search…" autocomplete="off"><div class="cbl"></div></div></div>`}
   else inp=`<input type="text" id="${f.k}"${f.t=='num'?' inputmode="numeric"':''} value="${esc(val)}">`;
-  return `<div${f.w?' style="grid-column:1/-1"':''}><div class="lr"><label for="${f.k}">${esc(f.l)}${f.k=='name'?' <span class="req">*</span>':''}</label><span>${f.t=='sel'?`<button type="button" class="fx" data-opt="${f.k}" title="Add / delete dropdown options">☰</button>`:''}<button type="button" class="fx" data-ren="${f.k}" title="Rename this field">✏</button>${f.k=='name'?'':`<button type="button" class="fx" data-del="${f.k}" title="Delete this field">✕</button>`}</span></div>${inp}</div>`}).join('')
+  return `<div${f.w?' style="grid-column:1/-1"':''}><div class="lr"><label for="${f.k}">${esc(UP(f.l))}${f.k=='name'?' <span class="req">*</span>':''}</label><span>${f.t=='sel'?`<button type="button" class="fx" data-opt="${f.k}" title="Add / delete dropdown options">☰</button>`:''}<button type="button" class="fx" data-ren="${f.k}" title="Rename this field">✏</button>${f.k=='name'?'':`<button type="button" class="fx" data-del="${f.k}" title="Delete this field">✕</button>`}</span></div>${inp}</div>`}).join('')
   +'<div style="grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="sec" id="af">＋ Add Field</button><button type="button" class="sec" id="mf">⚙ Manage Fields</button></div>'}
 function closeCb(){document.querySelectorAll('.cbp').forEach(p=>{p.hidden=true})}
 function cbFill(k,q){const f=SCH.find(x=>x.k==k),l=$(k).parentNode.querySelector('.cbl'),cur=$(k).value,Q=q.trim().toUpperCase();
@@ -322,7 +325,7 @@ let mst={k:null,m:null};
 function openManage(k,m){mst={k:k||null,m:m||null};drawM();if(!$('mdlg').open)$('mdlg').showModal()}
 function drawM(){
  $('mlist').innerHTML=SCH.map(f=>{const k=f.k;
-  if(mst.k==k&&mst.m=='ren')return `<div class="mr" data-k="${k}"><input type="text" data-nc="1" id="mrn" value="${esc(f.l)}"><button type="button" data-a="rok" data-k="${k}">Save</button><button type="button" class="sec" data-a="x">Cancel</button></div>`;
+  if(mst.k==k&&mst.m=='ren')return `<div class="mr" data-k="${k}"><input type="text" id="mrn" value="${esc(UP(f.l))}"><button type="button" data-a="rok" data-k="${k}">Save</button><button type="button" class="sec" data-a="x">Cancel</button></div>`;
   if(mst.k==k&&mst.m=='opt'){const o=f.o||[];return `<div class="mo" data-k="${k}" style="padding:8px 0;border-top:1px solid var(--bd)"><div class="ml" style="font-weight:600;margin-bottom:6px">Options of “${esc(f.l)}” (${o.length})</div><div style="max-height:230px;overflow:auto;border:1px solid var(--bd);border-radius:6px;padding:0 8px">${o.map((x,j)=>mst.oi===j?`<div class="mr"><input type="text" data-nc="1" id="orn" value="${esc(x)}"><button type="button" data-a="osv" data-k="${k}" data-i="${j}">Save</button><button type="button" class="sec" data-a="oc">Cancel</button></div>`:`<div class="mr"><span class="ml" style="font-weight:400;font-size:13px;word-break:break-all">${esc(x)}</span><button type="button" class="sec" style="padding:4px 10px" title="Rename this option" data-a="oren" data-k="${k}" data-i="${j}">✏</button><button type="button" class="sec" style="color:var(--bad);padding:4px 10px" title="Delete this option" data-a="odel" data-k="${k}" data-i="${j}">🗑</button></div>`).join('')||'<div class="hint" style="padding:8px 0">No options yet</div>'}</div><textarea id="onew" rows="2" placeholder="New option(s) — separate with comma or new line" style="width:100%;margin-top:8px;padding:8px;border:1px solid var(--bd);border-radius:6px;font:inherit;font-size:13px;text-transform:${f.nc?'none':'uppercase'}"></textarea><div style="display:flex;gap:8px;margin-top:6px"><button type="button" data-a="oadd" data-k="${k}">＋ Add Option(s)</button><button type="button" class="sec" data-a="x">Done</button></div></div>`}
   if(mst.k==k&&mst.m=='del')return `<div class="mr mdel" data-k="${k}"><span>Delete “${esc(f.l)}” and its data from ALL operators?</span><button type="button" class="danger" data-a="dok" data-k="${k}">Yes, Delete</button><button type="button" class="sec" data-a="x">No</button></div>`;
   return `<div class="mr" data-k="${k}"><span class="dh2" title="Hold and drag up / down to move this field">⠿</span><span class="ml">${esc(f.l)}</span><button type="button" class="sec" data-a="ren" data-k="${k}">✏ Rename</button>${f.t=='sel'?`<button type="button" class="sec" data-a="opt" data-k="${k}">☰ Options</button>`:''}${k=='name'?'':`<button type="button" class="sec" style="color:var(--bad)" data-a="del" data-k="${k}">🗑 Delete</button>`}</div>`}).join('');
@@ -337,7 +340,7 @@ $('mlist').onclick=e=>{const b=e.target.closest('button');if(!b)return;const a=b
    const v=curVals();f.o[i]=nv;data.forEach(o=>{if(o[k]==old)o[k]=nv});if(v[k]==old)v[k]=nv;saveSchema();persist();renderFields(v);render()}mst.oi=null}
  else if(a=='odel'){const f=SCH.find(x=>x.k==k);if(f&&f.o){const v=curVals();f.o.splice(+b.dataset.i,1);saveSchema();renderFields(v)}}
  else if(a=='oadd'){const f=SCH.find(x=>x.k==k);if(f){const add=$('onew').value.split(/[,\n]/).map(s=>f.nc?s.trim():UP(s.trim())).filter(Boolean);f.o=f.o||[];let n=0;add.forEach(x=>{if(!f.o.includes(x)){f.o.push(x);n++}});if(!n){alert('Nothing new to add (empty or already in the list)');return}const v=curVals();saveSchema();renderFields(v)}}
- else if(a=='rok'){const l=$('mrn').value.trim();if(!l){alert('Please enter a name');return}
+ else if(a=='rok'){const l=UP($('mrn').value.trim());if(!l){alert('Please enter a name');return}
   if(SCH.some(f=>f.k!=k&&f.l.toUpperCase()==l.toUpperCase())){alert('A field with this name already exists');return}
   const v=curVals(),f=SCH.find(x=>x.k==k);f.l=l;delete f.pl;f.rn=1;saveSchema();mst={k:null,m:null};renderFields(v);render()}
  else if(a=='dok'&&k!='name'){const v=curVals();delete v[k];SCH=SCH.filter(x=>x.k!=k);data.forEach(o=>{delete o[k]});if(!DELK.includes(k)){DELK.push(k);saveDel()}saveSchema();persist();mst={k:null,m:null};renderFields(v);render()}
@@ -361,7 +364,7 @@ function openAdd(){$('fn').value='';$('ft').value='text';$('fo').value='';$('fow
 $('ft').onchange=()=>{$('fow').style.display=$('ft').value=='sel'?'':'none'};
 $('fcx').onclick=()=>$('fdlg').close();
 $('fn').onkeydown=e=>{if(e.key=='Enter'){e.preventDefault();$('fok').click()}};
-$('fok').onclick=()=>{const l=$('fn').value.trim();if(!l){alert('Please enter the field name');return}
+$('fok').onclick=()=>{const l=UP($('fn').value.trim());if(!l){alert('Please enter the field name');return}
  if(SCH.some(f=>f.l.toUpperCase()==l.toUpperCase())){alert('A field with this name already exists');return}
  const f={k:'cf_'+uid(),l,t:$('ft').value};
  if(f.t=='sel'){f.o=$('fo').value.split(',').map(s=>UP(s.trim())).filter(Boolean);if(!f.o.length){alert('Please enter at least one dropdown option (comma separated)');return}}
@@ -444,7 +447,7 @@ const fmtDT=iso=>{const d=new Date(iso);return isNaN(d)?'':d.toLocaleString('en-
 function setMS(){let t='';try{t=localStorage.getItem('aadhaarLastSave')||''}catch(_){}
  $('ms').textContent=AUTO?'💾 Auto-save is ON — '+(t?'last auto-saved: '+fmtDT(t):'nothing saved yet'):'✍ Manual save mode — changes are stored only when you press Save'+(t?' · last saved: '+fmtDT(t):'');
  $('smb').textContent='💾 Save Mode: '+(AUTO?'Auto':'Manual');$('amb').textContent='Mode: '+(AUTO?'Auto':'Manual');$('svo').style.display=AUTO?'none':''}
-function openMsg(isNew,o){return AUTO?(isNew?'Auto-save starts once you enter the Operator Name':'Auto-save is ON'+(o&&o.savedAt?' · Last saved: '+fmtDT(o.savedAt):'')):'Manual save mode — press Save to store changes'+(o&&o.savedAt?' · Last saved: '+fmtDT(o.savedAt):'')}
+function openMsg(isNew,o){return AUTO?(isNew?'Auto-save starts once you enter the OPERATOR NAME':'Auto-save is ON'+(o&&o.savedAt?' · Last saved: '+fmtDT(o.savedAt):'')):'Manual save mode — press Save to store changes'+(o&&o.savedAt?' · Last saved: '+fmtDT(o.savedAt):'')}
 function setMode(a){AUTO=a;try{localStorage.setItem('aadhaarSaveMode',a?'auto':'manual')}catch(_){}clearTimeout(asT);setMS();
  if($('dlg').open){if(a)autoCheck();else setAS(stateSig()!==lastSig?'● Unsaved changes — press Save':openMsg(cur==null,cur==null?null:data[cur]))}}
 $('smb').onclick=$('amb').onclick=()=>setMode(!AUTO);
@@ -460,7 +463,7 @@ async function autoSave(withAtts=true,force=false){
  if(!AUTO||(!$('dlg').open&&!force)||asOff)return;
  if(asBusy){clearTimeout(asT);asT=setTimeout(()=>autoSave(withAtts,force),300);return}
  const sig=stateSig();if(sig===lastSig)return;
- if(!$('name').value.trim()){setAS('Enter Operator Name to start auto-save');return}
+ if(!$('name').value.trim()){setAS('Enter OPERATOR NAME to start auto-save');return}
  asBusy=true;
  try{const o=collect(cur==null?{}:data[cur]);if(!o.id)o.id=uid();
   if(withAtts)await syncAtts(o);
@@ -474,7 +477,7 @@ $('dlg').addEventListener('close',async()=>{clearTimeout(asT);if(AUTO)await auto
 function autoSaveNow(){if(AUTO&&$('dlg').open&&!asOff&&!asBusy&&stateSig()!==lastSig&&$('name').value.trim()){try{const o=collect(cur==null?{}:data[cur]);if(!o.id)o.id=uid();if(cur==null){data.push(o);cur=data.length-1}markSaved(o);persistQ();lastSig=stateSig()}catch(_){}}}
 window.addEventListener('pagehide',autoSaveNow);document.addEventListener('visibilitychange',()=>{if(document.hidden)autoSaveNow()});
 async function doSave(closeAfter){
- if(!$('name').value.trim()){alert('Operator name is required');$('name').focus();return false}
+ if(!$('name').value.trim()){alert('OPERATOR NAME is required');$('name').focus();return false}
  clearTimeout(asT);
  const o=collect(cur==null?{}:data[cur]);if(!o.id)o.id=uid();
  try{await syncAtts(o)}catch(e){alert('Could not save attachment: '+e)}
@@ -496,8 +499,8 @@ $('tb').onclick=e=>{const r=e.target.closest('tr.row');if(r)openEd(+r.dataset.i)
 $('q').oninput=render;
 function dl(name,mime,txt){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:mime}));a.download=name;a.click()}
 function exportTable(){
- const head=['Sr No',...SCH.map(f=>f.l),'Photo Uploaded'];
- DEVICES.forEach(d=>head.push(d+' - Model',d+' - Serial'));
+ const head=['SR NO',...SCH.map(f=>UP(f.l)),'PHOTO UPLOADED'];
+ DEVICES.forEach(d=>head.push(d+' - MODEL',d+' - SERIAL'));
  const base=head.length-DEVICES.length*2;
  const rows=data.map((o,i)=>[i+1,...SCH.map(f=>o[f.k]||''),o.photo?'Yes':'No',...DEVICES.flatMap((_,k)=>[o.kit?.[k]?.[0]||'',o.kit?.[k]?.[1]||''])]);
  const txt=new Set();SCH.forEach((f,i)=>{if(f.t=='num'||f.num)txt.add(i+1)});for(let c=base+1;c<head.length;c+=2)txt.add(c);
@@ -533,7 +536,7 @@ async function downloadXlsx(head,rows,fname){
  if(typeof XLSX!=='undefined'){
   const aoa=[head,...rows].map(r=>r.map(v=>(typeof v=='number'&&isFinite(v))?v:String(v??'')));
   const ws=XLSX.utils.aoa_to_sheet(aoa);
-  ws['!cols']=head.map((h,i)=>({wch:i==0?7:h=='Full Address'?40:/Email ID|MACHINE|LOCATION|VERIFICATION|TARNSECTION|TRANSACTION/i.test(h)?28:22}));
+  ws['!cols']=head.map((h,i)=>({wch:i==0?7:/FULL ADDRESS/i.test(h)?40:/Email ID|MACHINE|LOCATION|VERIFICATION|TARNSECTION|TRANSACTION/i.test(h)?28:22}));
   const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'Operators');
   const out=XLSX.write(wb,{bookType:'xlsx',type:'array'});
   const b=new Blob([out],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
@@ -547,7 +550,7 @@ async function downloadXlsx(head,rows,fname){
   return `<c r="${ref}"${s} t="s"><v>${si(sv)}</v></c>`};
  const all=[head,...rows];
  const sheetRows=all.map((r,ri)=>`<row r="${ri+1}">${r.map((v,ci)=>cell(v,ri,ci,ri==0?1:0)).join('')}</row>`).join('');
- const cols=head.map((h,i)=>`<col min="${i+1}" max="${i+1}" width="${i==0?7:h=='Full Address'?40:/Email ID|MACHINE|LOCATION|VERIFICATION|TARNSECTION|TRANSACTION/i.test(h)?28:22}" customWidth="1"/>`).join('');
+ const cols=head.map((h,i)=>`<col min="${i+1}" max="${i+1}" width="${i==0?7:/FULL ADDRESS/i.test(h)?40:/Email ID|MACHINE|LOCATION|VERIFICATION|TARNSECTION|TRANSACTION/i.test(h)?28:22}" customWidth="1"/>`).join('');
  const dim=`A1:${colL(Math.max(0,head.length-1))}${all.length}`;
  const ns='http://schemas.openxmlformats.org/spreadsheetml/2006/main';
  const ssXml=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><sst xmlns="${ns}" count="${tot}" uniqueCount="${ss.length}">${ss.map(t=>`<si><t xml:space="preserve">${t}</t></si>`).join('')}</sst>`;
@@ -563,12 +566,12 @@ async function downloadXlsx(head,rows,fname){
  const u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=fname;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}
 $('xl').onclick=()=>{const{head,rows}=exportTable();downloadXlsx(head,rows,'Operator_Kit_Details.xlsx')};
 $('xlf').onclick=()=>{
- const head=['Sr No',...SCH.map(f=>f.l)];
+ const head=['SR NO',...SCH.map(f=>UP(f.l))];
  const rows=data.map((o,i)=>[i+1,...SCH.map(f=>o[f.k]||'')]);
  downloadXlsx(head,rows,'Operator_Form_Details.xlsx')};
 $('xlo').onclick=()=>{
- if(!$('name').value.trim())return alert('Please enter the operator name first');
- const o=curOp(),head=['Sr No',...SCH.map(f=>f.l)],rows=[[1,...SCH.map(f=>o[f.k]||'')]] ;
+ if(!$('name').value.trim())return alert('Please enter the OPERATOR NAME first');
+ const o=curOp(),head=['SR NO',...SCH.map(f=>UP(f.l))],rows=[[1,...SCH.map(f=>o[f.k]||'')]] ;
  downloadXlsx(head,rows,safe(o.name)+'_Details.xlsx')};
 
 function parseCsvText(txt){
@@ -638,13 +641,13 @@ async function parseXlsxBuf(buf){
    if(ci>=0)r[ci]=String(val).trim()}
   if(r.some(x=>x))out.push(r)}
  return out}
-const IMP_ALIAS={'OPERATOR NAME':'name','NAME':'name','OPERATOR':'name','OPERATOR ID':'opid','OP ID':'opid','OPID':'opid','STATION ID':'stid','STATION':'stid','MACHINE ID':'mcid','MACHINE':'mcid','BLOCK NAME':'block','BLOCK':'block','TEHSIL NAME':'tehsil','TEHSIL':'tehsil','AADHAAR KENDRA LOCATION':'kloc','KENDRA LOCATION':'kloc','LOCATION':'kloc','NSEIT CERTIFICATE NO':'nsit','NSEIT NO':'nsit','CERTIFICATE NO':'nsit','NSEIT CERTIFICATE VALIDITY':'nsvalid','CERTIFICATE VALIDITY':'nsvalid','VALIDITY':'nsvalid','MOBILE NUMBER':'mobile','MOBILE NO':'mobile','MOBILE':'mobile','EMAIL ID':'email','EMAIL':'email','AADHAAR NUMBER':'aadhaar','AADHAAR NO':'aadhaar','AADHAAR':'aadhaar','PAN CARD NUMBER':'pan','PAN CARD NO':'pan','PAN NO':'pan','PAN':'pan','BANK ACCOUNT NUMBER':'acno','BANK ACCOUNT NO':'acno','ACCOUNT NUMBER':'acno','ACCOUNT NO':'acno','BANK NAME':'bank','BANK':'bank','BRANCH NAME':'branch','BRANCH':'branch','FULL ADDRESS':'addr','ADDRESS':'addr','SECURITY DEPOSIT STATUS':'secdep','SECURITY DEPOSIT':'secdep','SECURITY DEPOSIT DATE':'secdate','BANK TARNSECTION NUMBER':'banktxn','BANK TRANSACTION NUMBER':'banktxn','TRANSACTION NUMBER':'banktxn','LOCALITY':'locality','18+ PERMIT':'permit18','ADDHAAR CENTER VERIFICATION DATE':'verdate','AADHAAR CENTER VERIFICATION DATE':'verdate','VERIFICATION DATE':'verdate','AADHAAR KENDRA NAME':'kendra','AADHAAR KENDRA':'kendra'};
+const IMP_ALIAS={'OPERATOR NAME':'name','NAME':'name','OPERATOR':'name','OPERATOR ID':'opid','OP ID':'opid','OPID':'opid','STATION ID':'stid','STATION':'stid','MACHINE ID':'mcid','MACHINE':'mcid','BLOCK NAME':'block','BLOCK':'block','TEHSIL NAME':'tehsil','TEHSIL':'tehsil','AADHAAR KENDRA LOCATION':'kloc','KENDRA LOCATION':'kloc','LOCATION':'kloc','NSEIT CERTIFICATE NO':'nsit','NSEIT NO':'nsit','CERTIFICATE NO':'nsit','NSEIT CERTIFICATE VALIDITY':'nsvalid','CERTIFICATE VALIDITY':'nsvalid','VALIDITY':'nsvalid','MOBILE NUMBER':'mobile','MOBILE NO':'mobile','MOBILE':'mobile','EMAIL ID':'email','EMAIL':'email','AADHAAR NUMBER':'aadhaar','AADHAAR NO':'aadhaar','AADHAAR':'aadhaar','PAN CARD NUMBER':'pan','PAN CARD NO':'pan','PAN NO':'pan','PAN':'pan','BANK ACCOUNT NUMBER':'acno','BANK ACCOUNT NO':'acno','ACCOUNT NUMBER':'acno','ACCOUNT NO':'acno','BANK NAME':'bank','BANK':'bank','BRANCH NAME':'branch','BRANCH':'branch','IFSC CODE':'ifsc','IFSC':'ifsc','FULL ADDRESS':'addr','ADDRESS':'addr','SECURITY DEPOSIT STATUS':'secdep','SECURITY DEPOSIT':'secdep','SECURITY DEPOSIT DATE':'secdate','BANK TARNSECTION NUMBER':'banktxn','BANK TRANSACTION NUMBER':'banktxn','TRANSACTION NUMBER':'banktxn','LOCALITY':'locality','18+ PERMIT':'permit18','ADDHAAR CENTER VERIFICATION DATE':'verdate','AADHAAR CENTER VERIFICATION DATE':'verdate','VERIFICATION DATE':'verdate','AADHAAR KENDRA NAME':'kendra','AADHAAR KENDRA':'kendra'};
 const IMP_IGN=new Set(['SR NO','SR. NO','SR. NO.','S NO','S.NO','S.NO.','SR','PHOTO UPLOADED','PHOTO','LAST SAVED']);
 const nh=s=>NORM(s).replace(/[.:\-*]+$/g,'').trim();
 function mapImpCols(hdr){
  return hdr.map((raw,ci)=>{const h=nh(raw);if(!h||IMP_IGN.has(h))return null;
   let f=SCH.find(x=>nh(x.l)===h||(x.pl&&nh(x.pl)===h)||x.k.toUpperCase()===h);
-  if(!f&&IMP_ALIAS[h]){const ak=IMP_ALIAS[h];f=SCH.find(x=>x.k===ak||((ak==='secdate'&&/security\s*deposit\s*date/i.test(x.l))||(ak==='banktxn'&&/bank\s*(tarnsection|transaction)/i.test(x.l))||(ak==='verdate'&&/a+d+h+a+r.*verification\s*date/i.test(x.l))))}
+  if(!f&&IMP_ALIAS[h]){const ak=IMP_ALIAS[h];f=SCH.find(x=>x.k===ak||((ak==='secdate'&&/security\s*deposit\s*date/i.test(x.l))||(ak==='banktxn'&&/bank\s*(tarnsection|transaction)/i.test(x.l))||(ak==='verdate'&&/a+d+h+a+r.*verification\s*date/i.test(x.l))||(ak==='ifsc'&&/ifsc/i.test(x.l))))}
   if(f)return{ci,type:'field',k:f.k,l:f.l};
   for(let k=0;k<DEVICES.length;k++){const d=NORM(DEVICES[k]);if(h===d+' - MODEL'||h===d+' MODEL')return{ci,type:'kit',k,j:0,l:raw};if(h===d+' - SERIAL'||h===d+' SERIAL')return{ci,type:'kit',k,j:1,l:raw}}
   return{ci,type:'unmatched',raw:String(raw||'').trim()}})}
@@ -658,7 +661,7 @@ $('xli').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)re
   else grid=await parseXlsxBuf(await f.arrayBuffer());
   if(!grid||grid.length<2){alert('No data rows found in this file.');return}
   let hi=0,best=-1;for(let r=0;r<Math.min(5,grid.length-1);r++){const sc=mapImpCols(grid[r]).filter(m=>m&&m.type!=='unmatched').length;if(sc>best){best=sc;hi=r}}
-  if(best<1){alert('Could not match column headers (like Operator Name, Operator ID, Mobile Number). Please check the Excel header row.');return}
+  if(best<1){alert('Could not match column headers (like OPERATOR NAME, OPERATOR ID, MOBILE NUMBER). Please check the Excel header row.');return}
   const cols=mapImpCols(grid[hi]),rows=grid.slice(hi+1).filter(r=>r.some(v=>String(v||'').trim()!==''));
   const fCol=k=>cols.find(m=>m&&m.type==='field'&&m.k===k);
   const cName=fCol('name'),cOpid=fCol('opid'),cAdh=fCol('aadhaar');
@@ -683,7 +686,7 @@ $('iok').onclick=()=>{
  if(!impPend)return;
  const{cols,rows}=impPend,addNew=$('iaddnew').checked,ovBlank=$('iblank').checked,mkNewCol=$('inewcol').checked;
  impPend=null;$('idlg').close();
- if(mkNewCol){cols.forEach(m=>{if(m&&m.type==='unmatched'&&m.raw){const nf={k:'cf_'+uid(),l:m.raw,t:'text'};SCH.push(nf);m.type='field';m.k=nf.k;m.l=nf.l}});saveSchema()}
+ if(mkNewCol){cols.forEach(m=>{if(m&&m.type==='unmatched'&&m.raw){const nf={k:'cf_'+uid(),l:UP(m.raw),t:'text'};SCH.push(nf);m.type='field';m.k=nf.k;m.l=nf.l}});saveSchema()}
  const fCol=k=>cols.find(m=>m&&m.type==='field'&&m.k===k);
  const cName=fCol('name'),cOpid=fCol('opid'),cAdh=fCol('aadhaar');
  let upd=0,add=0;
@@ -729,7 +732,7 @@ async function applyRestore(mode){
  const inc=[...map.values()];
  for(const o of inc){if(o.attsData){for(const [k,v] of Object.entries(o.attsData)){try{await attPut(k,await (await fetch(v)).blob())}catch(_){}}delete o.attsData}
   if(o.attData){try{await attPut(o.id,await (await fetch(o.attData)).blob())}catch(_){}delete o.attData}}
- flds.forEach(f=>{if(!SCH.some(x=>x.k==f.k)&&!DELK.includes(f.k))SCH.push(f)});saveSchema();
+ flds.forEach(f=>{if(!SCH.some(x=>x.k==f.k)&&!DELK.includes(f.k)){f.l=UP(f.l);if(f.pl)f.pl=UP(f.pl);SCH.push(f)}});saveSchema();
  let add=0,upd=0;
  if(mode=='replace'){data=inc;add=inc.length}
  else inc.forEach(o=>{const ad=(o.aadhaar||'').trim();let i=data.findIndex(x=>x.id==o.id);if(i<0&&ad)i=data.findIndex(x=>(x.aadhaar||'').trim()==ad);
@@ -809,7 +812,7 @@ async function drawPage(o,mode,pg,LY){
  const signBox=async sy=>{c.fillStyle='#000';c.font=`14px ${FONT}`;c.fillText('Signature with Date:',LX,sy+14);c.strokeRect(PWd-30-200,sy,200,60);
   const sg=await loadSrc(o.sign);if(sg){const bw=188,bh=50,r=Math.min(bw/sg.width,bh/sg.height),w=sg.width*r,h=sg.height*r;c.drawImage(sg,PWd-30-200+(200-w)/2,sy+(60-h)/2,w,h)}};
  const drawField=i=>{const [k,lab]=FLD[i],r=LY.rects[i];
-  c.fillStyle='#000';fitText(c,lab,LX,r.y+r.h/2+FS*.36,FX-LX-8,FS,false);
+  c.fillStyle='#000';fitText(c,UP(lab),LX,r.y+r.h/2+FS*.36,FX-LX-8,FS,false);
   c.strokeRect(r.x,r.y,r.w,r.h);
   if(mode=='flat'||!latin(o[k])){c.fillStyle='#000';c.font=`${FS}px ${FONT}`;const st=r.y+(r.h-r.lines.length*LH)/2;
    r.lines.forEach((t,j)=>c.fillText(t,r.x+5,st+j*LH+LH/2+FS*.36))}};
@@ -874,14 +877,14 @@ async function makePdf(items,editable,fname){
  catch(e){alert('Problem creating PDF: '+e.message)}finally{document.body.style.cursor=busy}}
 const curOp=()=>collect({});
 const allItems=async()=>{const r=[];for(const o of data)r.push({o,blobs:await atBlobs(o.atts)});return r};
-$('pe').onclick=async()=>{if(!$('name').value.trim())return alert('Please enter the operator name first');const o=curOp();makePdf([{o,blobs:await atBlobs(atl)}],true,safe(o.name)+'_Editable.pdf')};
-$('pn').onclick=async()=>{if(!$('name').value.trim())return alert('Please enter the operator name first');const o=curOp();makePdf([{o,blobs:await atBlobs(atl)}],false,safe(o.name)+'_NonEditable.pdf')};
+$('pe').onclick=async()=>{if(!$('name').value.trim())return alert('Please enter the OPERATOR NAME first');const o=curOp();makePdf([{o,blobs:await atBlobs(atl)}],true,safe(o.name)+'_Editable.pdf')};
+$('pn').onclick=async()=>{if(!$('name').value.trim())return alert('Please enter the OPERATOR NAME first');const o=curOp();makePdf([{o,blobs:await atBlobs(atl)}],false,safe(o.name)+'_NonEditable.pdf')};
 $('ae').onclick=async()=>makePdf(await allItems(),true,'All_Operators_Editable.pdf');
 $('an').onclick=async()=>makePdf(await allItems(),false,'All_Operators_NonEditable.pdf');
 
 const XL=[{"m":"Laxmikant","v":{"name":"LAXMI KANT NIRMALKAR","stid":"54263","mcid":"INSYDE CORP.55B93690-E71B-4762-89B6-C2E490646BC3","opid":"2084_S_Laxmikant","mobile":"9424137277","block":"BODLA","kloc":"TEHSIL OFFICE RENGAKHAR KALA","secdep":"YES","locality":"URBAN","permit18":"YES"}},{"m":"Chhabi","v":{"name":"CHHABILAL PATEL","stid":"54264","mcid":"INSYDE CORP.D72E5394-0C16-96F3-63A0-24D6CAFEFDBC","opid":"Chhbp_GovKbdm","mobile":"9981337681","block":"BODLA","kloc":"GRAM PANCHAYAT BHAVAN BHONDA","secdep":"YES","locality":"URBAN","permit18":"NO"}},{"m":"Mukesh","v":{"name":"MUKESH KUMAR BAGHEL","stid":"54265","mcid":"INSYDE CORP.015A523B-3095-7E71-F3FE-2240767DBCE4","opid":"2084_S_mukeshkam","mobile":"8319885580","block":"BODLA","kloc":"JANPAD PANCHAYAT BODLA","secdep":"YES","locality":"URBAN","permit18":"NO"}},{"m":"Pramod","v":{"name":"PRAMOD KHARE","stid":"54266","mcid":"INSYDE CORP.EF014C5A-EB08-7F37-51BC-88365A891085","opid":"Pramdk_GovKbdm","mobile":"8349231888","block":"BODLA","kloc":"NAGAR PANCHAYAT BODLA","secdep":"YES","locality":"URBAN","permit18":"YES"}},{"m":"Vishun","v":{"name":"VISHNU SAHU","stid":"54267","mcid":"INSYDE CORP.DA68C18D-E297-B22C-CB9D-0E22333A1A25","opid":"2084_S_KWDHAVINU","mobile":"7697479412","block":"BODLA","kloc":"SDM OFFICE BODLA","secdep":"YES","locality":"URBAN","permit18":"YES"}},{"m":"Govind","v":{"name":"GOVIND RAM","stid":"54268","mcid":"INSYDE CORP.B2349ECE-E464-24DF-E1ED-D4D5BD21DFBD","opid":"2084_S_KWDRAVIGO","mobile":"6261565940","block":"BODLA","kloc":"GRAM PANCHAYAT BAIJALPUR BODLA","secdep":"YES","locality":"RURAL","permit18":"NO"}},{"m":"Suresh Chandeswar","v":{"name":"SURESH KUMAR CHANDESHWAR","stid":"54269","mcid":"INSYDE CORP.7F1FC0C9-BB7B-B4B6-593E-DE471321BCA6","opid":"2084_S_Sureshkc","mobile":"9691161144","block":"SAHASPUR LOHARA","kloc":"GRAM PANCHAYAT BIDORA S LOHARA","secdep":"YES","locality":"RURAL","permit18":"NO"}},{"m":"Samim","v":{"name":"SAMIMUDDIN KHAN","stid":"54270","mcid":"INSYDE CORP.EF68ADDB-8CEA-06A4-7F98-0F9F97A2BAD8","opid":"2084_S_Samimkhan","mobile":"9630869401","block":"KAWARDHA","kloc":"NAGAR PALIKA KAWARDHA","secdep":"YES","locality":"URBAN","permit18":"YES"}},{"m":"Pooja","v":{"name":"POOJA","stid":"54271","mcid":"INSYDE CORP.9F3ADAD8-C05C-43D3-24A8-E6ED741ABB62","opid":"2084_S_KWDJAPOOS","mobile":"8085038505","block":"KAWARDHA","kloc":"COLLECTOR OFFICE KAWARDHA","secdep":"YES","locality":"URBAN","permit18":"NO"}},{"m":"Ankush","v":{"name":"POOJA KESHARWANI","stid":"54272","mcid":"INSYDE CORP.A62F9C93-ED67-41F0-F87B-7414B1E09281","opid":"2084_S_KWDPOOJKE","mobile":"7489498396","block":"KAWARDHA","kloc":"DEO OFFICE KAWARDHA","secdep":"YES","locality":"URBAN","permit18":"NO"}},{"m":"Hemlal","v":{"name":"TANKESHVAR PATEL","stid":"54273","mcid":"INSYDE CORP.689AC7E7-958D-8479-95E7-3F9F370BCF24","opid":"2084_S_KWDTANKPT","mobile":"7898775728","block":"KAWARDHA","kloc":"TEHSIL OFFICE KAWARDHA","secdep":"YES","locality":"URBAN","permit18":"YES"}},{"m":"Zakir","v":{"name":"MOHAMMAD JAKIR","stid":"54274","mcid":"INSYDE CORP.DA0E3776-4A49-547E-2C46-DD626FA68452","opid":"2084_S_KWDJAKMOH","mobile":"7771884947","block":"KAWARDHA","kloc":"JANPAD PANCHAYAT KAWARDHA","secdep":"YES","locality":"URBAN","permit18":"NO"}},{"m":"Raghu","v":{"name":"RAGHAVENDRA SINGH SONI","stid":"54275","mcid":"INSYDE CORP.68B53870-49C8-28DE-2878-D96EF2354C2C","opid":"Ragss_GovKbdm","mobile":"9406208005","block":"KAWARDHA","kloc":"NAGAR PANCHAYAT PIPARIYA","secdep":"YES","locality":"URBAN","permit18":"YES"}},{"m":"Durgesh","v":{"name":"DURGESH KUMAR SAHU","stid":"54276","mcid":"INSYDE CORP.F0705034-B64B-7FB9-E2A9-A29281A5AB8D","opid":"2084_S_Dusaheskw","mobile":"9993224668","block":"KAWARDHA","kloc":"NAGAR PANCHAYAT INDOURI","secdep":"YES","locality":"URBAN","permit18":"YES"}},{"m":"Kamal","v":{"name":"KAMAL KANT NAVIK","stid":"54277","mcid":"INSYDE CORP.754BC018-7FCB-FD48-E8AF-2F82BCF460E8","opid":"2084_S_MALKANTNA","mobile":"8817911400","block":"KAWARDHA","kloc":"TEHSIL OFFICE PIPARIYA","secdep":"YES","locality":"URBAN","permit18":"YES"}},{"m":"Laxman","v":{"name":"LAXMAN PATEL","stid":"54278","mcid":"INSYDE CORP.3A2FE5BF-9DF1-DA92-9D36-562B14CC95A8","opid":"2084_S_laxmanpat","mobile":"8463072057","block":"SAHASPUR LOHARA","kloc":"SDM OFFICE S LOHARA","secdep":"YES","locality":"URBAN","permit18":"NO"}},{"m":"Narrotam","v":{"name":"NAROTTAM PATEL","stid":"54281","mcid":"INSYDE CORP.B791CF52-2C46-DB92-1EDF-3493EDB06545","opid":"Narp_GovKbdm","mobile":"8234871052","block":"SAHASPUR LOHARA","kloc":"TEHSIL OFFICE S LOHARA","secdep":"YES","locality":"URBAN","permit18":"YES"}},{"m":"Rohit Rajak","v":{"name":"ROHIT NIRMALKAR","stid":"54282","mcid":"INSYDE CORP.09DA345E-D0BA-0006-0E8C-94357B2BCD60","opid":"2084_S_Rohitknir","mobile":"7898369707","block":"PANDARIYA","kloc":"TEHSIL OFFICE KUNDA","secdep":"YES","locality":"URBAN","permit18":"YES"}},{"m":"Deepak","v":{"name":"DEEPAK KUMAR","stid":"54283","mcid":"INSYDE CORP.E7594BC1-49AA-6E06-FAF6-0EF7847CF929","opid":"2084_S_KWDKRDPAE","mobile":"9754968685","block":"PANDARIYA","kloc":"JANPAD PANCHAYAT PANDARIYA","secdep":"YES","locality":"URBAN","permit18":"NO"}},{"m":"Ramnarayan","v":{"name":"RAMNARAYAN SAHU","stid":"54284","mcid":"INSYDE CORP.CEA1727C-8699-C55D-9824-B33289170CB8","opid":"2084_S_Ramnarkwd","mobile":"7898280532","block":"PANDARIYA","kloc":"TEHSIL OFFICE PANDARIYA","secdep":"YES","locality":"URBAN","permit18":"YES"}},{"m":"Jugesh","v":{"name":"JUGESH KUMAR NISHAD","stid":"54285","mcid":"INSYDE CORP.66ECFDE5-1B2C-5D81-F214-E3F2A676CCB4","opid":"2084_S_KWDNISGUJ","mobile":"9516654010","block":"PANDARIYA","kloc":"SDM OFFICE PANDARIYA","secdep":"YES","locality":"URBAN","permit18":"NO"}},{"m":"Vinod Panda","v":{"name":"VINOD KUMAR GUPTA","stid":"54286","mcid":"INSYDE CORP.7F7BAFDA-9611-EC81-7F53-F1077EEA3FD7","opid":"Vindk_GovKbdm","mobile":"9981697769","block":"PANDARIYA","kloc":"NAGAR PANCHAYAT PANDATARI","secdep":"YES","locality":"URBAN","permit18":"NO"}},{"m":"Kamod","v":{"name":"KAMOD KUMAR","stid":"54287","mcid":"INSYDE CORP.DF1F8BB7-608D-7CB7-F1B9-D3B783BAC2F0","opid":"2084_S_KWDKMRODM","mobile":"9179469891","block":"PANDARIYA","kloc":"NAGAR PALIKA PANDARIYA","secdep":"YES","locality":"URBAN","permit18":"YES"}},{"m":"Kailash","v":{"name":"KAILASH KUMAR SAHU","stid":"54289","mcid":"INSYDE CORP.16AB9EBD-7D34-E03A-9C6B-4D3EEED277CF","opid":"2084_S_KWDKAILSA","mobile":"7898025930","block":"SAHASPUR LOHARA","kloc":"JANPAD PANCHAYAT S LOHARA","secdep":"YES","locality":"URBAN","permit18":"NO"}},{"m":"Balkrish","v":{"name":"ROHIT KUMAR SAKAT","stid":"54291","mcid":"INSYDE CORP.1003E14B-F9E3-16C0-F92A-B67BD2ECF5DE","opid":"2084_S_Rohitkuma","mobile":"7999698085","block":"PANDARIYA","kloc":"GRAM PANCHAYAT KODVAGODAN","secdep":"YES","locality":"RURAL","permit18":"NO"}},{"m":"Jitendra","v":{"name":"JITENDRA PALI","stid":"54295","mcid":"INSYDE CORP.4B397FB4-FCBF-D04C-4443-BFEDDCC79F82","opid":"2084_S_Jitenpali","mobile":"9098915007","block":"BODLA","kloc":"GRAM PANCHAYAT CHILPHI","secdep":"YES","locality":"RURAL","permit18":"NO"}},{"m":"Uttam","v":{"name":"UTTAM KUMAR BHATT","stid":"54296","mcid":"INSYDE CORP.55CFF49A-480D-BB23-8BAB-1570CCFD9EB6","opid":"2084_S_Uttamkkwd","mobile":"9981941597","block":"PANDARIYA","kloc":"TEHSIL OFFICE KUKDUR","secdep":"YES","locality":"URBAN","permit18":"NO"}},{"m":"Rohit Jaiswal","v":{"name":"ROHIT KUMAR JAISWAL","stid":"54297","mcid":"INSYDE CORP.5529FEB0-8955-ED86-DBA7-BDD13B87989A","opid":"Rohk_GovKbdm","mobile":"9754957187","block":"KAWARDHA","kloc":"GRAM PANCHAYAT KOSMONDA","secdep":"YES","locality":"RURAL","permit18":"NO"}},{"m":"Ashok Singroll","v":{"name":"ASHOK KUMAR SINGROUL","stid":"54298","mcid":"INSYDE CORP.24CAC306-B5BA-93A1-08E1-116B5EB700FB","opid":"2084_S_Ashoksi","mobile":"7509362929","block":"PANDARIYA","kloc":"GRAM PANCHAYAT DAMAPUR","secdep":"YES","locality":"RURAL","permit18":"NO"}},{"m":"Mordhawaj","v":{"name":"MORADHWAJ SAHU","stid":"54299","mcid":"INSYDE CORP.F133C584-82CC-2A0F-BE3F-B14CC3077AE1","opid":"2084_S_moradhwaj","mobile":"8224838463","block":"KAWARDHA","kloc":"GRAM PANCHAYAT KOYLARI","secdep":"YES","locality":"RURAL","permit18":"NO"}},{"m":"Birendra","v":{"name":"BIRENDRA KUMAR SAHU","stid":"54300","mcid":"INSYDE CORP.5F039BD8-DBE0-19C7-EAA9-1CAB3EE313F0","opid":"Birek_GovKbdm","mobile":"8719850351","block":"SAHASPUR LOHARA","kloc":"GRAM PANCHAYAT SINGHANPURI JUNGLE","secdep":"YES","locality":"RURAL","permit18":"NO"}},{"m":"Basant","v":{"name":"BASANT KUMAR GUPTA","stid":"54301","mcid":"INSYDE CORP.BFFD021E-D805-D8EE-3668-988BC4F973AD","opid":"2084_S_KWDBASKGU","mobile":"9685926296","block":"BODLA","kloc":"GRAM PANCHAYAT PODI","secdep":"YES","locality":"RURAL","permit18":"NO"}},{"m":"Panch Ram","v":{"name":"PANCH RAM","stid":"54302","mcid":"INSYDE CORP.6EB58777-612B-EB2C-E5F1-5A1D11E6EB6B","opid":"2084_S_KWDMATEPA","mobile":"9399027359","block":"BODLA","kloc":"GRAM PANCHAYAT TARGAON JUNGLE","secdep":"YES","locality":"RURAL","permit18":"NO"}},{"m":"Pramanad","v":{"name":"PARMANAND SAHU","stid":"54304","mcid":"INSYDE CORP.4042F43C-02AE-13CA-0369-655E88614820","opid":"2084_S_KWDSAHPAR","mobile":"9399544937","block":"SAHASPUR LOHARA","kloc":"NAGAR PANCHAYAT S LOHARA","secdep":"YES","locality":"URBAN","permit18":"NO"}},{"m":"Tiwan Patel","v":{"name":"TIWAN PATEL","stid":"54305","mcid":"AMI25BBB602-CA98-48C6-1CC0-D048B49A3804","opid":"2084_S_Tiwanpate","mobile":"7869062750","block":"BODLA","kloc":"GRAM PANCHAYAT BHAVAN CHIKHALI","secdep":"YES","locality":"RURAL","permit18":"NO"}},{"m":"Manoj","v":{"name":"MANOJ KUMAR","stid":"54306","mcid":"AMIFC5AA03D-940A-8EA6-8156-22333CBAC8B1","opid":"2084_S_KWDKUMMAN","mobile":"7509374665","block":"KAWARDHA","kloc":"GRAM PANCHAYAT BHAVAN BIRKONA","secdep":"YES","locality":"RURAL","permit18":"NO"}},{"m":"Bhuvan","v":{"name":"BHUVAN SAHU","stid":"54307","mcid":"AMI6965944F-971D-69CF-33C6-1D9A482FE961","opid":"2084_S_KWDUHAHUB","mobile":"9131356129","block":"KAWARDHA","kloc":"GRAM PANCHAYAT BHAVAN BHAGUTOLA","secdep":"YES","locality":"RURAL","permit18":"NO"}},{"m":"Mitlesh","v":{"name":"MITHLESH PATLE","stid":"54308","mcid":"AMI2956D107-EE7B-8FD0-2D9D-1C97A650AE05","opid":"2084_S_KWDPAHTIM","mobile":"7772949353","block":"BODLA","kloc":"GRAM PANCHAYAT JHALMALA","secdep":"YES","locality":"RURAL","permit18":"NO"}},{"m":"Bhikham","v":{"name":"BHIKHAM YADAV","stid":"54309","mcid":"AMIF28F9035-444C-18C8-2FC3-9D7AE0937584","opid":"2084_S_Bhikhakwd","mobile":"9993089389","block":"BODLA","kloc":"GRAM PANCHAYAT BHAVAN KHARA","secdep":"YES","locality":"RURAL","permit18":"NO"}},{"m":"Gopi","v":{"name":"GOPICHAND PATEL","stid":"54310","mcid":"AMI3EA10233-1519-F79E-0BB9-F98296967E33","opid":"2084_S_Gopichkwd","mobile":"7224976787","block":"PANDARIYA","kloc":"GRAM PANCHAYAT BHAVAN MAHLI","secdep":"YES","locality":"RURAL","permit18":"NO"}},{"m":"Bhupendra","v":{"name":"BHUPENDRA SAHU","stid":"54311","mcid":"AMI90A7574E-7D81-F81A-2239-F2C1FF4285DF","opid":"2084_S_KWDBHUSAU","mobile":"9993493774","block":"SAHASPUR LOHARA","kloc":"GRAM PANCHAYAT BHAVAN UDIYA KALA","secdep":"YES","locality":"RURAL","permit18":"NO"}}];
 function applyExcel(){const k='aadhaarImp_inent';let done=0;try{done=localStorage.getItem(k)}catch(_){}
- [['secdep','Security Deposit Status',['YES','NO']],['locality','Locality',['URBAN','RURAL']],['permit18','18+ Permit',['YES','NO']]].forEach(([key,l,o])=>{if(!hasF(key)&&!DELK.includes(key))SCH.push({k:key,l,t:'sel',o})});saveSchema();
+ [['secdep','SECURITY DEPOSIT STATUS',['YES','NO']],['locality','LOCALITY',['URBAN','RURAL']],['permit18','18+ PERMIT',['YES','NO']]].forEach(([key,l,o])=>{if(!hasF(key)&&!DELK.includes(key))SCH.push({k:key,l,t:'sel',o})});saveSchema();
  if(done)return;const used=new Set();
  XL.forEach(x=>{const v=x.v,free=d=>!used.has(d);
   let o=data.find(d=>free(d)&&UP(d.opid)===UP(v.opid))||data.find(d=>free(d)&&UP(d.name).trim()===v.name)||(x.m&&data.find(d=>free(d)&&UP(d.name).trim()===UP(x.m)));
@@ -897,7 +900,7 @@ function applyRenames(){const k='aadhaarImp_rename4';try{if(localStorage.getItem
  try{localStorage.setItem(KEY,JSON.stringify(data));localStorage.setItem(k,'1')}catch(e){alert('Could not save (storage may be full). Please take a backup.')}}
 const NSX=[["2084_S_KWDMATEPA","PANCH RAM","","NS835926","26-10-2027"],["2084_S_KWDKAILSA","KAILASH KUMAR SAHU","","NS756563","16-05-2026"],["2084_S_KWDSAHPAR","PARMANAND SAHU","","NS823039","23-08-2027"],["2084_S_Rohitkuma","ROHIT KUMAR SAKAT","","NS821023","22-07-2027"],["2084_S_Jitenpali","JITENDRA PALI","","NS870134","31-01-2028"],["2084_S_Uttamkkwd","UTTAM KUMAR BHATT","","NS841533","19-11-2027"],["Rohk_GovKbdm","ROHIT KUMAR JAISWAL","","NS912642","31-03-2029"],["2084_S_Ashoksi","ASHOK KUMAR SINGROUL","","NS766864","22-07-2026"],["2084_S_moradhwaj","MORADHWAJ SAHU","","NS784759","19-11-2026"],["Birek_GovKbdm","BIRENDRA KUMAR SAHU","","NS760905","13-06-2026"],["2084_S_KWDBASKGU","BASANT KUMAR GUPTA","","NS824209","26-08-2027"],["2084_S_KWDKMRODM","KAMOD KUMAR","","NS833212","16-10-2027"],["2084_S_Gopichkwd","GOPICHAND PATEL","","NS833241","15-10-2027"],["2084_S_Tiwanpate","TIWAN PATEL","","NS813727","17-04-2027"],["2084_S_KWDPAHTIM","MITHLESH PATLE","","NS833371","15-10-2027"],["2084_S_Bhikhakwd","BHIKHAM YADAV","","NS833344","15-10-2027"],["2084_S_KWDBHUSAU","BHUPENDRA SAHU","","NS841902","19-11-2027"],["2084_S_KWDUHAHUB","BHUVAN SAHU","","NS701753","27-07-2025"],["2084_S_KWDKUMMAN","MANOJ KUMAR","","NS114539","12-04-2019"],["Lokj_GovKbdm","LOKNATH JAIWAL","LOKNAATH","NS757641","23-05-2026"],["2084_S_hemantsah","HEMANT SAHU","HEMANT","NS930488","25-05-2029"],["Pekls_GovKbdm","PEKHAN LAL SAHU","PEKHAN","NS786213","25-11-2026"],["2084_S_KWDJAKMOH","MOHAMMAD JAKIR","","NS857180","29-12-2027"],["Chhbp_GovKbdm","CHHABILAL PATEL","","NS822437","07-08-2027"],["2084_S_mukeshkam","MUKESH KUMAR BAGHEL","","NS817421","29-05-2027"],["Pramdk_GovKbdm","PRAMOD KHARE","","NS766731","24-07-2026"],["2084_S_KWDHAVINU","VISHNU SAHU","","NS855682","26-12-2027"],["2084_S_KWDRAVIGO","GOVIND RAM","","NS871689","08-02-2028"],["2084_S_Sureshkc","SURESH KUMAR CHANDESHWAR","","NS763848","29-06-2026"],["2084_S_Samimkhan","SAMIMUDDIN KHAN","","NS915724","31-03-2029"],["2084_S_KWDJAPOOS","POOJA","","NS856692","28-12-2027"],["2084_S_KWDPOOJKE","POOJA KESHARWANI","","NS839287","12-11-2027"],["2084_S_KWDTANKPT","TANKESHVAR PATEL","","NS917156","03-02-2029"],["2084_S_Laxmikant","LAXMI KANT NIRMALKAR","","NS820756","17-07-2027"],["Ragss_GovKbdm","RAGHAVENDRA SINGH SONI","","NS912597","31-03-2029"],["2084_S_Dusaheskw","DURGESH KUMAR SAHU","","NS755768","09-05-2026"],["2084_S_MALKANTNA","KAMAL KANT NAVIK","","NS918995","18-02-2029"],["2084_S_laxmanpat","LAXMAN PATEL","","NS842926","24-11-2027"],["Narp_GovKbdm","NAROTTAM PATEL","","NS760787","13-06-2026"],["2084_S_Rohitknir","ROHIT NIRMALKAR","","NS766204","19-07-2026"],["2084_S_KWDKRDPAE","DEEPAK KUMAR","","NS817711","31-05-2027"],["2084_S_Ramnarkwd","RAMNARAYAN SAHU","","NS873839","18-02-2028"],["2084_S_KWDNISGUJ","JUGESH KUMAR NISHAD","","NS869204","29-01-2028"],["Vindk_GovKbdm","VINOD KUMAR GUPTA","","NS912631","26-12-2028"]];
 function applyNseit(){const k='aadhaarImp_nseit';
- if(!hasF('nsvalid')&&!DELK.includes('nsvalid')){const i=SCH.findIndex(f=>f.k=='nsit');SCH.splice(i<0?SCH.length:i+1,0,{k:'nsvalid',l:'Certificate Validity',t:'text'});saveSchema()}
+ if(!hasF('nsvalid')&&!DELK.includes('nsvalid')){const i=SCH.findIndex(f=>f.k=='nsit');SCH.splice(i<0?SCH.length:i+1,0,{k:'nsvalid',l:'CERTIFICATE VALIDITY',t:'text'});saveSchema()}
  try{if(localStorage.getItem(k))return}catch(_){}
  NSX.forEach(([id,name,short,no,valid])=>{const by=n=>n&&data.find(d=>UP(d.name).trim()===n);
   const o=data.find(d=>UP(d.opid)===UP(id))||by(name)||by(short);if(!o)return;
