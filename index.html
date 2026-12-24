@@ -71,7 +71,7 @@ tr.row.expired td,tr.row.expired:hover td{background:#f8b4b4;color:#5c0000}
  <button id="add">+ New Operator</button><button class="sec" id="mfb">⚙ Manage Fields</button><button class="sec" id="dbb">📊 Dashboard</button><button class="sec" id="smb" title="Switch between automatic and manual saving">💾 Save Mode: Auto</button>
  <button id="xl">⬇ Download Excel (.xlsx)</button>
  <button class="sec" id="xlf">⬇ Excel (Form Fields Only)</button>
- <label class="btn sec" style="margin:0;font-weight:400">📥 Import Excel (.xlsx/.csv)<input type="file" id="xli" accept=".xlsx,.csv" hidden></label>
+ <label class="btn sec" style="margin:0;font-weight:400">📥 Import Excel (.xlsx/.csv)<input type="file" id="xli" accept=".xlsx,.xls,.csv" hidden></label>
  <button class="sec" id="csv">⬇ CSV Export</button>
  <button class="sec" id="bk">💾 Backup</button>
  <label class="btn sec" style="margin:0;font-weight:400">⬆ Restore (1 or more files)<input type="file" id="rs" accept=".json" multiple hidden></label>
@@ -139,6 +139,7 @@ tr.row.expired td,tr.row.expired:hover td{background:#f8b4b4;color:#5c0000}
 </div></div>
 <div class="df"><button type="button" class="sec" id="fcx">Cancel</button><button type="button" id="fok">Add Field</button></div></dialog>
 <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <script>
 const DEVICES=["LAPTOP","MONITOR","MULTIFUNCTION DEVICE","WHITE SCREEN WITH STAND","FOCUS LIGHT WITH BULB","SURGE PROTECTOR SPIKE","IRIS SCANNER","WEB CAMERA","SLAP SCANNER (BIO)","GLOBAL NAVIGATION (GNSS) DEVICE","SINGLE FINGER PRINT RD L1 DEVICE","SINGLE IRIS SCANNER RD DEVICE","USB HUB"];
 const SEED=[
@@ -529,6 +530,15 @@ async function makeZip(files,mime){
 const xe=s=>{let t=String(s??'');if(t.toWellFormed)t=t.toWellFormed();return t.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F\uFFFE\uFFFF]/g,'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')};
 const colL=n=>{let s='';n++;while(n>0){const m=(n-1)%26;s=String.fromCharCode(65+m)+s;n=Math.floor((n-1)/26)}return s};
 async function downloadXlsx(head,rows,fname){
+ if(typeof XLSX!=='undefined'){
+  const aoa=[head,...rows].map(r=>r.map(v=>(typeof v=='number'&&isFinite(v))?v:String(v??'')));
+  const ws=XLSX.utils.aoa_to_sheet(aoa);
+  ws['!cols']=head.map((h,i)=>({wch:i==0?7:h=='Full Address'?40:/Email ID|MACHINE|LOCATION|VERIFICATION|TARNSECTION|TRANSACTION/i.test(h)?28:22}));
+  const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'Operators');
+  const out=XLSX.write(wb,{bookType:'xlsx',type:'array'});
+  const b=new Blob([out],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+  const u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=fname;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);
+  return}
  const ss=[],sm=new Map();let tot=0;
  const si=v=>{tot++;const t=xe(v);let i=sm.get(t);if(i===undefined){i=ss.length;ss.push(t);sm.set(t,i)}return i};
  const cell=(v,r,c,st)=>{const ref=colL(c)+(r+1),s=st?` s="${st}"`:'';
@@ -548,7 +558,7 @@ async function downloadXlsx(head,rows,fname){
   {name:'xl/_rels/workbook.xml.rels',data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/><Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/sharedStrings" Target="sharedStrings.xml"/></Relationships>'},
   {name:'xl/styles.xml',data:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="${ns}"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FFE8EEF5"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="2"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`},
   {name:'xl/sharedStrings.xml',data:ssXml},
-  {name:'xl/worksheets/sheet1.xml',data:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="${ns}"><dimension ref="${dim}"/><sheetViews><sheetView tabSelected="1" workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/><selection activeCell="A2" sqref="A2"/></sheetView></sheetViews><sheetFormatPr defaultRowHeight="15"/><cols>${cols}</cols><sheetData>${sheetRows}</sheetData></worksheet>`}];
+  {name:'xl/worksheets/sheet1.xml',data:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="${ns}"><dimension ref="${dim}"/><sheetViews><sheetView tabSelected="1" workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/><selection pane="bottomLeft" activeCell="A2" sqref="A2"/></sheetView></sheetViews><sheetFormatPr defaultRowHeight="15"/><cols>${cols}</cols><sheetData>${sheetRows}</sheetData></worksheet>`}];
  const b=await makeZip(files,'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
  const u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=fname;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}
 $('xl').onclick=()=>{const{head,rows}=exportTable();downloadXlsx(head,rows,'Operator_Kit_Details.xlsx')};
@@ -640,7 +650,12 @@ function mapImpCols(hdr){
   return{ci,type:'unmatched',raw:String(raw||'').trim()}})}
 let impPend=null;
 $('xli').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
- try{const grid=/\.csv$/i.test(f.name)?parseCsvText(await f.text()):await parseXlsxBuf(await f.arrayBuffer());
+ try{let grid;
+  if(/\.csv$/i.test(f.name))grid=parseCsvText(await f.text());
+  else if(typeof XLSX!=='undefined'){
+   const wb=XLSX.read(await f.arrayBuffer(),{type:'array',cellDates:true}),ws=wb.Sheets[wb.SheetNames[0]],pad2=n=>String(n).padStart(2,'0');
+   grid=XLSX.utils.sheet_to_json(ws,{header:1,defval:''}).map(r=>r.map(v=>(v instanceof Date&&!isNaN(v))?`${pad2(v.getDate())}-${pad2(v.getMonth()+1)}-${v.getFullYear()}`:String(v??'').trim()))}
+  else grid=await parseXlsxBuf(await f.arrayBuffer());
   if(!grid||grid.length<2){alert('No data rows found in this file.');return}
   let hi=0,best=-1;for(let r=0;r<Math.min(5,grid.length-1);r++){const sc=mapImpCols(grid[r]).filter(m=>m&&m.type!=='unmatched').length;if(sc>best){best=sc;hi=r}}
   if(best<1){alert('Could not match column headers (like Operator Name, Operator ID, Mobile Number). Please check the Excel header row.');return}
@@ -756,19 +771,14 @@ function askBackup(){let t='No backup has been taken on this device yet.';try{co
 $('bsk').onclick=()=>$('bdlg').close();
 $('bnow').onclick=async()=>{await doBackup();$('bdlg').close()};
 
-const FONT='"Noto Sans Devanagari","Nirmala UI",Mangal,"Segoe UI",Arial,sans-serif';
+const FONT='Calibri,"Noto Sans Devanagari","Nirmala UI",Mangal,"Segoe UI",Arial,sans-serif';
 const PWd=595.28,PHt=841.89,S=2.5;
 const latin=v=>/^[\x20-\x7E\xA0-\xFF]*$/.test(v||'');
 function loadSrc(src){return new Promise(r=>{if(!src)return r(null);const i=new Image;i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src})}
 function fitText(c,t,x,y,w,size,bold){let s=size;do{c.font=`${bold?'bold ':''}${s}px ${FONT}`;s-=.5}while(c.measureText(t).width>w&&s>5);c.fillText(t,x,y)}
-function fitCond(c,t,x,y,w,size,bold){const f=z=>{c.font=`${bold?'bold ':''}${z}px ${FONT}`;return c.measureText(t).width};
- let z=size;while(z>9&&f(z)*.72>w)z-=.5;const mw=f(z);
- if(mw<=w){c.fillText(t,x,y);return}
- if(mw*.72>w){fitText(c,t,x,y,w,size,bold);return}
- c.save();c.translate(x,y);c.scale(w/mw,1);c.fillText(t,0,0);c.restore()}
 function wrap(c,t,x,y,w,lh){let line='';for(const word of t.split(' ')){const test=line?line+' '+word:word;if(c.measureText(test).width>w&&line){c.fillText(line,x,y);y+=lh;line=word}else line=test}c.fillText(line,x,y);return y}
-const LX=30,FX=205,PHX=460,PHY=176,PHW=105,PHH=135,FW=PHX-12-FX,FY0=176,FBOT=790;
-const FS=16,LH=20,FHMIN=26,GAP=6;
+const LX=30,FX=215,PHX=460,PHY=176,PHW=105,PHH=135,FW=PHX-12-FX,FY0=176,FBOT=790;
+const FS=14,LH=18,FHMIN=24,GAP=5;
 const K2={h:24,c:[[30,28],[58,190],[248,155],[403,162]]};
 function calcLayout(){}
 function wrapLines(text,maxW,meas){text=String(text||'');if(!text)return[''];const out=[];
@@ -793,44 +803,44 @@ async function drawPage(o,mode,pg,LY){
  const cv=document.createElement('canvas');cv.width=Math.round(PWd*S);cv.height=Math.round(PHt*S);
  const c=cv.getContext('2d');c.scale(S,S);c.fillStyle='#fff';c.fillRect(0,0,PWd,PHt);c.fillStyle='#000';c.strokeStyle='#444';c.lineWidth=.8;
  c.textBaseline='alphabetic';c.textAlign='center';
- c.font=`bold ${pg==1?18:15}px ${FONT}`;c.fillText('AADHAAR OPERATOR IN HOUSE KIT DETAILS',PWd/2,44);
+ c.font=`${pg==1?18:15}px ${FONT}`;c.fillText('AADHAAR OPERATOR IN HOUSE KIT DETAILS',PWd/2,44);
  c.font=`${pg==1?12:11}px ${FONT}`;c.fillText('District e-Governance Society, Kabirdham',PWd/2,62);
  c.textAlign='left';
- const signBox=async sy=>{c.fillStyle='#000';c.font=`bold 11px ${FONT}`;c.fillText('Signature with Date:',LX,sy+14);c.strokeRect(PWd-30-200,sy,200,60);
+ const signBox=async sy=>{c.fillStyle='#000';c.font=`14px ${FONT}`;c.fillText('Signature with Date:',LX,sy+14);c.strokeRect(PWd-30-200,sy,200,60);
   const sg=await loadSrc(o.sign);if(sg){const bw=188,bh=50,r=Math.min(bw/sg.width,bh/sg.height),w=sg.width*r,h=sg.height*r;c.drawImage(sg,PWd-30-200+(200-w)/2,sy+(60-h)/2,w,h)}};
  const drawField=i=>{const [k,lab]=FLD[i],r=LY.rects[i];
-  c.fillStyle='#000';fitText(c,lab,LX,r.y+r.h/2+13*.36,FX-LX-8,13,true);
+  c.fillStyle='#000';fitText(c,lab,LX,r.y+r.h/2+FS*.36,FX-LX-8,FS,false);
   c.strokeRect(r.x,r.y,r.w,r.h);
-  if(mode=='flat'||!latin(o[k])){c.fillStyle='#000';c.font=`bold ${FS}px ${FONT}`;const st=r.y+(r.h-r.lines.length*LH)/2;
+  if(mode=='flat'||!latin(o[k])){c.fillStyle='#000';c.font=`${FS}px ${FONT}`;const st=r.y+(r.h-r.lines.length*LH)/2;
    r.lines.forEach((t,j)=>c.fillText(t,r.x+5,st+j*LH+LH/2+FS*.36))}};
  if(pg==1){
-  c.font=`12px ${FONT}`;
-  wrap(c,'It is certified that on date ......................................... at time ............................ the Aadhaar kit has been received from the District e-Governance Society, Kabirdham. The complete responsibility for the Aadhaar kit shall be mine.',LX,92,PWd-60,17);
-  c.font=`bold 13px ${FONT}`;c.fillText("Receiver's Details:",LX,PHY-12);
+  c.font=`14px ${FONT}`;
+  wrap(c,'It is certified that on date ......................................... at time ............................ the Aadhaar kit has been received from the District e-Governance Society, Kabirdham. The complete responsibility for the Aadhaar kit shall be mine.',LX,92,PWd-60,18);
+  c.font=`14px ${FONT}`;c.fillText("Receiver's Details:",LX,PHY-12);
   c.strokeRect(PHX,PHY,PHW,PHH);
   const im=await loadSrc(o.photo);
   if(im)c.drawImage(im,PHX,PHY,PHW,PHH);else{c.fillStyle='#777';c.font=`10px ${FONT}`;c.textAlign='center';c.fillText('Passport Size Photo',PHX+PHW/2,PHY+PHH/2-2);c.fillText('35 x 45 mm',PHX+PHW/2,PHY+PHH/2+12);c.textAlign='left'}
   LY.rects.forEach((r,i)=>{if(!r.pg)drawField(i)});
   if(LY.sign1)await signBox(LY.ys1);
  }else{
-  c.fillStyle='#000';fitText(c,'Receiver: '+(o.name||''),LX,92,PWd-60,13,true);
-  if(LY.m){c.font=`bold 13px ${FONT}`;c.fillText("Receiver's Details (continued):",LX,116);LY.rects.forEach((r,i)=>{if(r.pg)drawField(i)})}
-  c.fillStyle='#000';c.font=`bold 13px ${FONT}`;c.fillText('Kit Details (Model / Serial No.)',LX,LY.ky-14);
+  c.fillStyle='#000';fitText(c,'Receiver: '+(o.name||''),LX,92,PWd-60,14,false);
+  if(LY.m){c.font=`14px ${FONT}`;c.fillText("Receiver's Details (continued):",LX,116);LY.rects.forEach((r,i)=>{if(r.pg)drawField(i)})}
+  c.fillStyle='#000';c.font=`14px ${FONT}`;c.fillText('Kit Details (Model / Serial No.)',LX,LY.ky-14);
   c.fillStyle='#e8eef5';c.fillRect(30,LY.ky,535,K2.h);c.fillStyle='#000';c.strokeRect(30,LY.ky,535,K2.h);
-  ['Sr','Device','Model','Serial No.'].forEach((t,i)=>{c.font=`bold 11px ${FONT}`;c.fillText(t,K2.c[i][0]+5,LY.ky+16)});
+  ['Sr','Device','Model','Serial No.'].forEach((t,i)=>{c.font=`11px ${FONT}`;c.fillText(t,K2.c[i][0]+5,LY.ky+16)});
   const kf=Math.min(11,LY.kr-4);
   DEVICES.forEach((d,k)=>{const y=LY.ky+K2.h+k*LY.kr,by=y+LY.kr/2+kf*.36;K2.c.forEach(([x,w])=>c.strokeRect(x,y,w,LY.kr));
-   c.font=`${kf}px ${FONT}`;c.fillStyle='#000';c.fillText(String(k+1),K2.c[0][0]+6,by);fitText(c,d,K2.c[1][0]+5,by,K2.c[1][1]-10,kf);
-   [0,1].forEach(j=>{const v=o.kit[k]?.[j]||'';if(mode=='flat'||!latin(v))fitText(c,v,K2.c[2+j][0]+5,by,K2.c[2+j][1]-10,kf)})});
+   c.font=`${kf}px ${FONT}`;c.fillStyle='#000';c.fillText(String(k+1),K2.c[0][0]+6,by);fitText(c,d,K2.c[1][0]+5,by,K2.c[1][1]-10,kf,false);
+   [0,1].forEach(j=>{const v=o.kit[k]?.[j]||'';if(mode=='flat'||!latin(v))fitText(c,v,K2.c[2+j][0]+5,by,K2.c[2+j][1]-10,kf,false)})});
   await signBox(LY.ky+K2.h+DEVICES.length*LY.kr+(LY.kr<20?12:22));
  }
  c.font=`8px ${FONT}`;c.fillStyle='#777';c.fillText('Generated: '+new Date().toLocaleDateString('en-IN'),LX,PHt-24);
  c.textAlign='right';c.fillText('Page '+pg+' of 2',PWd-30,PHt-24);
  return cv}
 async function addPage(doc,o,idx,editable){
- let fB=null,fR=null;if(editable){fB=await doc.embedFont(PDFLib.StandardFonts.HelveticaBold);fR=await doc.embedFont(PDFLib.StandardFonts.Helvetica)}
- const sc=document.createElement('canvas').getContext('2d');sc.font=`bold ${FS}px ${FONT}`;
- const LY=computeLayout(o,(t,v)=>editable&&latin(v)?fB.widthOfTextAtSize(t,FS):sc.measureText(t).width);
+ let fR=null;if(editable){fR=await doc.embedFont(PDFLib.StandardFonts.Helvetica)}
+ const sc=document.createElement('canvas').getContext('2d');sc.font=`${FS}px ${FONT}`;
+ const LY=computeLayout(o,(t,v)=>editable&&latin(v)?fR.widthOfTextAtSize(t,FS):sc.measureText(t).width);
  const pgs=[];
  for(const n of [1,2]){const page=doc.addPage([PWd,PHt]);const cv=await drawPage(o,editable?'form':'flat',n,LY);
   const img=await doc.embedJpg(cv.toDataURL('image/jpeg',.88));page.drawImage(img,{x:0,y:0,width:PWd,height:PHt});pgs.push(page)}
@@ -842,7 +852,7 @@ async function addPage(doc,o,idx,editable){
   f.acroField.getWidgets().forEach(w=>{const m=w.dict.lookup(PDFLib.PDFName.of('MK'));if(m&&m.delete)m.delete(PDFLib.PDFName.of('BG'))});
   f.updateAppearances(font)};
  const p='op'+idx+'_';
- FLD.forEach(([k],i)=>{const r=LY.rects[i],v=o[k];mk(p+k,v&&latin(v)?r.lines.join('\n'):'',r,FS,fB,r.lines.length>1)});
+ FLD.forEach(([k],i)=>{const r=LY.rects[i],v=o[k];mk(p+k,v&&latin(v)?r.lines.join('\n'):'',r,FS,fR,r.lines.length>1)});
  DEVICES.forEach((_,k)=>[0,1].forEach(j=>{const r=kitRect(LY,k,j),v=o.kit[k]?.[j];let z=Math.min(9,r.h-3);if(v&&latin(v)){while(z>6&&fR.widthOfTextAtSize(v,z)>r.w-8)z-=.5}
   mk(`${p}kit${k+1}_${j?'serial':'model'}`,v&&latin(v)?v:'',r,z,fR,false)}))}
 function saveBytes(name,bytes){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([bytes],{type:'application/pdf'}));a.download=name;a.click()}
