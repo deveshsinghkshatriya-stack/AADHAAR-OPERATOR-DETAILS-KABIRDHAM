@@ -1,16 +1,3 @@
-मौजूदा HTML फॉर्म प्रोजेक्ट में **Bulk PDF Download (ZIP)** का नया फीचर जोड़ दिया गया है।
-
-### क्या नया जोड़ा गया है:
-1. **दो नए बटन टूलबार में जोड़े गए हैं:**
-   - **`📦 Bulk PDF ZIP (Editable)`** — सभी ऑपरेटरों की अलग-अलग Editable PDF बनाकर एक ZIP फ़ाइल में डाउनलोड करता है।
-   - **`📦 Bulk PDF ZIP (Non-Editable)`** — सभी ऑपरेटरों की अलग-अलग Non-Editable PDF बनाकर एक ZIP फ़ाइल में डाउनलोड करता है।
-2. **प्रत्येक PDF अलग और केवल उसी ऑपरेटर की:** ZIP फ़ाइल के अंदर हर ऑपरेटर की अपनी अलग PDF फ़ाइल होती है, जिसमें केवल उसी ऑपरेटर की जानकारी, फोटो, सिग्नेचर, किट विवरण और अटैचमेंट्स शामिल रहते हैं।
-3. **फ़ाइल नाम (Operator Name + Station ID):** प्रत्येक PDF का नाम `<OPERATOR_NAME>_<STATION_ID>_Editable.pdf` (या `_NonEditable.pdf`) के प्रारूप में बनता है (यदि Station ID खाली हो तो केवल Operator Name से बनता है, और नाम दोहराने पर अपने-आप `_2`, `_3` जुड़ जाता है)।
-4. **बाकी सारा फॉर्म, डेटा और मौजूदा फीचर्स** (`All PDFs` सिंगल PDF, Excel Import/Export, Backup/Restore, Dashboard आदि) बिना किसी बदलाव के यथावत रखे गए हैं।
-
-यहाँ पूरा अपडेट किया हुआ HTML कोड है:
-
-```html
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AADHAAR OPERATOR IN HOUSE KIT DETAILS</title>
@@ -970,4 +957,3 @@ function applyNseit(){const k='aadhaarImp_nseit';
  saveSchema();try{localStorage.setItem(KEY,JSON.stringify(data));localStorage.setItem(k,'1')}catch(e){alert('Could not save (storage may be full). Please take a backup.')}}
 load();const nImp=applyImports();applyExcel();applyRenames();applyNseit();applyValidity();applyScreenshotFields();ensureIds();fixCase();render();setMS();if(nImp)alert(nImp+' new operators were added from Device_Details.xlsx.');askBackup();
 </script></body></html>
-```
