@@ -48,7 +48,7 @@ table.kit{width:100%;border-collapse:collapse}
 .lr{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;gap:6px}.lr label{margin:0}
 .fx{background:transparent;color:var(--bad);border:0;padding:0 6px;font-size:13px;line-height:1;opacity:.55}.fx:hover{opacity:1;background:#fdecea}
 input[data-nc]{text-transform:none}
-.ar{display:grid;grid-template-columns:165px 1fr auto;gap:8px;align-items:center;border:1px dashed var(--bd);border-radius:8px;padding:8px 10px;margin-bottom:8px;background:#f9fbfd}.ar .al{font-weight:600;font-size:13px}.ar .mut{color:var(--mut);font-size:13px}.ait{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:13px;margin:2px 0;word-break:break-all}.ait button,.ar>button,.abtn button{padding:5px 10px;font-size:12px}.abtn{display:flex;gap:5px;flex-wrap:wrap}
+.ar{display:grid;grid-template-columns:185px 1fr auto;gap:8px;align-items:center;border:1px dashed var(--bd);border-radius:8px;padding:8px 10px;margin-bottom:8px;background:#f9fbfd}.ar .al{font-weight:600;font-size:13px}.ar .mut{color:var(--mut);font-size:13px}.ait{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:13px;margin:2px 0;word-break:break-all}.ait button,.ar>button,.abtn button{padding:5px 10px;font-size:12px}.abtn{display:flex;gap:5px;flex-wrap:wrap}
 @media(max-width:640px){.ar{grid-template-columns:1fr}}
 .dh2{cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;padding:4px 8px;font-size:20px;line-height:1;color:var(--mut)}.mr.dragging{background:#e8f1fc;box-shadow:0 4px 14px #0003;position:relative;z-index:5}
 .dc{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}.dcard{background:#f4f7fb;border:1px solid var(--bd);border-radius:10px;padding:10px 12px}.dcard b{display:block;font-size:26px;color:var(--pri);line-height:1.1}.dcard span{font-size:12px;color:var(--mut)}.dcard.bad b{color:var(--bad)}.dcard.ok b{color:var(--ok)}
@@ -97,7 +97,8 @@ tr.row.expired td,tr.row.expired:hover td{background:#f8b4b4;color:#5c0000}
   <h3>Attachments (all will be added to the PDF)</h3>
   <input type="file" id="atf" accept="image/*,application/pdf,.pdf" hidden>
   <div id="atl"></div>
-  <div class="hint">Photo (JPG/PNG) or PDF for each document (you can add multiple files in any section). When the PDF is generated, every attached file is added after the form page in this order: Bank Passbook, Aadhaar Card, PAN Card, Aadhaar Certificate, Other, Other 2.</div>
+  <div style="margin:6px 0 8px"><button type="button" class="sec" id="addat">＋ Add Attachment</button></div>
+  <div class="hint" id="athint">Photo (JPG/PNG) or PDF for each document (you can add multiple files in any section, or add/delete attachment sections).</div>
   <h3>Kit Details (Model / Serial No.)</h3>
   <table class="kit"><thead><tr><th>Device</th><th>Model</th><th>Serial No.</th></tr></thead><tbody id="kb"></tbody></table>
  </div>
@@ -139,6 +140,12 @@ tr.row.expired td,tr.row.expired:hover td{background:#f8b4b4;color:#5c0000}
 <div><label>ADD AFTER</label><select id="fa"></select></div>
 </div></div>
 <div class="df"><button type="button" class="sec" id="fcx">Cancel</button><button type="button" id="fok">Add Field</button></div></dialog>
+<dialog id="adlg" style="width:min(400px,96vw)"><div class="dh"><h2 id="adt">Add New Attachment</h2></div>
+<div class="db"><div style="display:grid;gap:12px">
+<div><label>ATTACHMENT NAME <span class="req">*</span></label><input type="text" id="anm" data-nc="1" placeholder="e.g. Police Verification / Receipt"></div>
+<div id="aaw"><label>ADD AFTER</label><select id="aa"></select></div>
+</div></div>
+<div class="df"><button type="button" class="sec" id="acx">Cancel</button><button type="button" id="aok">Add Attachment</button></div></dialog>
 <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <script>
@@ -373,16 +380,43 @@ $('fok').onclick=()=>{const l=UP($('fn').value.trim());if(!l){alert('Please ente
  if(f.t=='sel'){f.o=$('fo').value.split(',').map(s=>UP(s.trim())).filter(Boolean);if(!f.o.length){alert('Please enter at least one dropdown option (comma separated)');return}}
  const v=curVals();SCH.splice(+$('fa').value,0,f);saveSchema();renderFields(v);$('fdlg').close();if($('mdlg').open)drawM();const e=$(f.k);if(e)e.focus()};
 let photo='';
-const ATYPES=[['bank','Bank Passbook'],['aadhaar','Aadhaar Card'],['pan','PAN Card'],['acert','Aadhaar Certificate'],['other','Other PDF / Document'],['other2','Other PDF / Document 2']];
-let atl=[],atT=null,atRep=false;
+const DEFAT=[['bank','Bank Passbook'],['aadhaar','Aadhaar Card'],['pan','PAN Card'],['acert','Aadhaar Certificate'],['other','Other PDF / Document'],['other2','Other PDF / Document 2']];
+const AKEY='aadhaarAttTypes_v1';
+function loadAttTypes(){try{const s=JSON.parse(localStorage.getItem(AKEY));if(Array.isArray(s)&&s.every(x=>Array.isArray(x)&&x.length>=2&&x[0]&&x[1]))return s}catch(e){}return DEFAT.map(x=>[...x])}
+let ATYPES=loadAttTypes();
+function saveAttTypes(){try{localStorage.setItem(AKEY,JSON.stringify(ATYPES))}catch(e){}}
+let atl=[],atT=null,atRep=false,attEditT=null;
 function showAtt(){autoCheck();$('atl').innerHTML=ATYPES.map(([t,l])=>{const it=atl.map((a,i)=>[a,i]).filter(([a])=>a.t==t);
-  return `<div class="ar"><div class="al">${l}</div><div>${it.map(([a,i])=>`<div class="ait"><span>📎 ${esc(a.meta.name)} (${Math.round(a.meta.size/1024)} KB)</span><button type="button" class="sec" data-a="v" data-i="${i}">View</button><button type="button" class="sec" data-a="d" data-i="${i}">Remove</button></div>`).join('')||'<span class="mut">No file</span>'}</div><div class="abtn"><button type="button" class="sec" data-a="u" data-t="${t}">${it.length?'＋ Add more':'📎 Choose'}</button>${it.length?`<button type="button" class="sec" data-a="rep" data-t="${t}">Replace</button>`:''}</div></div>`}).join('')}
-const atSorted=a=>a.map((x,i)=>[x,i]).sort((p,q)=>ATYPES.findIndex(z=>z[0]==p[0].t)-ATYPES.findIndex(z=>z[0]==q[0].t)||p[1]-q[1]).map(x=>x[0]);
+  return `<div class="ar"><div class="al"><div class="lr" style="margin:0"><span>${esc(l)}</span><span style="white-space:nowrap"><button type="button" class="fx" data-a="ren" data-t="${t}" title="Rename attachment">✏</button><button type="button" class="fx" data-a="del" data-t="${t}" title="Delete this attachment section">✕</button></span></div></div><div>${it.map(([a,i])=>`<div class="ait"><span>📎 ${esc(a.meta.name)} (${Math.round(a.meta.size/1024)} KB)</span><button type="button" class="sec" data-a="v" data-i="${i}">View</button><button type="button" class="sec" style="color:var(--bad)" data-a="d" data-i="${i}">🗑 Delete</button></div>`).join('')||'<span class="mut">No file</span>'}</div><div class="abtn"><button type="button" class="sec" data-a="u" data-t="${t}">${it.length?'＋ Add more':'📎 Choose'}</button>${it.length?`<button type="button" class="sec" data-a="rep" data-t="${t}">Replace</button>`:''}</div></div>`}).join('')||'<div class="hint" style="padding:8px 0">No attachment sections. Click “＋ Add Attachment” below to add one.</div>';
+ const ord=ATYPES.map(x=>x[1]).join(', ');
+ $('athint').textContent='Photo (JPG/PNG) or PDF for each document (you can add multiple files in any section, or add/delete attachment sections).'+(ord?' PDF page order: '+ord+'.':'')}
+const atIdx=t=>{const i=ATYPES.findIndex(z=>z[0]==t);return i<0?ATYPES.length:i};
+const atSorted=a=>a.map((x,i)=>[x,i]).sort((p,q)=>atIdx(p[0].t)-atIdx(q[0].t)||p[1]-q[1]).map(x=>x[0]);
 async function atBlobs(list){const r=[];for(const a of atSorted(list||[])){try{const b=a.blob||await attGet(a.key);if(b)r.push({b,name:(a.meta&&a.meta.name)||a.name||''})}catch(_){}}return r}
 $('atl').onclick=async e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;
  if(a=='u'||a=='rep'){atT=b.dataset.t;atRep=(a=='rep');$('atf').multiple=true;$('atf').click()}
  else if(a=='d'){atl.splice(+b.dataset.i,1);showAtt()}
- else if(a=='v'){const it=atl[+b.dataset.i];try{const bl=it.blob||await attGet(it.key);if(bl)window.open(URL.createObjectURL(bl),'_blank')}catch(_){}}};
+ else if(a=='v'){const it=atl[+b.dataset.i];try{const bl=it.blob||await attGet(it.key);if(bl)window.open(URL.createObjectURL(bl),'_blank')}catch(_){}}
+ else if(a=='ren'){const it=ATYPES.find(x=>x[0]==b.dataset.t);if(!it)return;attEditT=it[0];$('adt').textContent='Rename Attachment';$('aok').textContent='Save';$('anm').value=it[1];$('aaw').style.display='none';$('adlg').showModal();$('anm').focus();$('anm').select()}
+ else if(a=='del'){const idx=ATYPES.findIndex(x=>x[0]==b.dataset.t);if(idx<0)return;const keyT=b.dataset.t,lbl=ATYPES[idx][1],hasFiles=atl.some(x=>x.t==keyT)||data.some(o=>(o.atts||[]).some(x=>x.t==keyT));
+  if(!confirm('Delete attachment section “'+lbl+'”?'+(hasFiles?'\nAll files attached under this section will also be deleted.':'')))return;
+  ATYPES.splice(idx,1);saveAttTypes();atl=atl.filter(x=>x.t!=keyT);
+  data.forEach(o=>{if(!o.atts)return;const rem=o.atts.filter(x=>x.t==keyT);if(rem.length){o.atts=o.atts.filter(x=>x.t!=keyT);rem.forEach(x=>attDel(x.key).catch(()=>{}))}});
+  persist();showAtt();render()}};
+$('addat').onclick=()=>{attEditT=null;$('adt').textContent='Add New Attachment';$('aok').textContent='Add Attachment';$('anm').value='';$('aaw').style.display='';
+ $('aa').innerHTML='<option value="0">— At the beginning —</option>'+ATYPES.map((x,i)=>`<option value="${i+1}">${esc(x[1])}</option>`).join('');
+ $('aa').value=ATYPES.length;$('adlg').showModal();$('anm').focus()};
+$('acx').onclick=()=>$('adlg').close();
+$('anm').onkeydown=e=>{if(e.key=='Enter'){e.preventDefault();$('aok').click()}};
+$('aok').onclick=()=>{const l=$('anm').value.trim();if(!l){alert('Please enter the attachment name');return}
+ if(attEditT){
+  if(ATYPES.some(x=>x[0]!=attEditT&&x[1].toUpperCase()==l.toUpperCase())){alert('An attachment with this name already exists');return}
+  const it=ATYPES.find(x=>x[0]==attEditT);if(it)it[1]=l;
+ }else{
+  if(ATYPES.some(x=>x[1].toUpperCase()==l.toUpperCase())){alert('An attachment with this name already exists');return}
+  ATYPES.splice(+$('aa').value,0,['att_'+uid(),l]);
+ }
+ saveAttTypes();showAtt();$('adlg').close()};
 $('atf').onchange=async e=>{const fs=[...e.target.files];e.target.value='';if(!fs.length||!atT)return;const t=atT,rep=atRep;let cleared=false;
  for(const f of fs){
   try{let blob,meta;
@@ -718,25 +752,26 @@ $('iok').onclick=()=>{
 
 const b2d=b=>new Promise(r=>{const f=new FileReader;f.onload=()=>r(f.result);f.readAsDataURL(b)});
 async function doBackup(){const out=[];for(const o of data){const c={...o};if(o.atts&&o.atts.length){c.attsData={};for(const a of o.atts){try{const b=await attGet(a.key);if(b)c.attsData[a.key]=await b2d(b)}catch(_){}}}out.push(c)}
- dl('operators_backup_'+new Date().toISOString().slice(0,16).replace(/[:T]/g,'-')+'.json','application/json',JSON.stringify({fields:SCH,operators:out}));
+ dl('operators_backup_'+new Date().toISOString().slice(0,16).replace(/[:T]/g,'-')+'.json','application/json',JSON.stringify({fields:SCH,attTypes:ATYPES,operators:out}));
  try{localStorage.setItem('aadhaarLastBackup',new Date().toISOString())}catch(_){}}
 $('bk').onclick=doBackup;
 const readJ=f=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>{try{res(JSON.parse(r.result))}catch(e){rej(e)}};r.onerror=rej;r.readAsText(f)});
 let pend=null;
 $('rs').onchange=async e=>{const fs=[...e.target.files];e.target.value='';if(!fs.length)return;
- const ops=[],flds=[];let ok=0,bad=0;
- for(const f of fs){try{const d0=await readJ(f),d=Array.isArray(d0)?d0:d0.operators;if(!Array.isArray(d))throw 0;ops.push(...d);ok++;if(!Array.isArray(d0)&&Array.isArray(d0.fields))flds.push(...d0.fields.filter(x=>x&&x.k&&x.l))}catch(_){bad++}}
+ const ops=[],flds=[],atys=[];let ok=0,bad=0;
+ for(const f of fs){try{const d0=await readJ(f),d=Array.isArray(d0)?d0:d0.operators;if(!Array.isArray(d))throw 0;ops.push(...d);ok++;if(!Array.isArray(d0)&&Array.isArray(d0.fields))flds.push(...d0.fields.filter(x=>x&&x.k&&x.l));if(!Array.isArray(d0)&&Array.isArray(d0.attTypes))atys.push(...d0.attTypes.filter(x=>Array.isArray(x)&&x[0]&&x[1]))}catch(_){bad++}}
  if(!ok){alert('Invalid backup file'+(fs.length>1?'s':''));return}
- pend={ops,flds};
+ pend={ops,flds,atys};
  $('rinfo').textContent=ok+' backup file'+(ok>1?'s':'')+' selected ('+ops.length+' operator entries)'+(bad?' — '+bad+' invalid file(s) skipped':'');
  $('rdlg').showModal()};
 async function applyRestore(mode){
- if(!pend)return;const{ops,flds}=pend;pend=null;$('rdlg').close();
+ if(!pend)return;const{ops,flds,atys}=pend;pend=null;$('rdlg').close();
  const map=new Map();for(const o of ops){if(!o.id)o.id=uid();map.set(o.id,o)}
  const inc=[...map.values()];
  for(const o of inc){if(o.attsData){for(const [k,v] of Object.entries(o.attsData)){try{await attPut(k,await (await fetch(v)).blob())}catch(_){}}delete o.attsData}
   if(o.attData){try{await attPut(o.id,await (await fetch(o.attData)).blob())}catch(_){}delete o.attData}}
  flds.forEach(f=>{if(!SCH.some(x=>x.k==f.k)&&!DELK.includes(f.k)){f.l=UP(f.l);if(f.pl)f.pl=UP(f.pl);SCH.push(f)}});saveSchema();
+ (atys||[]).forEach(([k,l])=>{if(!ATYPES.some(x=>x[0]==k))ATYPES.push([k,l])});saveAttTypes();
  let add=0,upd=0;
  if(mode=='replace'){data=inc;add=inc.length}
  else inc.forEach(o=>{const ad=(o.aadhaar||'').trim();let i=data.findIndex(x=>x.id==o.id);if(i<0&&ad)i=data.findIndex(x=>(x.aadhaar||'').trim()==ad);
