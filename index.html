@@ -48,7 +48,7 @@ table.kit{width:100%;border-collapse:collapse}
 .lr{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;gap:6px}.lr label{margin:0}
 .fx{background:transparent;color:var(--bad);border:0;padding:0 6px;font-size:13px;line-height:1;opacity:.55}.fx:hover{opacity:1;background:#fdecea}
 input[data-nc]{text-transform:none}
-.ar{display:grid;grid-template-columns:165px 1fr auto;gap:8px;align-items:center;border:1px dashed var(--bd);border-radius:8px;padding:8px 10px;margin-bottom:8px;background:#f9fbfd}.ar .al{font-weight:600;font-size:13px}.ar .mut{color:var(--mut);font-size:13px}.ait{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:13px;margin:2px 0;word-break:break-all}.ait button,.ar>button{padding:5px 10px;font-size:12px}
+.ar{display:grid;grid-template-columns:165px 1fr auto;gap:8px;align-items:center;border:1px dashed var(--bd);border-radius:8px;padding:8px 10px;margin-bottom:8px;background:#f9fbfd}.ar .al{font-weight:600;font-size:13px}.ar .mut{color:var(--mut);font-size:13px}.ait{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:13px;margin:2px 0;word-break:break-all}.ait button,.ar>button,.abtn button{padding:5px 10px;font-size:12px}.abtn{display:flex;gap:5px;flex-wrap:wrap}
 @media(max-width:640px){.ar{grid-template-columns:1fr}}
 .dh2{cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;padding:4px 8px;font-size:20px;line-height:1;color:var(--mut)}.mr.dragging{background:#e8f1fc;box-shadow:0 4px 14px #0003;position:relative;z-index:5}
 .dc{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}.dcard{background:#f4f7fb;border:1px solid var(--bd);border-radius:10px;padding:10px 12px}.dcard b{display:block;font-size:26px;color:var(--pri);line-height:1.1}.dcard span{font-size:12px;color:var(--mut)}.dcard.bad b{color:var(--bad)}.dcard.ok b{color:var(--ok)}
@@ -97,7 +97,7 @@ tr.row.expired td,tr.row.expired:hover td{background:#f8b4b4;color:#5c0000}
   <h3>Attachments (all will be added to the PDF)</h3>
   <input type="file" id="atf" accept="image/*,application/pdf,.pdf" hidden>
   <div id="atl"></div>
-  <div class="hint">Photo (JPG/PNG) or PDF for each document. When the PDF is generated, every attached file is added after the form page in this order: Bank Passbook, Aadhaar Card, PAN Card, Aadhaar Certificate, Other.</div>
+  <div class="hint">Photo (JPG/PNG) or PDF for each document (you can add multiple files in any section). When the PDF is generated, every attached file is added after the form page in this order: Bank Passbook, Aadhaar Card, PAN Card, Aadhaar Certificate, Other, Other 2.</div>
   <h3>Kit Details (Model / Serial No.)</h3>
   <table class="kit"><thead><tr><th>Device</th><th>Model</th><th>Serial No.</th></tr></thead><tbody id="kb"></tbody></table>
  </div>
@@ -197,6 +197,7 @@ const DEFSCH=[
  {k:'name',l:'OPERATOR NAME',t:'text'},
  {k:'opid',l:'OPERATOR ID',t:'sel',o:OPIDS,nc:1},
  {k:'stid',l:'STATION ID',t:'sel',o:STATIONS},
+ {k:'oldstid',l:'OLD STATION ID',t:'text'},
  {k:'mcid',l:'MACHINE ID',t:'sel',o:MACHINES},
  {k:'block',l:'BLOCK NAME',t:'sel',o:BLOCKS},
  {k:'tehsil',l:'TEHSIL NAME',t:'sel',o:TEHSILS},
@@ -270,6 +271,7 @@ function applyScreenshotFields(){
   const i=SCH.findIndex(f=>f.k==after||(afterRx&&afterRx.test(f.l)));
   SCH.splice(i>=0?i+1:SCH.length,0,{k,l,t:'text'});
  };
+ add('oldstid','OLD STATION ID','stid',/^station\s*id/i,/^old\s*station\s*id/i);
  add('ifsc','IFSC CODE','branch',/branch/i,/^ifsc/i);
  add('secdate','SECURITY DEPOSIT DATE','secdep',/security\s*deposit\s*status/i,/security\s*deposit\s*date/i);
  add('banktxn','BANK TARNSECTION NUMBER','secdate',/security\s*deposit\s*date/i,/bank\s*(tarnsection|transaction)/i);
@@ -371,17 +373,17 @@ $('fok').onclick=()=>{const l=UP($('fn').value.trim());if(!l){alert('Please ente
  if(f.t=='sel'){f.o=$('fo').value.split(',').map(s=>UP(s.trim())).filter(Boolean);if(!f.o.length){alert('Please enter at least one dropdown option (comma separated)');return}}
  const v=curVals();SCH.splice(+$('fa').value,0,f);saveSchema();renderFields(v);$('fdlg').close();if($('mdlg').open)drawM();const e=$(f.k);if(e)e.focus()};
 let photo='';
-const ATYPES=[['bank','Bank Passbook'],['aadhaar','Aadhaar Card'],['pan','PAN Card'],['acert','Aadhaar Certificate'],['other','Other PDF / Document']];
-let atl=[],atT=null;
-function showAtt(){autoCheck();$('atl').innerHTML=ATYPES.map(([t,l])=>{const it=atl.map((a,i)=>[a,i]).filter(([a])=>a.t==t),multi=t=='other';
-  return `<div class="ar"><div class="al">${l}</div><div>${it.map(([a,i])=>`<div class="ait"><span>📎 ${esc(a.meta.name)} (${Math.round(a.meta.size/1024)} KB)</span><button type="button" class="sec" data-a="v" data-i="${i}">View</button><button type="button" class="sec" data-a="d" data-i="${i}">Remove</button></div>`).join('')||'<span class="mut">No file</span>'}</div><button type="button" class="sec" data-a="u" data-t="${t}">${it.length?(multi?'＋ Add more':'Replace'):'📎 Choose'}</button></div>`}).join('')}
+const ATYPES=[['bank','Bank Passbook'],['aadhaar','Aadhaar Card'],['pan','PAN Card'],['acert','Aadhaar Certificate'],['other','Other PDF / Document'],['other2','Other PDF / Document 2']];
+let atl=[],atT=null,atRep=false;
+function showAtt(){autoCheck();$('atl').innerHTML=ATYPES.map(([t,l])=>{const it=atl.map((a,i)=>[a,i]).filter(([a])=>a.t==t);
+  return `<div class="ar"><div class="al">${l}</div><div>${it.map(([a,i])=>`<div class="ait"><span>📎 ${esc(a.meta.name)} (${Math.round(a.meta.size/1024)} KB)</span><button type="button" class="sec" data-a="v" data-i="${i}">View</button><button type="button" class="sec" data-a="d" data-i="${i}">Remove</button></div>`).join('')||'<span class="mut">No file</span>'}</div><div class="abtn"><button type="button" class="sec" data-a="u" data-t="${t}">${it.length?'＋ Add more':'📎 Choose'}</button>${it.length?`<button type="button" class="sec" data-a="rep" data-t="${t}">Replace</button>`:''}</div></div>`}).join('')}
 const atSorted=a=>a.map((x,i)=>[x,i]).sort((p,q)=>ATYPES.findIndex(z=>z[0]==p[0].t)-ATYPES.findIndex(z=>z[0]==q[0].t)||p[1]-q[1]).map(x=>x[0]);
 async function atBlobs(list){const r=[];for(const a of atSorted(list||[])){try{const b=a.blob||await attGet(a.key);if(b)r.push({b,name:(a.meta&&a.meta.name)||a.name||''})}catch(_){}}return r}
 $('atl').onclick=async e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;
- if(a=='u'){atT=b.dataset.t;$('atf').multiple=atT=='other';$('atf').click()}
+ if(a=='u'||a=='rep'){atT=b.dataset.t;atRep=(a=='rep');$('atf').multiple=true;$('atf').click()}
  else if(a=='d'){atl.splice(+b.dataset.i,1);showAtt()}
  else if(a=='v'){const it=atl[+b.dataset.i];try{const bl=it.blob||await attGet(it.key);if(bl)window.open(URL.createObjectURL(bl),'_blank')}catch(_){}}};
-$('atf').onchange=async e=>{const fs=[...e.target.files];e.target.value='';if(!fs.length||!atT)return;const t=atT;
+$('atf').onchange=async e=>{const fs=[...e.target.files];e.target.value='';if(!fs.length||!atT)return;const t=atT,rep=atRep;let cleared=false;
  for(const f of fs){
   try{let blob,meta;
    if(f.type=='application/pdf'||/\.pdf$/i.test(f.name)){
@@ -391,7 +393,7 @@ $('atf').onchange=async e=>{const fs=[...e.target.files];e.target.value='';if(!f
    }else{const im=await loadImg(f),[w0,h0]=dims(im),k=Math.min(1,2000/Math.max(w0,h0)),c=document.createElement('canvas');c.width=Math.round(w0*k);c.height=Math.round(h0*k);
     const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);
     blob=await new Promise(r=>c.toBlob(r,'image/jpeg',.88));meta={name:f.name,size:blob.size,type:'image'}}
-   if(t!='other')atl=atl.filter(a=>a.t!=t);
+   if(rep&&!cleared){atl=atl.filter(a=>a.t!=t);cleared=true}
    atl.push({t,key:null,blob,meta})}
   catch(_){alert(f.name+': this file could not be opened. Please upload a JPG, PNG or PDF.')}}
  showAtt()};
@@ -557,7 +559,7 @@ async function downloadXlsx(head,rows,fname){
  const ns='http://schemas.openxmlformats.org/spreadsheetml/2006/main';
  const ssXml=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><sst xmlns="${ns}" count="${tot}" uniqueCount="${ss.length}">${ss.map(t=>`<si><t xml:space="preserve">${t}</t></si>`).join('')}</sst>`;
  const files=[
-  {name:'[Content_Types].xml',data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/><Override PartName="/xl/sharedStrings.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sharedStrings+xml"/></Types>'},
+  {name:'[Content_Types].xml',data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/><Override PartName="/xl/sharedStrings.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sharedStrings+xml"/></Types>'},
   {name:'_rels/.rels',data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>'},
   {name:'xl/workbook.xml',data:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="${ns}" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><bookViews><workbookView/></bookViews><sheets><sheet name="Operators" sheetId="1" r:id="rId1"/></sheets></workbook>`},
   {name:'xl/_rels/workbook.xml.rels',data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/><Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/sharedStrings" Target="sharedStrings.xml"/></Relationships>'},
@@ -643,13 +645,13 @@ async function parseXlsxBuf(buf){
    if(ci>=0)r[ci]=String(val).trim()}
   if(r.some(x=>x))out.push(r)}
  return out}
-const IMP_ALIAS={'OPERATOR NAME':'name','NAME':'name','OPERATOR':'name','OPERATOR ID':'opid','OP ID':'opid','OPID':'opid','STATION ID':'stid','STATION':'stid','MACHINE ID':'mcid','MACHINE':'mcid','BLOCK NAME':'block','BLOCK':'block','TEHSIL NAME':'tehsil','TEHSIL':'tehsil','AADHAAR KENDRA LOCATION':'kloc','KENDRA LOCATION':'kloc','LOCATION':'kloc','NSEIT CERTIFICATE NO':'nsit','NSEIT NO':'nsit','CERTIFICATE NO':'nsit','NSEIT CERTIFICATE VALIDITY':'nsvalid','CERTIFICATE VALIDITY':'nsvalid','VALIDITY':'nsvalid','MOBILE NUMBER':'mobile','MOBILE NO':'mobile','MOBILE':'mobile','EMAIL ID':'email','EMAIL':'email','AADHAAR NUMBER':'aadhaar','AADHAAR NO':'aadhaar','AADHAAR':'aadhaar','PAN CARD NUMBER':'pan','PAN CARD NO':'pan','PAN NO':'pan','PAN':'pan','BANK ACCOUNT NUMBER':'acno','BANK ACCOUNT NO':'acno','ACCOUNT NUMBER':'acno','ACCOUNT NO':'acno','BANK NAME':'bank','BANK':'bank','BRANCH NAME':'branch','BRANCH':'branch','IFSC CODE':'ifsc','IFSC':'ifsc','FULL ADDRESS':'addr','ADDRESS':'addr','SECURITY DEPOSIT STATUS':'secdep','SECURITY DEPOSIT':'secdep','SECURITY DEPOSIT DATE':'secdate','BANK TARNSECTION NUMBER':'banktxn','BANK TRANSACTION NUMBER':'banktxn','TRANSACTION NUMBER':'banktxn','LOCALITY':'locality','18+ PERMIT':'permit18','ADDHAAR CENTER VERIFICATION DATE':'verdate','AADHAAR CENTER VERIFICATION DATE':'verdate','VERIFICATION DATE':'verdate','AADHAAR KENDRA NAME':'kendra','AADHAAR KENDRA':'kendra'};
+const IMP_ALIAS={'OPERATOR NAME':'name','NAME':'name','OPERATOR':'name','OPERATOR ID':'opid','OP ID':'opid','OPID':'opid','STATION ID':'stid','STATION':'stid','OLD STATION ID':'oldstid','OLD STATION':'oldstid','OLD STID':'oldstid','MACHINE ID':'mcid','MACHINE':'mcid','BLOCK NAME':'block','BLOCK':'block','TEHSIL NAME':'tehsil','TEHSIL':'tehsil','AADHAAR KENDRA LOCATION':'kloc','KENDRA LOCATION':'kloc','LOCATION':'kloc','NSEIT CERTIFICATE NO':'nsit','NSEIT NO':'nsit','CERTIFICATE NO':'nsit','NSEIT CERTIFICATE VALIDITY':'nsvalid','CERTIFICATE VALIDITY':'nsvalid','VALIDITY':'nsvalid','MOBILE NUMBER':'mobile','MOBILE NO':'mobile','MOBILE':'mobile','EMAIL ID':'email','EMAIL':'email','AADHAAR NUMBER':'aadhaar','AADHAAR NO':'aadhaar','AADHAAR':'aadhaar','PAN CARD NUMBER':'pan','PAN CARD NO':'pan','PAN NO':'pan','PAN':'pan','BANK ACCOUNT NUMBER':'acno','BANK ACCOUNT NO':'acno','ACCOUNT NUMBER':'acno','ACCOUNT NO':'acno','BANK NAME':'bank','BANK':'bank','BRANCH NAME':'branch','BRANCH':'branch','IFSC CODE':'ifsc','IFSC':'ifsc','FULL ADDRESS':'addr','ADDRESS':'addr','SECURITY DEPOSIT STATUS':'secdep','SECURITY DEPOSIT':'secdep','SECURITY DEPOSIT DATE':'secdate','BANK TARNSECTION NUMBER':'banktxn','BANK TRANSACTION NUMBER':'banktxn','TRANSACTION NUMBER':'banktxn','LOCALITY':'locality','18+ PERMIT':'permit18','ADDHAAR CENTER VERIFICATION DATE':'verdate','AADHAAR CENTER VERIFICATION DATE':'verdate','VERIFICATION DATE':'verdate','AADHAAR KENDRA NAME':'kendra','AADHAAR KENDRA':'kendra'};
 const IMP_IGN=new Set(['SR NO','SR. NO','SR. NO.','S NO','S.NO','S.NO.','SR','PHOTO UPLOADED','PHOTO','LAST SAVED']);
 const nh=s=>NORM(s).replace(/[.:\-*]+$/g,'').trim();
 function mapImpCols(hdr){
  return hdr.map((raw,ci)=>{const h=nh(raw);if(!h||IMP_IGN.has(h))return null;
   let f=SCH.find(x=>nh(x.l)===h||(x.pl&&nh(x.pl)===h)||x.k.toUpperCase()===h);
-  if(!f&&IMP_ALIAS[h]){const ak=IMP_ALIAS[h];f=SCH.find(x=>x.k===ak||((ak==='secdate'&&/security\s*deposit\s*date/i.test(x.l))||(ak==='banktxn'&&/bank\s*(tarnsection|transaction)/i.test(x.l))||(ak==='verdate'&&/a+d+h+a+r.*verification\s*date/i.test(x.l))||(ak==='ifsc'&&/ifsc/i.test(x.l))))}
+  if(!f&&IMP_ALIAS[h]){const ak=IMP_ALIAS[h];f=SCH.find(x=>x.k===ak||((ak==='secdate'&&/security\s*deposit\s*date/i.test(x.l))||(ak==='banktxn'&&/bank\s*(tarnsection|transaction)/i.test(x.l))||(ak==='verdate'&&/a+d+h+a+r.*verification\s*date/i.test(x.l))||(ak==='ifsc'&&/ifsc/i.test(x.l))||(ak==='oldstid'&&/^old\s*station\s*id/i.test(x.l))))}
   if(f)return{ci,type:'field',k:f.k,l:f.l};
   for(let k=0;k<DEVICES.length;k++){const d=NORM(DEVICES[k]);if(h===d+' - MODEL'||h===d+' MODEL')return{ci,type:'kit',k,j:0,l:raw};if(h===d+' - SERIAL'||h===d+' SERIAL')return{ci,type:'kit',k,j:1,l:raw}}
   return{ci,type:'unmatched',raw:String(raw||'').trim()}})}
