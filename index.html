@@ -4,15 +4,21 @@
 <style>
 :root{--bg:#f4f6f9;--card:#fff;--ink:#1c2733;--mut:#667587;--pri:#1f4e78;--pri2:#2b6cb0;--bd:#d5dce5;--ok:#1a7f4b;--bad:#c0392b}
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Devanagari",sans-serif;background:var(--bg);color:var(--ink)}
-header{background:var(--pri);color:#fff;padding:14px 20px}header h1{margin:0;font-size:20px}header p{margin:2px 0 0;font-size:13px;opacity:.85}
-.bar{display:flex;flex-wrap:wrap;gap:8px;padding:12px 20px;align-items:center}
+header{background:var(--pri);color:#fff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}header h1{margin:0;font-size:20px}header p{margin:2px 0 0;font-size:13px;opacity:.85}
+.bar{display:flex;flex-wrap:wrap;gap:8px;padding:12px 20px 6px;align-items:center}
 .bar input[type=search]{flex:1;min-width:200px;padding:9px 12px;border:1px solid var(--bd);border-radius:8px;font-size:15px}
+.fbar{display:flex;flex-wrap:wrap;gap:6px;padding:4px 20px 8px;align-items:center}
+.fbar select{width:auto;min-width:125px;padding:6px 8px;font-size:12.5px;border-radius:6px}
+.bulkbar{display:none;flex-wrap:wrap;gap:8px;padding:8px 20px;background:#e8f1fc;border-top:1px solid #bfd7f5;border-bottom:1px solid #bfd7f5;align-items:center;font-size:13px}
+.bulkbar.on{display:flex}
 button,.btn{background:var(--pri2);color:#fff;border:0;border-radius:8px;padding:9px 14px;font-size:14px;cursor:pointer;font-family:inherit}
 button.sec,.btn.sec{background:#fff;color:var(--pri);border:1px solid var(--bd)}button.danger{background:var(--bad)}
+button.sm{padding:5px 10px;font-size:12.5px}
 button:hover{filter:brightness(.95)}
 .wrap{padding:0 20px 30px;overflow-x:auto}
 table.list{width:100%;border-collapse:collapse;background:var(--card);border-radius:10px;overflow:hidden;box-shadow:0 1px 3px #0001}
-.list th{background:#e8eef5;text-align:left;font-size:13px;padding:10px;white-space:nowrap}
+.list th{background:#e8eef5;text-align:left;font-size:13px;padding:10px;white-space:nowrap;user-select:none}
+.list th.srt{cursor:pointer}.list th.srt:hover{background:#dce6f2}
 .list td{padding:8px 10px;border-top:1px solid var(--bd);font-size:14px;vertical-align:middle}
 .list tr.row{cursor:pointer}.list tr.row:hover{background:#f0f6ff}
 .thumb{width:35px;height:45px;object-fit:cover;border:1px solid var(--bd);border-radius:3px;background:#eef1f5;display:block}
@@ -32,21 +38,22 @@ dialog::backdrop{background:#0006}
 .fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 @media(max-width:640px){.fields{grid-template-columns:1fr}}
 label{font-size:13px;font-weight:600;display:block;margin-bottom:4px}
-input[type=text]{text-transform:uppercase;width:100%;padding:8px 10px;border:1px solid var(--bd);border-radius:6px;font-size:14px;font-family:inherit}
+input[type=text],input[type=password],input[type=url],textarea.ta{text-transform:uppercase;width:100%;padding:8px 10px;border:1px solid var(--bd);border-radius:6px;font-size:14px;font-family:inherit}
+input[type=password],input[type=url],textarea.ta{text-transform:none}
 select{width:100%;padding:8px 10px;border:1px solid var(--bd);border-radius:6px;font-size:14px;font-family:inherit;background:#fff;color:var(--ink)}
-select:focus{outline:2px solid #2b6cb055;border-color:var(--pri2)}
-input[type=text]:focus{outline:2px solid #2b6cb055;border-color:var(--pri2)}
+select:focus,input[type=text]:focus,input[type=password]:focus,input[type=url]:focus{outline:2px solid #2b6cb055;border-color:var(--pri2)}
 .req{color:var(--bad)}
 h3{margin:18px 0 8px;font-size:15px;color:var(--pri)}
 table.kit{width:100%;border-collapse:collapse}
 .kit th{background:#e8eef5;font-size:12px;text-align:left;padding:6px 8px}.kit td{padding:3px 4px;border-top:1px solid var(--bd);font-size:13px}
-.kit td:first-child{padding-left:8px;font-weight:500;width:28%}
+.kit td:first-child{padding-left:8px;font-weight:500;width:26%}
 .kit input{padding:6px 8px;font-size:13px}
 .df{display:flex;gap:8px;justify-content:flex-end;padding:12px 18px;border-top:1px solid var(--bd);position:sticky;bottom:0;background:#fff;flex-wrap:wrap}
 .df .sp{margin-right:auto}
 .hint{font-size:12px;color:var(--mut);margin-top:6px}
 .lr{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;gap:6px}.lr label{margin:0}
-.fx{background:transparent;color:var(--bad);border:0;padding:0 6px;font-size:13px;line-height:1;opacity:.55}.fx:hover{opacity:1;background:#fdecea}
+.fx{background:transparent;color:var(--bad);border:0;padding:0 6px;font-size:13px;line-height:1;opacity:.65}.fx:hover{opacity:1;background:#fdecea}
+.fbx{background:#eef3f9;color:var(--pri);border:1px solid var(--bd);border-radius:4px;padding:1px 6px;font-size:11px;line-height:1.4}
 input[data-nc]{text-transform:none}
 .ar{display:grid;grid-template-columns:185px 1fr auto;gap:8px;align-items:center;border:1px dashed var(--bd);border-radius:8px;padding:8px 10px;margin-bottom:8px;background:#f9fbfd}.ar .al{font-weight:600;font-size:13px}.ar .mut{color:var(--mut);font-size:13px}.ait{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:13px;margin:2px 0;word-break:break-all}.ait button,.ar>button,.abtn button{padding:5px 10px;font-size:12px}.abtn{display:flex;gap:5px;flex-wrap:wrap}
 @media(max-width:640px){.ar{grid-template-columns:1fr}}
@@ -64,11 +71,23 @@ table.pt{width:100%;border-collapse:collapse;font-size:13px}.pt td,.pt th{paddin
 tr.row.expiring td,tr.row.expiring:hover td{background:#ffe98a;color:#4a3800}
 tr.row.expired td,tr.row.expired:hover td{background:#f8b4b4;color:#5c0000}
 .chk{display:flex;align-items:center;gap:8px;font-weight:400;margin:8px 0;cursor:pointer}.chk input{width:auto}
+.iw{display:flex;gap:4px;align-items:center}.iw>input[type=text]{flex:1}
+.dpk{width:34px;height:34px;padding:0;border:1px solid var(--bd);border-radius:6px;background:#fff;cursor:pointer;flex:none}
+.vh{font-size:11.5px;margin-top:3px;min-height:0}.vh.bad{color:var(--bad);font-weight:600}.vh.ok{color:var(--ok)}
+input.badf{border-color:var(--bad);background:#fff9f9}
+.stbar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding:8px 20px 2px;font-size:12.5px}
+.wab{background:#25d366;color:#fff;border:0;border-radius:6px;padding:3px 8px;font-size:12px;cursor:pointer;text-decoration:none;display:inline-block}
+.klogi{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:5px 8px;border:1px solid var(--bd);border-radius:6px;margin-top:4px;font-size:12px;background:#f9fbfd}
+#lockscr{position:fixed;inset:0;z-index:9999;background:var(--pri);color:#fff;display:none;align-items:center;justify-content:center;padding:20px}
+#lockscr.on{display:flex}
+.lbox{background:#fff;color:var(--ink);padding:24px;border-radius:14px;width:min(350px,94vw);box-shadow:0 14px 40px #0006;text-align:center}
+#mapcv{width:100%;height:340px;border:1px solid var(--bd);border-radius:8px;background:#f6f9fc;cursor:pointer}
 </style></head><body>
-<header><h1>AADHAAR OPERATOR IN HOUSE KIT DETAILS</h1><p>District e-Governance Society, Kabirdham — Kit Details</p></header>
+<div id="lockscr"><div class="lbox"><h2 style="margin:0 0 6px;color:var(--pri)">🔒 App Locked</h2><p class="hint" style="margin:0 0 14px">Enter your 4–8 digit PIN to access operator records</p><input type="password" id="pinin" inputmode="numeric" maxlength="8" placeholder="Enter PIN" style="text-align:center;font-size:18px;letter-spacing:4px"><div id="pinerr" class="vh bad" style="margin:8px 0"></div><button id="pinbtn" style="width:100%;margin-top:6px">Unlock</button></div></div>
+<header><div><h1>AADHAAR OPERATOR IN HOUSE KIT DETAILS</h1><p>District e-Governance Society, Kabirdham — Kit Details</p></div><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="sec sm" id="mapb">🗺 District Map</button><button class="sec sm" id="pdfcfgb">⚙ PDF Template</button><button class="sec sm" id="syncb">☁ Cloud Sync</button><button class="sec sm" id="pinb">🔓 PIN Lock</button><button class="sec sm" id="trb">🗑 Trash (0)</button></div></header>
 <div class="bar">
  <input type="search" id="q" placeholder="Search by operator / centre / block / tehsil / serial…">
- <button id="add">+ New Operator</button><button class="sec" id="mfb">⚙ Manage Fields</button><button class="sec" id="dbb">📊 Dashboard</button><button class="sec" id="smb" title="Switch between automatic and manual saving">💾 Save Mode: Auto</button>
+ <button id="add">+ New Operator</button><button class="sec" id="mfb">⚙ Manage Fields</button><button class="sec" id="mdb">🧰 Manage Devices</button><button class="sec" id="dbb">📊 Dashboard</button><button class="sec" id="smb" title="Switch between automatic and manual saving">💾 Save Mode: Auto</button>
  <button id="xl">⬇ Download Excel (.xlsx)</button>
  <button class="sec" id="xlf">⬇ Excel (Form Fields Only)</button>
  <label class="btn sec" style="margin:0;font-weight:400">📥 Import Excel (.xlsx/.csv)<input type="file" id="xli" accept=".xlsx,.xls,.csv" hidden></label>
@@ -78,8 +97,27 @@ tr.row.expired td,tr.row.expired:hover td{background:#f8b4b4;color:#5c0000}
  <button class="sec" id="ae">📚 All PDFs (Editable)</button><button class="sec" id="an">📚 All PDFs (Non-Editable)</button>
  <button class="sec" id="ze">📦 Bulk PDF ZIP (Editable)</button><button class="sec" id="zn">📦 Bulk PDF ZIP (Non-Editable)</button><span class="count" id="cnt"></span>
 </div>
-<div id="ms" style="padding:8px 16px 0;font-size:13px;font-weight:600;color:var(--ok)"></div>
-<div class="wrap"><table class="list"><thead><tr><th>#</th><th>Photo</th><th>OPERATOR NAME</th><th>AADHAAR KENDRA</th><th>OPERATOR ID</th><th>BLOCK</th><th>TEHSIL</th><th>Kit</th><th>Last Saved</th></tr></thead><tbody id="tb"></tbody></table></div>
+<div class="fbar">
+ <select id="fblk"><option value="">All Blocks</option></select>
+ <select id="fteh"><option value="">All Tehsils</option></select>
+ <select id="floc"><option value="">All Locality</option><option value="URBAN">URBAN</option><option value="RURAL">RURAL</option></select>
+ <select id="fperm"><option value="">18+ Permit: All</option><option value="YES">18+ Permit: YES</option><option value="NO">18+ Permit: NO</option></select>
+ <select id="fval"><option value="">Cert Validity: All</option><option value="valid">Valid (&gt;3 Months)</option><option value="expiring">Expiring (&le;3 Months)</option><option value="expired">Expired</option><option value="blank">No Date</option></select>
+ <select id="fcomp"><option value="">Status: All</option><option value="ok">✔ Complete</option><option value="pend">Pending</option></select>
+ <button type="button" class="sec sm" id="fclr">↺ Reset Filters</button>
+</div>
+<div class="bulkbar" id="bulkbar">
+ <b id="bkcnt">0 selected</b>
+ <button type="button" class="sec sm" id="bksel">Select All Filtered</button>
+ <button type="button" class="sec sm" id="bkclr">Clear</button>
+ <button type="button" class="sm" id="bkxl">⬇ Excel (Selected)</button>
+ <button type="button" class="sec sm" id="bkze">📦 ZIP Editable</button>
+ <button type="button" class="sec sm" id="bkzn">📦 ZIP Non-Editable</button>
+ <button type="button" class="sec sm" id="bkupd">✏ Bulk Update Field</button>
+ <button type="button" class="danger sm" id="bkdel">🗑 Move to Trash</button>
+</div>
+<div class="stbar"><span id="ms" style="font-weight:600;color:var(--ok)"></span><span id="stmeter" style="color:var(--mut)"></span></div>
+<div class="wrap"><table class="list"><thead></thead><tbody id="tb"></tbody></table></div>
 
 <dialog id="dlg"><form method="dialog" id="f" onsubmit="return false">
  <div class="dh"><h2 id="dt">Operator</h2><button type="button" id="amb" title="Switch between automatic and manual saving" style="background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.55);padding:3px 10px;font-size:12px;border-radius:12px;margin-right:8px">Mode: Auto</button><span id="as" style="font-size:12.5px;margin-left:auto;margin-right:12px;background:rgba(255,255,255,.2);padding:3px 10px;border-radius:12px;font-weight:600"></span><button type="button" id="x" aria-label="Close">✕</button></div>
@@ -99,10 +137,12 @@ tr.row.expired td,tr.row.expired:hover td{background:#f8b4b4;color:#5c0000}
   <div id="atl"></div>
   <div style="margin:6px 0 8px"><button type="button" class="sec" id="addat">＋ Add Attachment</button></div>
   <div class="hint" id="athint">Photo (JPG/PNG) or PDF for each document (you can add multiple files in any section, or add/delete attachment sections).</div>
-  <h3>Kit Details (Model / Serial No.)</h3>
-  <table class="kit"><thead><tr><th>Device</th><th>Model</th><th>Serial No.</th></tr></thead><tbody id="kb"></tbody></table>
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px"><h3 style="margin:0">Kit Details (Model / Serial No.)</h3><button type="button" class="sec sm" id="mdbe">🧰 Manage Devices</button></div>
+  <div id="kdup" class="dwarn" style="display:none"></div>
+  <table class="kit" style="margin-top:6px"><thead><tr><th>Device</th><th>Model</th><th>Serial No.</th><th>Tools</th></tr></thead><tbody id="kb"></tbody></table>
+  <div id="klogw" style="margin-top:10px"></div>
  </div>
- <div class="df"><button type="button" class="danger" id="del">🗑 Delete</button><span class="sp"></span><button type="button" class="sec" id="xlo">📊 Excel (.xlsx)</button><button type="button" class="sec" id="pe">📄 PDF (Editable)</button><button type="button" class="sec" id="pn">📄 PDF (Non-Editable)</button><button type="button" class="sec" id="cx">Close</button><button type="button" class="sec" id="svo" style="display:none">💾 Save</button><button type="button" id="sv">Save &amp; Close</button></div>
+ <div class="df"><button type="button" class="danger" id="del">🗑 Trash</button><span class="sp"></span><button type="button" class="sec" id="wao" title="Send WhatsApp Reminder">💬 WhatsApp</button><button type="button" class="sec" id="idc">🪪 ID Card</button><button type="button" class="sec" id="alt">📜 Letter</button><button type="button" class="sec" id="xlo">📊 Excel (.xlsx)</button><button type="button" class="sec" id="pe">📄 PDF (Editable)</button><button type="button" class="sec" id="pn">📄 PDF (Non-Editable)</button><button type="button" class="sec" id="cx">Close</button><button type="button" class="sec" id="svo" style="display:none">💾 Save</button><button type="button" id="sv">Save &amp; Close</button></div>
 </form></dialog>
 
 <dialog id="crop" style="width:min(380px,96vw)"><div class="dh"><h2>Photo — Passport Size</h2></div>
@@ -117,6 +157,67 @@ tr.row.expired td,tr.row.expired:hover td{background:#f8b4b4;color:#5c0000}
 <dialog id="mdlg" style="width:min(520px,96vw)"><div class="dh"><h2>⚙ Manage Fields</h2></div>
 <div class="db"><div id="mlist"></div><div class="hint" style="margin-top:10px">Rename a field, delete a field you do not need, or add a new one. Deleting a field removes its data from all operators — take a Backup first if unsure.</div></div>
 <div class="df"><button type="button" class="sec" id="madd">＋ Add Field</button><span class="sp"></span><button type="button" id="mcl">Close</button></div></dialog>
+<dialog id="mddlg" style="width:min(520px,96vw)"><div class="dh"><h2>🧰 Manage Kit Devices</h2></div>
+<div class="db"><div id="mdlist"></div><div class="hint" style="margin-top:10px">Drag ⠿ to reorder, rename, delete, or add new kit devices. Reordering automatically keeps every operator's model &amp; serial aligned.</div></div>
+<div class="df"><button type="button" class="sec" id="mdadd">＋ Add Device</button><span class="sp"></span><button type="button" id="mdcl">Close</button></div></dialog>
+<dialog id="kldlg" style="width:min(440px,96vw)"><div class="dh"><h2>🔄 Kit Replacement / Repair Log</h2></div>
+<div class="db"><div style="display:grid;gap:10px">
+ <div><label>DEVICE</label><input type="text" id="kldev" readonly style="background:#f4f6f9"></div>
+ <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><div><label>OLD MODEL</label><input type="text" id="klom"></div><div><label>OLD SERIAL</label><input type="text" id="klos"></div></div>
+ <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><div><label>NEW MODEL</label><input type="text" id="klnm"></div><div><label>NEW SERIAL</label><input type="text" id="klns"></div></div>
+ <div><label>DATE (DD-MM-YYYY)</label><input type="text" id="kldt"></div>
+ <div><label>REASON / REMARK</label><input type="text" id="klrs" data-nc="1" placeholder="e.g. Damaged / Replaced by DeGS"></div>
+</div></div>
+<div class="df"><button type="button" class="sec" id="klcx">Cancel</button><button type="button" id="klok">✔ Save &amp; Update Kit</button></div></dialog>
+<dialog id="scdlg" style="width:min(420px,96vw)"><div class="dh"><h2>📷 Scan Barcode / QR Code</h2><button type="button" id="sccx" aria-label="Close">✕</button></div>
+<div class="db" style="text-align:center"><video id="scvid" playsinline autoplay muted style="width:100%;max-height:280px;border-radius:8px;background:#000"></video><div id="scst" class="hint" style="margin-top:8px">Point camera at the device barcode or QR sticker…</div></div>
+<div class="df"><button type="button" class="sec" id="sccx2">Close</button></div></dialog>
+<dialog id="mapdlg" style="width:min(820px,96vw)"><div class="dh"><h2>🗺 District Centre Coordinates Map</h2><button type="button" id="mapx" aria-label="Close">✕</button></div>
+<div class="db"><canvas id="mapcv" width="760" height="340"></canvas><div id="maptip" class="hint" style="margin-top:6px">Click any pin on the map to open that operator, or use the list below to open in Google Maps.</div><div id="maplist" style="max-height:240px;overflow:auto;margin-top:10px"></div></div></dialog>
+<dialog id="trdlg" style="width:min(600px,96vw)"><div class="dh"><h2>🗑 Recycle Bin (Trash)</h2><button type="button" id="trx" aria-label="Close">✕</button></div>
+<div class="db"><div id="trlist"></div><div class="hint" style="margin-top:10px">Items in Trash are auto-removed after 30 days. You can restore them anytime before permanent deletion.</div></div>
+<div class="df"><button type="button" class="danger" id="tremp">Empty Trash</button><span class="sp"></span><button type="button" id="trcl">Close</button></div></dialog>
+<dialog id="budlg" style="width:min(420px,96vw)"><div class="dh"><h2>✏ Bulk Update Field</h2></div>
+<div class="db"><div style="display:grid;gap:10px"><p id="buinfo" style="margin:0;font-weight:600"></p><div><label>SELECT FIELD</label><select id="bufld"></select></div><div id="buvalw"><label>NEW VALUE</label><input type="text" id="buval"></div></div></div>
+<div class="df"><button type="button" class="sec" id="bucx">Cancel</button><button type="button" id="buok">✔ Update Selected</button></div></dialog>
+<dialog id="pdfcfgdlg" style="width:min(540px,96vw)"><div class="dh"><h2>⚙ PDF Template Settings</h2></div>
+<div class="db"><div style="display:grid;gap:10px">
+ <div><label>HEADER TITLE</label><input type="text" id="pc_t" data-nc="1"></div>
+ <div><label>SUB-HEADING (OFFICE / DISTRICT)</label><input type="text" id="pc_s" data-nc="1"></div>
+ <div><label>UNDERTAKING / DECLARATION PARAGRAPH</label><textarea id="pc_c" class="ta" rows="3"></textarea></div>
+ <div><label>ISSUING OFFICER LABEL (LETTER / FOOTER)</label><input type="text" id="pc_ol" data-nc="1"></div>
+ <div><label>ISSUING OFFICER SIGNATURE / SEAL IMAGE (OPTIONAL)</label><input type="file" id="pc_osf" accept="image/*" style="font-size:12.5px"><div id="pc_osv" class="hint"></div></div>
+</div></div>
+<div class="df"><button type="button" class="sec" id="pcrst">Reset Default</button><span class="sp"></span><button type="button" class="sec" id="pccx">Cancel</button><button type="button" id="pcok">✔ Save Template</button></div></dialog>
+<dialog id="pindlg" style="width:min(380px,96vw)"><div class="dh"><h2>🔒 PIN Lock Settings</h2></div>
+<div class="db"><div style="display:grid;gap:10px">
+ <div id="pinst" style="font-size:13px;font-weight:600"></div>
+ <div><label>NEW PIN (4–8 DIGITS)</label><input type="password" id="pin1" inputmode="numeric" maxlength="8" placeholder="e.g. 1234"></div>
+ <div><label>CONFIRM PIN</label><input type="password" id="pin2" inputmode="numeric" maxlength="8" placeholder="Re-enter PIN"></div>
+</div></div>
+<div class="df"><button type="button" class="danger" id="pinrm" style="display:none">Remove PIN</button><span class="sp"></span><button type="button" class="sec" id="pinlk" style="display:none">🔒 Lock Now</button><button type="button" class="sec" id="pincx">Close</button><button type="button" id="pinsv">✔ Save PIN</button></div></dialog>
+<dialog id="syncdlg" style="width:min(580px,96vw)"><div class="dh"><h2>☁ Cloud Sync (Google Sheets / Web App)</h2><button type="button" id="sycx" aria-label="Close">✕</button></div>
+<div class="db"><div style="display:grid;gap:10px">
+ <div><label>GOOGLE APPS SCRIPT WEB APP URL</label><input type="url" id="syurl" placeholder="https://script.google.com/macros/s/....../exec"></div>
+ <div><label>SYNC SECRET KEY (OPTIONAL)</label><input type="text" id="sykey" data-nc="1" placeholder="e.g. DeGS_Kabirdham_2026"></div>
+ <div id="syst" class="hint"></div>
+ <details><summary style="cursor:pointer;color:var(--pri);font-weight:600;font-size:13px">📋 How to set up Google Drive Sync (1-minute script)</summary>
+  <pre style="background:#f4f6f9;border:1px solid var(--bd);border-radius:6px;padding:8px;font-size:11px;overflow:auto;white-space:pre-wrap">function doPost(e){
+  var p=PropertiesService.getScriptProperties(),d=JSON.parse(e.postData.contents);
+  if(p.getProperty('KEY')&&d.key!==p.getProperty('KEY'))return ContentService.createTextOutput('{"ok":false,"err":"Bad key"}');
+  var f=DriveApp.getFilesByName('aadhaar_kit_sync.json');
+  var txt=JSON.stringify(d.payload);
+  if(f.hasNext())f.next().setContent(txt);else DriveApp.createFile('aadhaar_kit_sync.json',txt);
+  return ContentService.createTextOutput('{"ok":true}');
+}
+function doGet(e){
+  var f=DriveApp.getFilesByName('aadhaar_kit_sync.json');
+  var txt=f.hasNext()?f.next().getBlob().getDataAsString():'{}';
+  return ContentService.createTextOutput(txt).setMimeType(ContentService.MimeType.JSON);
+}</pre>
+ </details>
+</div></div>
+<div class="df"><button type="button" class="sec" id="sypull">⬇ Pull &amp; Merge</button><button type="button" id="sypush">⬆ Push to Cloud</button></div></dialog>
 <dialog id="rdlg" style="width:min(440px,96vw)"><div class="dh"><h2>Restore Backup</h2></div>
 <div class="db"><p id="rinfo" style="margin:0 0 10px;font-weight:600"></p>
 <div class="hint"><b>Merge</b> — operators from the backup(s) are added to the existing data. An operator with the same ID or the same Aadhaar number is updated, not duplicated.<br><br><b>Replace All</b> — deletes the existing data and keeps only the backup data.</div></div>
@@ -148,8 +249,13 @@ tr.row.expired td,tr.row.expired:hover td{background:#f8b4b4;color:#5c0000}
 <div class="df"><button type="button" class="sec" id="acx">Cancel</button><button type="button" id="aok">Add Attachment</button></div></dialog>
 <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
 <script>
-const DEVICES=["LAPTOP","MONITOR","MULTIFUNCTION DEVICE","WHITE SCREEN WITH STAND","FOCUS LIGHT WITH BULB","SURGE PROTECTOR SPIKE","IRIS SCANNER","WEB CAMERA","SLAP SCANNER (BIO)","GLOBAL NAVIGATION (GNSS) DEVICE","SINGLE FINGER PRINT RD L1 DEVICE","SINGLE IRIS SCANNER RD DEVICE","USB HUB"];
+const DEF_DEV=["LAPTOP","MONITOR","MULTIFUNCTION DEVICE","WHITE SCREEN WITH STAND","FOCUS LIGHT WITH BULB","SURGE PROTECTOR SPIKE","IRIS SCANNER","WEB CAMERA","SLAP SCANNER (BIO)","GLOBAL NAVIGATION (GNSS) DEVICE","SINGLE FINGER PRINT RD L1 DEVICE","SINGLE IRIS SCANNER RD DEVICE","USB HUB"];
+const DKEY='aadhaarDevices_v1';
+function loadDevices(){try{const s=JSON.parse(localStorage.getItem(DKEY));if(Array.isArray(s)&&s.length&&s.every(x=>typeof x=='string'&&x.trim()))return s}catch(_){}return [...DEF_DEV]}
+let DEVICES=loadDevices();
+function saveDevices(){try{localStorage.setItem(DKEY,JSON.stringify(DEVICES))}catch(_){}}
 const SEED=[
 {"name":"Jitendra","kit":[["Acer ASPIRE LITE AL15-41","UN31ZS103X54600CF40700"],["LG 19M38HB","46965511005876TRFSVL"],["Epson L3215","XAGR083270"],["Reputed Brand","NA"],["Reputed Brand","NA"],["Reputed Brand","809-076293"],["Mantra / Iritech","DF0059250800165A"],["Logitech Brio 105","2534APQ133U9"],["Xperix G10i / Mantra MORPHS","5730792"],["Reputed Brand","IGCBI-03936-202502"],["Mantra mfs110","10436538"],["Mantra mis 100v2","10501247"],["Reputed Brand","NA"]]},
 {"name":"Panch Ram","kit":[["Acer ASPIRE LITE AL15-41","UN31ZSI03X54600CCD0700"],["LG 19M38HB","46965511005656TRFSVL"],["Epson L3215","XAGR083139"],["Reputed Brand","NA"],["Reputed Brand","NA"],["Reputed Brand","809-076248"],["Mantra / Iritech","DF0059250800454A"],["Logitech Brio 105","2534APY135F9"],["Xperix G10i / Mantra MORPHS","5730791"],["Reputed Brand","IGCBI-04980-202506"],["Mantra mfs110","10447008"],["Mantra mis 100v2","10524517"],["Reputed Brand","NA"]]},
@@ -195,8 +301,7 @@ const SEED=[
 {"name":"Bhupendra","kit":[["HP","5CD550457q"],["HP","3CQ54301WC"],["EPSON","XCYL009298"],["Reputed Brand","YES"],["Reputed Brand","YES"],["Reputed Brand","YES"],["BIOENABLE","E201124113000734"],["LOGITECH","2606APSGNWF9"],["THALESH","D9RKHU05011"],["BIO ENABLE","193115P0YV09"],["FM","M250653450"],["BIO ENABLE","E101125054000597"],["Reputed Brand","YES"]]},
 {"name":"Tiwan Patel","kit":[["HP","5CD55021BP"],["HP","3CQ54301YK"],["EPSON","XCYL009172"],["Reputed Brand","YES"],["Reputed Brand","YES"],["Reputed Brand","YES"],["BIOENABLE","E201124113000672"],["LOGITECH","2606APK8FSS9"],["THALESH","D9RKHU04385"],["BIO ENABLE","522107P0YV09"],["FM","M250653539"],["BIO ENABLE","E101125054000575"],["Reputed Brand","YES"]]},
 {"name":"Manoj","kit":[["HP","5CD55021BH"],["HP","3CQ5420LV9"],["EPSON","XCYL009451"],["Reputed Brand","YES"],["Reputed Brand","YES"],["Reputed Brand","YES"],["BIOENABLE","E201124113000733"],["LOGITECH","2606APY8FYS9"],["THALESH","D9RKHU04984"],["BIO ENABLE","402C0CP0YV09"],["FM","M250679071"],["BIO ENABLE","E101125054000592"],["Reputed Brand","YES"]]}];
-const KEY='aadhaarOperators_v1';
-const FKEY='aadhaarFields_v1';
+const KEY='aadhaarOperators_v1',FKEY='aadhaarFields_v1',TKEY='aadhaarTrash_v1',PCKEY='aadhaarPdfCfg_v1',PINKEY='aadhaarPin_v1',SYKEY='aadhaarCloudUrl_v1';
 const BLOCKS=["KAWARDHA","BODLA","PANDARIYA","SAHASPUR LOHARA"],TEHSILS=["KAWARDHA","PIPARIYA","BODLA","REMGAKHAR","PANDARIYA","KUNDA","KUKDUR","SAHASPUR LOHARA"];
 const STATIONS=["54263","54264","54265","54266","54267","54268","54269","54270","54271","54272","54273","54274","54275","54276","54277","54278","54281","54282","54283","54284","54285","54286","54287","54289","54291","54295","54296","54297","54298","54299","54300","54301","54302","54304","54305","54306","54307","54308","54309","54310","54311"],MACHINES=["INSYDE CORP.55B93690-E71B-4762-89B6-C2E490646BC3","INSYDE CORP.D72E5394-0C16-96F3-63A0-24D6CAFEFDBC","INSYDE CORP.015A523B-3095-7E71-F3FE-2240767DBCE4","INSYDE CORP.EF014C5A-EB08-7F37-51BC-88365A891085","INSYDE CORP.DA68C18D-E297-B22C-CB9D-0E22333A1A25","INSYDE CORP.B2349ECE-E464-24DF-E1ED-D4D5BD21DFBD","INSYDE CORP.7F1FC0C9-BB7B-B4B6-593E-DE471321BCA6","INSYDE CORP.EF68ADDB-8CEA-06A4-7F98-0F9F97A2BAD8","INSYDE CORP.9F3ADAD8-C05C-43D3-24A8-E6ED741ABB62","INSYDE CORP.A62F9C93-ED67-41F0-F87B-7414B1E09281","INSYDE CORP.689AC7E7-958D-8479-95E7-3F9F370BCF24","INSYDE CORP.DA0E3776-4A49-547E-2C46-DD626FA68452","INSYDE CORP.68B53870-49C8-28DE-2878-D96EF2354C2C","INSYDE CORP.F0705034-B64B-7FB9-E2A9-A29281A5AB8D","INSYDE CORP.754BC018-7FCB-FD48-E8AF-2F82BCF460E8","INSYDE CORP.3A2FE5BF-9DF1-DA92-9D36-562B14CC95A8","INSYDE CORP.B791CF52-2C46-DB92-1EDF-3493EDB06545","INSYDE CORP.09DA345E-D0BA-0006-0E8C-94357B2BCD60","INSYDE CORP.E7594BC1-49AA-6E06-FAF6-0EF7847CF929","INSYDE CORP.CEA1727C-8699-C55D-9824-B33289170CB8","INSYDE CORP.66ECFDE5-1B2C-5D81-F214-E3F2A676CCB4","INSYDE CORP.7F7BAFDA-9611-EC81-7F53-F1077EEA3FD7","INSYDE CORP.DF1F8BB7-608D-7CB7-F1B9-D3B783BAC2F0","INSYDE CORP.16AB9EBD-7D34-E03A-9C6B-4D3EEED277CF","INSYDE CORP.1003E14B-F9E3-16C0-F92A-B67BD2ECF5DE","INSYDE CORP.4B397FB4-FCBF-D04C-4443-BFEDDCC79F82","INSYDE CORP.55CFF49A-480D-BB23-8BAB-1570CCFD9EB6","INSYDE CORP.5529FEB0-8955-ED86-DBA7-BDD13B87989A","INSYDE CORP.24CAC306-B5BA-93A1-08E1-116B5EB700FB","INSYDE CORP.F133C584-82CC-2A0F-BE3F-B14CC3077AE1","INSYDE CORP.5F039BD8-DBE0-19C7-EAA9-1CAB3EE313F0","INSYDE CORP.BFFD021E-D805-D8EE-3668-988BC4F973AD","INSYDE CORP.6EB58777-612B-EB2C-E5F1-5A1D11E6EB6B","INSYDE CORP.4042F43C-02AE-13CA-0369-655E88614820","AMI25BBB602-CA98-48C6-1CC0-D048B49A3804","AMIFC5AA03D-940A-8EA6-8156-22333CBAC8B1","AMI6965944F-971D-69CF-33C6-1D9A482FE961","AMI2956D107-EE7B-8FD0-2D9D-1C97A650AE05","AMIF28F9035-444C-18C8-2FC3-9D7AE0937584","AMI3EA10233-1519-F79E-0BB9-F98296967E33","AMI90A7574E-7D81-F81A-2239-F2C1FF4285DF"];
 const OPIDS=["2084_S_KWDMATEPA","2084_S_KWDKAILSA","2084_S_KWDSAHPAR","2084_S_Rohitkuma","2084_S_Jitenpali","2084_S_Uttamkkwd","Rohk_GovKbdm","2084_S_Ashoksi","2084_S_moradhwaj","Birek_GovKbdm","2084_S_KWDBASKGU","2084_S_KWDKMRODM","2084_S_Gopichkwd","2084_S_Tiwanpate","2084_S_KWDPAHTIM","2084_S_Bhikhakwd","2084_S_KWDBHUSAU","2084_S_KWDUHAHUB","2084_S_KWDKUMMAN","Lokj_GovKbdm","2084_S_hemantsah","Pekls_GovKbdm","2084_S_KWDJAKMOH","Chhbp_GovKbdm","2084_S_mukeshkam","Pramdk_GovKbdm","2084_S_KWDHAVINU","2084_S_KWDRAVIGO","2084_S_Sureshkc","2084_S_Samimkhan","2084_S_KWDJAPOOS","2084_S_KWDPOOJKE","2084_S_KWDTANKPT","2084_S_Laxmikant","Ragss_GovKbdm","2084_S_Dusaheskw","2084_S_MALKANTNA","2084_S_laxmanpat","Narp_GovKbdm","2084_S_Rohitknir","2084_S_KWDKRDPAE","2084_S_Ramnarkwd","2084_S_KWDNISGUJ","Vindk_GovKbdm"],MOBILES=["9399027359","7898025930","9399544937","7999698085","9098915007","9981941597","9754957187","7509362929","8224838463","8719850351","9685926296","9179469891","7224976787","7869062750","7772949353","9993089389","9993493774","9131356129","7509374665","9755710644","8821826690","9179446014","7771884947","9981337681","8319885580","8349231888","7697479412","6261565940","9691161144","9630869401","8085038505","7489498396","7898775728","9424137277","9406208005","9993224668","8817911400","8463072057","8234871052","7898369707","9754968685","7898280532","9516654010","9981697769"],KLOCS=["GRAM PANCHAYAT TARGAON JUNGLE","JANPAD PANCHAYAT S LOHARA","NAGAR PANCHAYAT S LOHARA","GRAM PANCHAYAT KODVAGODAN","GRAM PANCHAYAT CHILPHI","TEHSIL OFFICE KUKDUR","GRAM PANCHAYAT KOSMONDA","GRAM PANCHAYAT DAMAPUR","GRAM PANCHAYAT KOYLARI","GRAM PANCHAYAT SINGHANPURI JUNGLE","GRAM PANCHAYAT PODI","NAGAR PALIKA PANDARIYA","GRAM PANCHAYAT BHAVAN MAHLI","GRAM PANCHAYAT BHAVAN CHIKHALI","GRAM PANCHAYAT JHALMALA","GRAM PANCHAYAT BHAVAN KHARA","GRAM PANCHAYAT BHAVAN UDIYA KALA","GRAM PANCHAYAT BHAVAN BHAGUTOLA","GRAM PANCHAYAT BHAVAN BIRKONA","GRAM PANCHAYAT BHAVAN DASHRANGPUR","GRAM PANCHAYAT BHAVAN RUSE","GRAM PANCHAYAT BHAVAN RANVEERPUR","JANPAD PANCHAYAT KAWARDHA","GRAM PANCHAYAT BHAVAN BHONDA","JANPAD PANCHAYAT BODLA","NAGAR PANCHAYAT BODLA","SDM OFFICE BODLA","GRAM PANCHAYAT BAIJALPUR BODLA","GRAM PANCHAYAT BIDORA S LOHARA","NAGAR PALIKA KAWARDHA","COLLECTOR OFFICE KAWARDHA","DEO OFFICE KAWARDHA","TEHSIL OFFICE KAWARDHA","TEHSIL OFFICE RENGAKHAR KALA","NAGAR PANCHAYAT PIPARIYA","NAGAR PANCHAYAT INDOURI","TEHSIL OFFICE PIPARIYA","SDM OFFICE S LOHARA","TEHSIL OFFICE S LOHARA","TEHSIL OFFICE KUNDA","JANPAD PANCHAYAT PANDARIYA","TEHSIL OFFICE PANDARIYA","SDM OFFICE PANDARIYA","NAGAR PANCHAYAT PANDATARI"],NSITS=["NS835926","NS756563","NS823039","NS821023","NS870134","NS841533","NS912642","NS766864","NS784759","NS760905","NS824209","NS833212","NS833241","NS813727","NS833371","NS833344","NS841902","NS701753","NS114539","NS757641","NS930488","NS786213","NS857180","NS822437","NS817421","NS766731","NS855682","NS871689","NS763848","NS915724","NS856692","NS839287","NS917156","NS820756","NS912597","NS755768","NS918995","NS842926","NS760787","NS766204","NS817711","NS873839","NS869204","NS912631"];
@@ -209,6 +314,8 @@ const DEFSCH=[
  {k:'block',l:'BLOCK NAME',t:'sel',o:BLOCKS},
  {k:'tehsil',l:'TEHSIL NAME',t:'sel',o:TEHSILS},
  {k:'kloc',l:'AADHAAR KENDRA LOCATION',t:'sel',o:KLOCS},
+ {k:'lat',l:'LAT',t:'text'},
+ {k:'long',l:'LONG',t:'text'},
  {k:'nsit',l:'NSEIT CERTIFICATE NO',t:'sel',o:NSITS},
  {k:'nsvalid',l:'NSEIT CERTIFICATE VALIDITY',t:'text'},
  {k:'mobile',l:'MOBILE NUMBER',pl:'MOBILE NO.',t:'sel',num:1,o:MOBILES},
@@ -226,6 +333,9 @@ const DEFSCH=[
  {k:'locality',l:'LOCALITY',t:'sel',o:['URBAN','RURAL']},
  {k:'permit18',l:'18+ PERMIT',t:'sel',o:['YES','NO']},
  {k:'verdate',l:'ADDHAAR CENTER VERIFICATION DATE',t:'text'}];
+const DEF_PDFCFG={title:'AADHAAR OPERATOR IN HOUSE KIT DETAILS',sub:'District e-Governance Society, Kabirdham',cert:'It is certified that on date ......................................... at time ............................ the Aadhaar kit has been received from the District e-Governance Society, Kabirdham. The complete responsibility for the Aadhaar kit shall be mine.',offLabel:'DeGS Officer Signature & Seal',offSign:''};
+let PDFCFG=(()=>{try{return{...DEF_PDFCFG,...JSON.parse(localStorage.getItem(PCKEY)||'{}')}}catch(_){return{...DEF_PDFCFG}}})();
+const savePdfCfg=()=>{try{localStorage.setItem(PCKEY,JSON.stringify(PDFCFG))}catch(_){}};
 function loadSchema(){try{const s=JSON.parse(localStorage.getItem(FKEY));if(Array.isArray(s)&&s.length&&s.every(f=>f&&f.k&&f.l)){if(!s.some(f=>f.k=='name'))s.unshift(DEFSCH[0]);return s}}catch(e){}return JSON.parse(JSON.stringify(DEFSCH))}
 let SCH=loadSchema(),FIELDS=[],FLD=[];
 function syncF(){FIELDS=SCH.map(f=>f.k);FLD=SCH.map(f=>[f.k,f.pl||f.l])}
@@ -244,7 +354,7 @@ const saveDel=()=>{try{localStorage.setItem('aadhaarFieldsDel',JSON.stringify(DE
  {let d3=0;try{d3=localStorage.getItem('aadhaarMig3')}catch(_){}
   if(!d3){const f=SCH.find(x=>x.k=='opid');if(f&&f.t=='sel'){const m={};OPIDS.forEach(x=>{m[x.toUpperCase()]=x});f.o=(f.o||[]).map(x=>m[String(x).toUpperCase()]||x);f.nc=1}try{localStorage.setItem('aadhaarMig3','1')}catch(_){}ch=1}}
  if(ch)saveSchema()})();
-let data=[],cur=null;
+let data=[],trash=[],cur=null,curKitLog=[],selIds=new Set(),sortCol='idx',sortDir=1;
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
 let _db=null;
 function idb(){return _db||(_db=new Promise((res,rej)=>{try{const r=indexedDB.open('aadhaarAtt',1);r.onupgradeneeded=()=>r.result.createObjectStore('a');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}}))}
@@ -256,14 +366,22 @@ function applyImports(){let k='aadhaarImp_dev8',done=0;try{done=localStorage.get
  let n=0;IMPORT_DEV8.forEach(o=>{if(data.some(x=>x.id==o.id||String(x.name||'').trim().toUpperCase()==o.name))return;data.push(JSON.parse(JSON.stringify(o)));n++});
  try{localStorage.setItem(k,'1')}catch(_){}if(n)persist();return n}
 function load(){try{const s=localStorage.getItem(KEY);if(s){data=JSON.parse(s);return}}catch(e){}data=JSON.parse(JSON.stringify(SEED));persist()}
+function loadTrash(){try{const s=JSON.parse(localStorage.getItem(TKEY)||'[]');const cut=Date.now()-30*86400000;
+ const keep=s.filter(x=>!x.deletedAt||new Date(x.deletedAt).getTime()>cut);
+ s.filter(x=>x.deletedAt&&new Date(x.deletedAt).getTime()<=cut).forEach(x=>(x.atts||[]).forEach(a=>attDel(a.key).catch(()=>{})));
+ trash=keep;if(keep.length!==s.length)saveTrash()}catch(_){trash=[]}}
+const saveTrash=()=>{try{localStorage.setItem(TKEY,JSON.stringify(trash))}catch(_){};$('trb').textContent=`🗑 Trash (${trash.length})`};
 const UP=v=>String(v||'').toUpperCase();
 const NORM=v=>String(v||'').trim().replace(/\s+/g,' ').toUpperCase();
+const SKIP_SN=new Set(['','NA','N/A','YES','NO','NG','NOT GIVEN','1','NIL','-']);
 function ensureIds(){let ch=0;data.forEach(o=>{if(!o.id){o.id=uid();ch=1}
  if(o.att&&!o.atts){o.atts=[{t:'other',key:o.id,...o.att}];delete o.att;ch=1}
+ if(!Array.isArray(o.kit))o.kit=[];
+ while(o.kit.length<DEVICES.length){o.kit.push(['','']);ch=1}
  FIELDS.forEach(f=>{const u=KEEP(f)?String(o[f]||''):UP(o[f]);if(u!==(o[f]||'')){o[f]=u;ch=1}});
  (o.kit||[]).forEach(r=>[0,1].forEach(j=>{const u=UP(r[j]);if(u!==r[j]){r[j]=u;ch=1}}))});if(ch)persist()}
 document.addEventListener('input',e=>{const t=e.target;if(t.tagName=='INPUT'&&t.type=='text'&&!t.dataset.nc){const a=t.selectionStart,b=t.selectionEnd,u=t.value.toUpperCase();if(u!==t.value){t.value=u;try{t.setSelectionRange(a,b)}catch(_){}}}});
-function persist(){try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){alert('Could not save (storage may be full). Please take a backup.')}}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(data));updateMeter()}catch(e){alert('Could not save (storage may be full). Please take a backup.')}}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function fixCase(){let ch=0;SCH.forEach(f=>{if(!f.nc||!f.o)return;const m={};f.o.forEach(x=>{m[String(x).toUpperCase()]=x});
  data.forEach(o=>{const v=o[f.k];if(v){const t=m[String(v).toUpperCase()];if(t&&t!==v){o[f.k]=t;ch=1}}})});if(ch)persist()}
@@ -279,6 +397,8 @@ function applyScreenshotFields(){
   SCH.splice(i>=0?i+1:SCH.length,0,{k,l,t:'text'});
  };
  add('oldstid','OLD STATION ID','stid',/^station\s*id/i,/^old\s*station\s*id/i);
+ add('lat','LAT','kloc',/a+d+h+a+r\s*kendra\s*location/i,/^lat(itude)?$/i);
+ add('long','LONG','lat',/^lat$/i,/^long(itude)?$/i);
  add('ifsc','IFSC CODE','branch',/branch/i,/^ifsc/i);
  add('secdate','SECURITY DEPOSIT DATE','secdep',/security\s*deposit\s*status/i,/security\s*deposit\s*date/i);
  add('banktxn','BANK TARNSECTION NUMBER','secdate',/security\s*deposit\s*date/i,/bank\s*(tarnsection|transaction)/i);
@@ -286,51 +406,232 @@ function applyScreenshotFields(){
  SCH.forEach(f=>{f.l=UP(f.l);if(f.pl)f.pl=UP(f.pl)});
  saveSchema();
 }
-function valState(o){const s=String(o[vKey()]||'').trim();let m,y,mo,d;
+function parseD(s){s=String(s||'').trim();let m,y,mo,d;
  if(m=s.match(/^(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{4}|\d{2})$/)){d=+m[1];mo=+m[2];y=+m[3];if(y<100)y+=2000}
- else if(m=s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/)){y=+m[1];mo=+m[2];d=+m[3]}else return '';
- const t=new Date(y,mo-1,d);if(t.getMonth()!=mo-1||t.getDate()!=d)return '';
+ else if(m=s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/)){y=+m[1];mo=+m[2];d=+m[3]}else return null;
+ const t=new Date(y,mo-1,d);return(t.getMonth()==mo-1&&t.getDate()==d)?t:null}
+function valState(o){const t=parseD(o[vKey()]);if(!t)return '';
  const now=new Date(new Date().setHours(0,0,0,0));if(t<now)return ' expired';
  const lim=new Date(now);lim.setDate(1);lim.setMonth(lim.getMonth()+3);lim.setDate(Math.min(now.getDate(),new Date(lim.getFullYear(),lim.getMonth()+1,0).getDate()));
  return t<=lim?' expiring':''}
+const missArr=o=>[!o.photo&&'Photo',hasF('kendra')&&!o.kendra&&'Kendra',hasF('block')&&!o.block&&'Block',hasF('tehsil')&&!o.tehsil&&'Tehsil'].filter(Boolean);
+function waHref(o){
+ const m=String(o.mobile||'').replace(/\D/g,'').slice(-10);if(m.length!==10)return '';
+ const miss=missArr(o),vs=valState(o),vd=o[vKey()]||'';
+ const pts=[`Namaste ${o.name||'Operator'} ji,`];
+ if(vs===' expired')pts.push(`aapka NSEIT Certificate (${vd}) EXPIRE ho chuka hai, kripya turant renew karwayein.`);
+ else if(vs===' expiring')pts.push(`aapka NSEIT Certificate (${vd}) jald expire hone wala hai, kripya renew karwayein.`);
+ if(miss.length)pts.push(`aapke Aadhaar Kit record me ye details pending hain: ${miss.join(', ')}.`);
+ if(!vs&&!miss.length)pts.push(`kripya apna Aadhaar Operator Kit record (${o.opid||''}) verify karein.`);
+ pts.push('— DeGS Kabirdham');
+ return 'https://wa.me/91'+m+'?text='+encodeURIComponent(pts.join(' '));
+}
+function syncFilters(){
+ const fill=(id,vals,lbl)=>{const el=$(id),cur=el.value;
+  el.innerHTML=`<option value="">${lbl}</option>`+[...new Set(vals.filter(Boolean))].sort().map(v=>`<option value="${esc(v)}">${esc(v)}</option>`).join('');
+  if([...el.options].some(o=>o.value===cur))el.value=cur};
+ fill('fblk',[...BLOCKS,...data.map(o=>o.block)],'All Blocks');
+ fill('fteh',[...TEHSILS,...data.map(o=>o.tehsil)],'All Tehsils');
+}
+function filteredList(){
+ const q=$('q').value.trim().toLowerCase(),fb=$('fblk').value,ft=$('fteh').value,fl=$('floc').value,fp=$('fperm').value,fv=$('fval').value,fc=$('fcomp').value;
+ const list=data.filter(o=>{
+  if(q&&![...SCH.map(f=>o[f.k]),...(o.kit||[]).map(k=>k[0]+' '+k[1])].join(' ').toLowerCase().includes(q))return false;
+  if(fb&&o.block!==fb)return false;if(ft&&o.tehsil!==ft)return false;
+  if(fl&&o.locality!==fl)return false;if(fp&&o.permit18!==fp)return false;
+  if(fv){const vs=valState(o).trim(),hasD=!!parseD(o[vKey()]);
+   if(fv==='valid'&&(!hasD||vs))return false;if(fv==='expiring'&&vs!=='expiring')return false;
+   if(fv==='expired'&&vs!=='expired')return false;if(fv==='blank'&&hasD)return false}
+  if(fc){const p=missArr(o).length>0;if(fc==='ok'&&p)return false;if(fc==='pend'&&!p)return false}
+  return true});
+ list.sort((a,b)=>{
+  if(sortCol==='idx')return(data.indexOf(a)-data.indexOf(b))*sortDir;
+  if(sortCol==='savedAt')return(String(a.savedAt||'').localeCompare(String(b.savedAt||'')))*sortDir;
+  return String(a[sortCol]||'').localeCompare(String(b[sortCol]||''),undefined,{numeric:true})*sortDir});
+ return list;
+}
+function updBulkBar(){
+ const valid=new Set(data.map(o=>o.id));for(const id of [...selIds])if(!valid.has(id))selIds.delete(id);
+ $('bulkbar').classList.toggle('on',selIds.size>0);
+ $('bkcnt').textContent=`${selIds.size} selected`;
+}
 function render(){
- const q=$('q').value.trim().toLowerCase();
- const list=data.filter(o=>!q||[...SCH.map(f=>o[f.k]),...(o.kit||[]).map(k=>k[0]+' '+k[1])].join(' ').toLowerCase().includes(q));
+ syncFilters();
+ const list=filteredList();
  $('cnt').textContent=list.length+' / '+data.length+' operators';
  const cols=[['name','OPERATOR NAME'],['kendra','AADHAAR KENDRA'],['opid','OPERATOR ID'],['block','BLOCK'],['tehsil','TEHSIL']].filter(c=>hasF(c[0])).map(c=>{const f=SCH.find(x=>x.k==c[0]);return[c[0],f.rn?f.l:c[1]]});
- $('tb').parentNode.tHead.innerHTML='<tr><th>#</th><th>Photo</th>'+cols.map(c=>`<th>${c[1]}</th>`).join('')+'<th>Kit</th><th>Last Saved</th></tr>';
- $('tb').innerHTML=list.map(o=>{const i=data.indexOf(o);
-  const miss=[!o.photo&&'Photo',hasF('kendra')&&!o.kendra&&'Kendra',hasF('block')&&!o.block&&'Block',hasF('tehsil')&&!o.tehsil&&'Tehsil'].filter(Boolean);
-  return `<tr class="row${valState(o)}" data-i="${i}"><td>${i+1}</td><td>${o.photo?`<img class="thumb" src="${o.photo}">`:'<div class="thumb ph0">No<br>photo</div>'}</td>${cols.map(c=>c[0]=='name'?`<td><b>${esc(o.name)}</b></td>`:`<td>${esc(o[c[0]])}</td>`).join('')}<td>${miss.length?`<span class="miss">Pending: ${miss.join(', ')}</span>`:'<span class="okc">✔ Complete</span>'}${o.atts&&o.atts.length?' <span title="'+esc(o.atts.map(a=>a.name).join(', '))+'">📎'+(o.atts.length>1?o.atts.length:'')+'</span>':''}</td><td style="white-space:nowrap;font-size:12px">${o.savedAt?esc(fmtDT(o.savedAt)):'—'}</td></tr>`}).join('')||`<tr><td colspan="${cols.length+4}" style="text-align:center;color:#667587;padding:24px">No operators found</td></tr>`;
+ const ar=k=>sortCol===k?(sortDir>0?' ▲':' ▼'):'';
+ const allChk=list.length&&list.every(o=>selIds.has(o.id))?' checked':'';
+ $('tb').parentNode.tHead.innerHTML=`<tr><th><input type="checkbox" id="chkall" title="Select all filtered"${allChk}></th><th class="srt" data-s="idx">#${ar('idx')}</th><th>Photo</th>`+cols.map(c=>`<th class="srt" data-s="${c[0]}">${c[1]}${ar(c[0])}</th>`).join('')+`<th>Kit</th><th class="srt" data-s="savedAt">Last Saved${ar('savedAt')}</th><th>Action</th></tr>`;
+ $('tb').innerHTML=list.map(o=>{const i=data.indexOf(o),miss=missArr(o),wa=waHref(o);
+  return `<tr class="row${valState(o)}" data-i="${i}"><td><input type="checkbox" class="rchk" data-id="${esc(o.id)}"${selIds.has(o.id)?' checked':''}></td><td>${i+1}</td><td>${o.photo?`<img class="thumb" src="${o.photo}">`:'<div class="thumb ph0">No<br>photo</div>'}</td>${cols.map(c=>c[0]=='name'?`<td><b>${esc(o.name)}</b></td>`:`<td>${esc(o[c[0]])}</td>`).join('')}<td>${miss.length?`<span class="miss">Pending: ${miss.join(', ')}</span>`:'<span class="okc">✔ Complete</span>'}${o.atts&&o.atts.length?' <span title="'+esc(o.atts.map(a=>a.name).join(', '))+'">📎'+(o.atts.length>1?o.atts.length:'')+'</span>':''}</td><td style="white-space:nowrap;font-size:12px">${o.savedAt?esc(fmtDT(o.savedAt)):'—'}</td><td>${wa?`<a class="wab" href="${wa}" target="_blank" title="WhatsApp Reminder">💬</a>`:''}</td></tr>`}).join('')||`<tr><td colspan="${cols.length+6}" style="text-align:center;color:#667587;padding:24px">No operators found</td></tr>`;
+ updBulkBar();
 }
+document.querySelector('table.list thead').onclick=e=>{
+ if(e.target.id==='chkall'){const list=filteredList();if(e.target.checked)list.forEach(o=>selIds.add(o.id));else list.forEach(o=>selIds.delete(o.id));render();return}
+ const th=e.target.closest('th.srt');if(!th)return;const s=th.dataset.s;
+ if(sortCol===s)sortDir*=-1;else{sortCol=s;sortDir=1}render()};
+['fblk','fteh','floc','fperm','fval','fcomp'].forEach(id=>$(id).onchange=render);
+$('fclr').onclick=()=>{['fblk','fteh','floc','fperm','fval','fcomp'].forEach(id=>$(id).value='');$('q').value='';render()};
+$('bksel').onclick=()=>{filteredList().forEach(o=>selIds.add(o.id));render()};
+$('bkclr').onclick=()=>{selIds.clear();render()};
+$('bkxl').onclick=()=>{const sel=data.filter(o=>selIds.has(o.id));if(!sel.length)return;
+ const head=['SR NO',...SCH.map(f=>UP(f.l)),'PHOTO UPLOADED'];DEVICES.forEach(d=>head.push(d+' - MODEL',d+' - SERIAL'));
+ const rows=sel.map((o,i)=>[i+1,...SCH.map(f=>o[f.k]||''),o.photo?'Yes':'No',...DEVICES.flatMap((_,k)=>[o.kit?.[k]?.[0]||'',o.kit?.[k]?.[1]||''])]);
+ downloadXlsx(head,rows,'Selected_Operators.xlsx')};
+$('bkze').onclick=()=>makeBulkPdfZip(true,data.filter(o=>selIds.has(o.id)));
+$('bkzn').onclick=()=>makeBulkPdfZip(false,data.filter(o=>selIds.has(o.id)));
+$('bkdel').onclick=()=>{const sel=data.filter(o=>selIds.has(o.id));if(!sel.length)return;
+ if(!confirm(`Move ${sel.length} selected operator(s) to Trash?`))return;
+ const now=new Date().toISOString();
+ for(let i=data.length-1;i>=0;i--)if(selIds.has(data[i].id)){trash.unshift({...data[i],deletedAt:now});data.splice(i,1)}
+ selIds.clear();persist();saveTrash();render()};
+$('bkupd').onclick=()=>{const sel=data.filter(o=>selIds.has(o.id));if(!sel.length)return;
+ $('buinfo').textContent=`Update ${sel.length} selected operator(s):`;
+ $('bufld').innerHTML=SCH.filter(f=>f.k!=='name').map(f=>`<option value="${f.k}">${esc(f.l)}</option>`).join('');
+ updBuInput();$('budlg').showModal()};
+function updBuInput(){const f=SCH.find(x=>x.k===$('bufld').value),w=$('buvalw');
+ if(f&&f.t==='sel'){w.innerHTML=`<label>NEW VALUE</label><select id="buval"><option value="">— Clear —</option>${(f.o||[]).map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join('')}</select>`}
+ else w.innerHTML=`<label>NEW VALUE</label><input type="text" id="buval"${f&&f.nc?' data-nc="1"':''}>`}
+$('bufld').onchange=updBuInput;$('bucx').onclick=()=>$('budlg').close();
+$('buok').onclick=()=>{const k=$('bufld').value,f=SCH.find(x=>x.k===k),raw=$('buval').value.trim(),val=KEEP(k)?raw:UP(raw);
+ data.forEach(o=>{if(selIds.has(o.id)){o[k]=val;markSaved(o)}});
+ persist();$('budlg').close();render();alert('Selected operators updated.')};
+
+const VD=[[0,1,2,3,4,5,6,7,8,9],[1,2,3,4,0,6,7,8,9,5],[2,3,4,0,1,7,8,9,5,6],[3,4,0,1,2,8,9,5,6,7],[4,0,1,2,3,9,5,6,7,8],[5,9,8,7,6,0,4,3,2,1],[6,5,9,8,7,1,0,4,3,2],[7,6,5,9,8,2,1,0,4,3],[8,7,6,5,9,3,2,1,0,4],[9,8,7,6,5,4,3,2,1,0]];
+const VP=[[0,1,2,3,4,5,6,7,8,9],[1,5,7,6,2,8,3,0,9,4],[5,8,0,3,7,9,6,1,4,2],[8,9,1,6,0,4,3,5,2,7],[9,4,5,3,1,2,6,8,7,0],[4,2,8,6,5,7,3,9,0,1],[2,7,9,3,8,0,6,4,1,5],[7,0,4,6,9,1,3,2,5,8]];
+function verhoeffOk(s){if(!/^\d{12}$/.test(s))return false;let c=0;[...s].reverse().forEach((d,i)=>{c=VD[c][VP[i%8][+d]]});return c===0}
+const UQ_KEYS=new Set(['opid','stid','mcid','nsit','mobile','aadhaar','pan','acno']);
+function validateAll(){
+ SCH.forEach(f=>{const el=$(f.k),vh=$('vh_'+f.k);if(!el||!vh)return;
+  const v=el.value.trim();let msg='',ok=false;
+  if(v){
+   if(f.k==='aadhaar'){if(verhoeffOk(v)){msg='✔ Valid 12-digit Aadhaar';ok=true}else msg='⚠ Invalid 12-digit Aadhaar / checksum'}
+   else if(f.k==='pan'){if(/^[A-Z]{5}\d{4}[A-Z]$/.test(v)){msg='✔ Valid PAN';ok=true}else msg='⚠ Format: ABCDE1234F'}
+   else if(f.k==='ifsc'){if(/^[A-Z]{4}0[A-Z0-9]{6}$/.test(v)){msg='✔ Valid IFSC';ok=true}else msg='⚠ Format: SBIN0001234'}
+   else if(f.k==='mobile'){const d=v.replace(/\D/g,'');if(/^[6-9]\d{9}$/.test(d)){msg='✔ Valid Mobile';ok=true}else msg='⚠ Enter 10-digit mobile'}
+   else if(f.k==='email'){if(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){msg='✔ Valid Email';ok=true}else msg='⚠ Invalid Email format'}
+   else if(f.k==='lat'){const n=+v;if(isFinite(n)&&n>=-90&&n<=90)ok=true;else msg='⚠ Invalid Latitude (-90 to 90)'}
+   else if(f.k==='long'){const n=+v;if(isFinite(n)&&n>=-180&&n<=180)ok=true;else msg='⚠ Invalid Longitude (-180 to 180)'}
+   if(UQ_KEYS.has(f.k)){
+    const dup=data.filter((o,idx)=>idx!==cur&&NORM(o[f.k])===NORM(v));
+    if(dup.length){msg=(msg&&!ok?msg+' · ':'')+'⚠ Duplicate with: '+dup.map(d=>d.name||'Operator').join(', ');ok=false}
+   }
+  }
+  vh.textContent=msg;vh.className='vh '+(msg?(ok?'ok':'bad'):'');
+  if(el.tagName==='INPUT'&&el.type==='text')el.classList.toggle('badf',!!(msg&&!ok));
+ });
+ checkKitDup();
+}
+function checkKitDup(){
+ const box=$('kdup');if(!box)return;const hits=[];
+ document.querySelectorAll('#kb input[data-j="1"]').forEach(inp=>{
+  const sn=NORM(inp.value);if(SKIP_SN.has(sn))return;
+  const k=+inp.dataset.k,dev=DEVICES[k]||('Device '+(k+1));
+  data.forEach((o,idx)=>{if(idx===cur)return;(o.kit||[]).forEach((r,rk)=>{if(NORM(r[1])===sn)hits.push(`${dev} serial "${sn}" already assigned to ${o.name||'Operator'} (${DEVICES[rk]||'Kit'})`)})});
+ });
+ if(hits.length){box.style.display='';box.innerHTML='⚠ '+hits.map(esc).join('<br>⚠ ')}else box.style.display='none';
+}
+function parseLatLng(txt){
+ const s=String(txt||'').trim();
+ const m=s.match(/@(-?\d{1,2}\.\d+)\s*,\s*(-?\d{1,3}\.\d+)/)||s.match(/[?&](?:q|ll|destination|query)=(-?\d{1,2}\.\d+)\s*,\s*(-?\d{1,3}\.\d+)/)||s.match(/^\s*(-?\d{1,2}\.\d+)\s*[,\s\/|]+\s*(-?\d{1,3}\.\d+)\s*$/);
+ if(!m)return null;const la=+m[1],lo=+m[2];if(la<-90||la>90||lo<-180||lo>180)return null;return[la.toFixed(6),lo.toFixed(6)];
+}
+function renderKitTable(kitArr){
+ $('kb').innerHTML=DEVICES.map((d,k)=>`<tr><td>${esc(d)}</td><td><input type="text" data-k="${k}" data-j="0" value="${esc(kitArr[k]?.[0])}"></td><td><input type="text" data-k="${k}" data-j="1" value="${esc(kitArr[k]?.[1])}"></td><td style="white-space:nowrap"><button type="button" class="sec sm" data-scan="${k}" title="Scan Barcode / QR">📷</button> <button type="button" class="sec sm" data-krep="${k}" title="Log Replacement / Repair">🔄</button></td></tr>`).join('');
+}
+function renderKitLog(){
+ const w=$('klogw');if(!w)return;
+ if(!curKitLog.length){w.innerHTML='';return}
+ w.innerHTML=`<details open><summary style="cursor:pointer;font-size:13px;font-weight:600;color:var(--pri)">🔄 Kit Replacement / Repair History (${curKitLog.length})</summary>`
+  +curKitLog.map((x,i)=>`<div class="klogi"><span><b>${esc(x.dt)}</b> · <b>${esc(x.dev)}</b>: ${esc(x.os||'—')} → <b>${esc(x.ns||'—')}</b>${x.note?' ('+esc(x.note)+')':''}</span><button type="button" class="fx" data-kldel="${i}" title="Remove entry">✕</button></div>`).join('')+`</details>`;
+}
+$('klogw').onclick=e=>{const b=e.target.closest('[data-kldel]');if(!b)return;curKitLog.splice(+b.dataset.kldel,1);renderKitLog();autoCheck()};
 function openEd(i){
- cur=i;const o=i==null?{name:'',kit:DEVICES.map(()=>['','']),photo:''}:data[i];
+ cur=i;const o=i==null?{name:'',kit:DEVICES.map(()=>['','']),photo:'',kitLog:[]}:data[i];
+ curKitLog=JSON.parse(JSON.stringify(o.kitLog||[]));
  $('dt').textContent=i==null?'New Operator':'Edit: '+o.name;
  renderFields(o);
- $('kb').innerHTML=DEVICES.map((d,k)=>`<tr><td>${esc(d)}</td><td><input type="text" data-k="${k}" data-j="0" value="${esc(o.kit[k]?.[0])}"></td><td><input type="text" data-k="${k}" data-j="1" value="${esc(o.kit[k]?.[1])}"></td></tr>`).join('');
+ renderKitTable(o.kit||[]);
+ renderKitLog();
  setPhoto(o.photo||'');setSign(o.sign||'');atl=(o.atts||[]).map(a=>({t:a.t,key:a.key,blob:null,meta:{name:a.name,size:a.size,type:a.type}}));showAtt();$('del').style.display=i==null?'none':'';
  $('dlg').showModal();$('dlg').scrollTop=0;
+ validateAll();
  lastSig=stateSig();clearTimeout(asT);asOff=false;asBusy=false;setAS(openMsg(i==null,o));
 }
 function renderFields(v){
- $('fl').innerHTML=SCH.map(f=>{const val=v[f.k]||'';let inp;
+ $('fl').innerHTML=SCH.map(f=>{const val=v[f.k]||'';let inp;const isDt=/date|valid/i.test(f.l)||/^(nsvalid|secdate|verdate)$/.test(f.k);
   if(f.t=='sel'){inp=`<div class="cb"><input type="hidden" id="${f.k}" value="${esc(val)}"><button type="button" class="cbb${val?'':' ph'}" data-cb="${f.k}">${val?esc(val):'-- Select --'}</button><div class="cbp" hidden><input type="search" class="cbs" placeholder="Search…" autocomplete="off"><div class="cbl"></div></div></div>`}
+  else if(isDt){inp=`<div class="iw"><input type="text" id="${f.k}" value="${esc(val)}" placeholder="DD-MM-YYYY"><input type="date" class="dpk" data-dt="${f.k}" title="Pick Date"></div>`}
   else inp=`<input type="text" id="${f.k}"${f.t=='num'?' inputmode="numeric"':''} value="${esc(val)}">`;
-  return `<div${f.w?' style="grid-column:1/-1"':''}><div class="lr"><label for="${f.k}">${esc(UP(f.l))}${f.k=='name'?' <span class="req">*</span>':''}</label><span>${f.t=='sel'?`<button type="button" class="fx" data-opt="${f.k}" title="Add / delete dropdown options">☰</button>`:''}<button type="button" class="fx" data-ren="${f.k}" title="Rename this field">✏</button>${f.k=='name'?'':`<button type="button" class="fx" data-del="${f.k}" title="Delete this field">✕</button>`}</span></div>${inp}</div>`}).join('')
-  +'<div style="grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="sec" id="af">＋ Add Field</button><button type="button" class="sec" id="mf">⚙ Manage Fields</button></div>'}
+  const ex=(f.k==='lat'?'<button type="button" class="fbx" data-gps="1" title="Capture current GPS coordinates">📍 GPS</button>':'')+(f.k==='long'?'<button type="button" class="fbx" data-map="1" title="Open in Google Maps">🗺 Map</button>':'');
+  return `<div${f.w?' style="grid-column:1/-1"':''}><div class="lr"><label for="${f.k}">${esc(UP(f.l))}${f.k=='name'?' <span class="req">*</span>':''}</label><span style="white-space:nowrap">${ex}${f.t=='sel'?`<button type="button" class="fx" data-opt="${f.k}" title="Add / delete dropdown options">☰</button>`:''}<button type="button" class="fx" data-ren="${f.k}" title="Rename this field">✏</button>${f.k=='name'?'':`<button type="button" class="fx" data-del="${f.k}" title="Delete this field">✕</button>`}</span></div>${inp}<div class="vh" id="vh_${f.k}"></div></div>`}).join('')
+  +'<div style="grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="sec" id="af">＋ Add Field</button><button type="button" class="sec" id="mf">⚙ Manage Fields</button></div>';
+ validateAll()}
 function closeCb(){document.querySelectorAll('.cbp').forEach(p=>{p.hidden=true})}
 function cbFill(k,q){const f=SCH.find(x=>x.k==k),l=$(k).parentNode.querySelector('.cbl'),cur=$(k).value,Q=q.trim().toUpperCase();
  const it=(f&&f.o||[]).filter(x=>!Q||x.toUpperCase().includes(Q));
  l.innerHTML='<div data-v="">— Clear / none —</div>'+(it.map(x=>`<div data-v="${esc(x)}"${x==cur?' class="on"':''}>${esc(x)}</div>`).join('')||'<div style="color:var(--mut);cursor:default">No match</div>')}
 function cbToggle(k){const p=$(k).parentNode.querySelector('.cbp'),was=!p.hidden;closeCb();if(was)return;p.hidden=false;const s=p.querySelector('.cbs');s.value='';cbFill(k,'');s.focus();const on=p.querySelector('.on');if(on&&on.scrollIntoView)on.scrollIntoView({block:'nearest'})}
-function cbPick(it){const box=it.closest('.cb'),h=box.querySelector('input[type=hidden]'),v=it.dataset.v,b=box.querySelector('.cbb');h.value=v;b.textContent=v||'-- Select --';b.classList.toggle('ph',!v);closeCb();autoCheck()}
+function cbPick(it){const box=it.closest('.cb'),h=box.querySelector('input[type=hidden]'),v=it.dataset.v,b=box.querySelector('.cbb');h.value=v;b.textContent=v||'-- Select --';b.classList.toggle('ph',!v);closeCb();validateAll();autoCheck()}
 document.addEventListener('click',e=>{if(!e.target.closest('.cb'))closeCb()});
-$('fl').addEventListener('input',e=>{if(e.target.classList&&e.target.classList.contains('cbs'))cbFill(e.target.closest('.cb').querySelector('input[type=hidden]').id,e.target.value)});
+$('fl').addEventListener('input',e=>{
+ if(e.target.classList&&e.target.classList.contains('cbs')){cbFill(e.target.closest('.cb').querySelector('input[type=hidden]').id,e.target.value);return}
+ if(e.target.id==='lat'||e.target.id==='long'){const p=parseLatLng(e.target.value);if(p){if($('lat'))$('lat').value=p[0];if($('long'))$('long').value=p[1]}}
+ validateAll()});
+$('fl').addEventListener('change',e=>{
+ if(e.target.classList&&e.target.classList.contains('dpk')&&e.target.value){
+  const[y,m,d]=e.target.value.split('-'),t=$(e.target.dataset.dt);
+  if(t){t.value=`${d}-${m}-${y}`;validateAll();autoCheck()}}});
 $('fl').addEventListener('keydown',e=>{if(!e.target.classList||!e.target.classList.contains('cbs'))return;
  if(e.key=='Escape'){e.preventDefault();e.stopPropagation();closeCb()}
  else if(e.key=='Enter'){e.preventDefault();const it=e.target.closest('.cbp').querySelector('.cbl div[data-v]:not([data-v=""])');if(it)cbPick(it)}});
 const curVals=()=>{const v={};FIELDS.forEach(k=>{const e=$(k);if(e)v[k]=e.value});return v};
-$('fl').onclick=e=>{const it=e.target.closest('.cbl div');if(it){if('v' in it.dataset)cbPick(it);return}const b=e.target.closest('button');if(!b)return;if(b.dataset.cb)return cbToggle(b.dataset.cb);if(b.id=='af')return openAdd();if(b.id=='mf')return openManage();if(b.dataset.del)openManage(b.dataset.del,'del');else if(b.dataset.ren)openManage(b.dataset.ren,'ren');else if(b.dataset.opt)openManage(b.dataset.opt,'opt')};
+$('fl').onclick=e=>{const it=e.target.closest('.cbl div');if(it){if('v' in it.dataset)cbPick(it);return}const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.gps){if(!navigator.geolocation)return alert('GPS geolocation is not supported in this browser.');
+  b.textContent='⏳…';
+  navigator.geolocation.getCurrentPosition(pos=>{b.textContent='📍 GPS';if($('lat'))$('lat').value=pos.coords.latitude.toFixed(6);if($('long'))$('long').value=pos.coords.longitude.toFixed(6);validateAll();autoCheck()},err=>{b.textContent='📍 GPS';alert('Could not get GPS: '+err.message)},{enableHighAccuracy:true,timeout:12000});return}
+ if(b.dataset.map){const la=$('lat')?$('lat').value.trim():'',lo=$('long')?$('long').value.trim():'';
+  if(!la||!lo)return alert('Please enter LAT and LONG first (or click 📍 GPS).');
+  window.open(`https://www.google.com/maps?q=${encodeURIComponent(la+','+lo)}`,'_blank');return}
+ if(b.dataset.cb)return cbToggle(b.dataset.cb);if(b.id=='af')return openAdd();if(b.id=='mf')return openManage();if(b.dataset.del)openManage(b.dataset.del,'del');else if(b.dataset.ren)openManage(b.dataset.ren,'ren');else if(b.dataset.opt)openManage(b.dataset.opt,'opt')};
+
+let klIdx=null;
+$('kb').addEventListener('input',checkKitDup);
+$('kb').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.scan!==undefined){openScan(+b.dataset.scan);return}
+ if(b.dataset.krep!==undefined){klIdx=+b.dataset.krep;const mEl=document.querySelector(`#kb input[data-k="${klIdx}"][data-j="0"]`),sEl=document.querySelector(`#kb input[data-k="${klIdx}"][data-j="1"]`);
+  $('kldev').value=DEVICES[klIdx];$('klom').value=mEl.value;$('klos').value=sEl.value;$('klnm').value=mEl.value;$('klns').value='';
+  const now=new Date(),p2=n=>String(n).padStart(2,'0');$('kldt').value=`${p2(now.getDate())}-${p2(now.getMonth()+1)}-${now.getFullYear()}`;$('klrs').value='';
+  $('kldlg').showModal();$('klns').focus()}};
+$('klcx').onclick=()=>$('kldlg').close();
+$('klok').onclick=()=>{if(klIdx===null)return;
+ const nm=UP($('klnm').value.trim()),ns=UP($('klns').value.trim()),dt=$('kldt').value.trim(),note=$('klrs').value.trim();
+ if(!ns)return alert('Please enter the New Serial No.');
+ curKitLog.unshift({dt,dev:DEVICES[klIdx],om:UP($('klom').value.trim()),os:UP($('klos').value.trim()),nm,ns,note});
+ document.querySelector(`#kb input[data-k="${klIdx}"][data-j="0"]`).value=nm;
+ document.querySelector(`#kb input[data-k="${klIdx}"][data-j="1"]`).value=ns;
+ renderKitLog();checkKitDup();autoCheck();$('kldlg').close()};
+
+let scStream=null,scRun=false,scTarget=null;
+function stopScan(){scRun=false;if(scStream){scStream.getTracks().forEach(t=>t.stop());scStream=null}$('scvid').srcObject=null;$('scdlg').close()}
+async function openScan(k){
+ scTarget=k;$('scst').textContent='Starting camera…';$('scdlg').showModal();
+ if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){$('scst').textContent='Camera access not available (requires HTTPS or localhost).';return}
+ try{scStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}});
+  const v=$('scvid');v.srcObject=scStream;await v.play();
+  if(!('BarcodeDetector' in window)){$('scst').textContent='BarcodeDetector API is not supported by this browser. Try Chrome/Edge on Android or Windows.';return}
+  const bd=new BarcodeDetector({formats:['code_128','code_39','ean_13','ean_8','qr_code','data_matrix','upc_a']});
+  scRun=true;$('scst').textContent='Point camera at barcode / QR sticker…';
+  const tick=async()=>{if(!scRun)return;try{const codes=await bd.detect(v);
+   if(codes.length){const val=UP(codes[0].rawValue.trim()),inp=document.querySelector(`#kb input[data-k="${scTarget}"][data-j="1"]`);
+    if(inp){inp.value=val;checkKitDup();autoCheck()}stopScan();return}}catch(_){}
+   if(scRun)requestAnimationFrame(tick)};
+  requestAnimationFrame(tick);
+ }catch(err){$('scst').textContent='Camera error: '+(err.message||err)}}
+$('sccx').onclick=$('sccx2').onclick=stopScan;
+$('scdlg').addEventListener('cancel',e=>{e.preventDefault();stopScan()});
+
 let mst={k:null,m:null};
 function openManage(k,m){mst={k:k||null,m:m||null};drawM();if(!$('mdlg').open)$('mdlg').showModal()}
 function drawM(){
@@ -369,6 +670,45 @@ $('mlist').addEventListener('pointerup',endDrag);$('mlist').addEventListener('po
 $('mfb').onclick=()=>{renderFields(curVals());openManage()};
 $('madd').onclick=()=>openAdd();
 $('mcl').onclick=()=>$('mdlg').close();
+
+let mdst={i:null,m:null},mddg=null;
+const curKitVals=()=>DEVICES.map((_,k)=>[0,1].map(j=>{const e=document.querySelector(`#kb input[data-k="${k}"][data-j="${j}"]`);return e?e.value:''}));
+function openManDev(){mdst={i:null,m:null};drawMD();$('mddlg').showModal()}
+function drawMD(){
+ $('mdlist').innerHTML=DEVICES.map((d,i)=>{
+  if(mdst.i===i&&mdst.m==='ren')return `<div class="mr" data-i="${i}"><input type="text" id="mdrn" value="${esc(d)}"><button type="button" data-a="rok" data-i="${i}">Save</button><button type="button" class="sec" data-a="x">Cancel</button></div>`;
+  if(mdst.i===i&&mdst.m==='del')return `<div class="mr mdel" data-i="${i}"><span>Delete “${esc(d)}” from ALL operators?</span><button type="button" class="danger" data-a="dok" data-i="${i}">Yes, Delete</button><button type="button" class="sec" data-a="x">No</button></div>`;
+  return `<div class="mr" data-i="${i}"><span class="dh2" title="Drag up/down">⠿</span><span class="ml">${esc(d)}</span><button type="button" class="sec" data-a="ren" data-i="${i}">✏ Rename</button><button type="button" class="sec" style="color:var(--bad)" data-a="del" data-i="${i}">🗑 Delete</button></div>`}).join('');
+ const r=$('mdrn');if(r){r.focus();r.select()}}
+$('mdlist').onclick=e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a,i=+b.dataset.i;
+ if(a==='x')mdst={i:null,m:null};
+ else if(a==='ren'||a==='del')mdst={i,m:a};
+ else if(a==='rok'){const l=UP($('mdrn').value.trim());if(!l)return alert('Enter device name');
+  DEVICES[i]=l;saveDevices();mdst={i:null,m:null};if($('dlg').open)renderKitTable(curKitVals())}
+ else if(a==='dok'){if(DEVICES.length<=1)return alert('At least 1 device is required.');
+  const kv=$('dlg').open?curKitVals():null;DEVICES.splice(i,1);saveDevices();
+  [data,trash].forEach(arr=>arr.forEach(o=>{if(Array.isArray(o.kit))o.kit.splice(i,1)}));
+  persist();saveTrash();mdst={i:null,m:null};if(kv){kv.splice(i,1);renderKitTable(kv)}render()}
+ drawMD()};
+$('mdlist').onkeydown=e=>{if(e.key==='Enter'&&e.target.id==='mdrn'){e.preventDefault();const b=$('mdlist').querySelector('[data-a=rok]');if(b)b.click()}};
+$('mdlist').addEventListener('pointerdown',e=>{const h=e.target.closest('.dh2');if(!h)return;e.preventDefault();const row=h.closest('[data-i]');mddg={row};row.classList.add('dragging');try{h.setPointerCapture(e.pointerId)}catch(_){}});
+$('mdlist').addEventListener('pointermove',e=>{if(!mddg)return;const L=$('mdlist');
+ for(const s of [...L.children]){if(s===mddg.row)continue;const b=s.getBoundingClientRect();if(e.clientY<b.top+b.height/2){if(mddg.row.nextSibling!==s)L.insertBefore(mddg.row,s);return}}
+ if(L.lastElementChild!==mddg.row)L.appendChild(mddg.row)});
+function endMDEnd(){if(!mddg)return;mddg.row.classList.remove('dragging');mddg=null;
+ const ord=[...$('mdlist').children].map(c=>+c.dataset.i);
+ if(ord.length===DEVICES.length&&ord.some((v,i)=>v!==i)){
+  const kv=$('dlg').open?curKitVals():null;
+  DEVICES=ord.map(j=>DEVICES[j]);saveDevices();
+  [data,trash].forEach(arr=>arr.forEach(o=>{const ok=o.kit||[];o.kit=ord.map(j=>ok[j]||['',''])}));
+  persist();saveTrash();if(kv)renderKitTable(ord.map(j=>kv[j]||['','']));render()}drawMD()}
+$('mdlist').addEventListener('pointerup',endMDEnd);$('mdlist').addEventListener('pointercancel',endMDEnd);
+$('mdadd').onclick=()=>{const nm=UP((prompt('Enter new Kit Device Name:')||'').trim());if(!nm)return;
+ const kv=$('dlg').open?curKitVals():null;DEVICES.push(nm);saveDevices();
+ [data,trash].forEach(arr=>arr.forEach(o=>{if(!Array.isArray(o.kit))o.kit=[];o.kit.push(['',''])}));
+ persist();saveTrash();if(kv){kv.push(['','']);renderKitTable(kv)}drawMD();render()};
+$('mdb').onclick=$('mdbe').onclick=openManDev;$('mdcl').onclick=()=>$('mddlg').close();
+
 function openAdd(){$('fn').value='';$('ft').value='text';$('fo').value='';$('fow').style.display='none';
  $('fa').innerHTML=SCH.map((f,i)=>`<option value="${i+1}">${esc(f.l)}</option>`).join('');$('fa').value=SCH.length;$('fdlg').showModal();$('fn').focus()}
 $('ft').onchange=()=>{$('fow').style.display=$('ft').value=='sel'?'':'none'};
@@ -474,7 +814,7 @@ $('cok').onclick=()=>{const o=document.createElement('canvas');o.width=PW;o.heig
  x.imageSmoothingQuality='high';x.drawImage(ci,cx+(PW-w*sc)/2,cy+(PH-h*sc)/2,w*sc,h*sc);
  setPhoto(o.toDataURL('image/jpeg',.85));$('crop').close()};
 $('ccx').onclick=()=>$('crop').close();
-function collect(base){const o=base||{};FIELDS.forEach(f=>o[f]=KEEP(f)?$(f).value.trim():UP($(f).value.trim()));o.photo=photo;o.sign=sign;
+function collect(base){const o=base||{};FIELDS.forEach(f=>o[f]=KEEP(f)?$(f).value.trim():UP($(f).value.trim()));o.photo=photo;o.sign=sign;o.kitLog=JSON.parse(JSON.stringify(curKitLog));
  o.kit=DEVICES.map((_,k)=>[0,1].map(j=>UP(document.querySelector(`#kb input[data-k="${k}"][data-j="${j}"]`).value.trim())));return o}
 async function syncAtts(o){const keep=new Set(atl.filter(a=>a.key).map(a=>a.key));for(const a of (o.atts||[]))if(!keep.has(a.key))await attDel(a.key);
  const out=[];for(const a of atl){if(!a.key){a.key=o.id+':'+uid();await attPut(a.key,a.blob)}out.push({t:a.t,key:a.key,...a.meta})}o.atts=out}
@@ -489,10 +829,9 @@ function setMode(a){AUTO=a;try{localStorage.setItem('aadhaarSaveMode',a?'auto':'
  if($('dlg').open){if(a)autoCheck();else setAS(stateSig()!==lastSig?'● Unsaved changes — press Save':openMsg(cur==null,cur==null?null:data[cur]))}}
 $('smb').onclick=$('amb').onclick=()=>setMode(!AUTO);
 function markSaved(o){const t=new Date().toISOString();o.savedAt=t;try{localStorage.setItem('aadhaarLastSave',t)}catch(_){}setMS();return t}
-const stateSig=()=>JSON.stringify([FIELDS.map(k=>{const e=$(k);return e?e.value:''}),[...document.querySelectorAll('#kb input')].map(i=>i.value),photo.length,sign.length,atl.map(a=>a.t+(a.key||'new')+(a.meta&&a.meta.name))]);
-const persistQ=()=>{try{localStorage.setItem(KEY,JSON.stringify(data));return true}catch(e){return false}};
+const stateSig=()=>JSON.stringify([FIELDS.map(k=>{const e=$(k);return e?e.value:''}),[...document.querySelectorAll('#kb input')].map(i=>i.value),photo.length,sign.length,atl.map(a=>a.t+(a.key||'new')+(a.meta&&a.meta.name)),curKitLog]);
+const persistQ=()=>{try{localStorage.setItem(KEY,JSON.stringify(data));updateMeter();return true}catch(e){return false}};
 const setAS=t=>{const e=$('as');if(e)e.textContent=t};
-const nowT=()=>new Date().toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
 function autoCheck(){if(!$('dlg').open||asOff)return;const dirty=stateSig()!==lastSig;
  if(!AUTO){setAS(dirty?'● Unsaved changes — press Save':openMsg(cur==null,cur==null?null:data[cur]));return}
  if(dirty){setAS('Typing…');clearTimeout(asT);asT=setTimeout(autoSave,700)}}
@@ -529,11 +868,15 @@ $('uk').onclick=()=>$('udlg').close();
 $('ud').onclick=()=>{$('udlg').close();lastSig=stateSig();$('dlg').close()};
 $('us').onclick=async()=>{$('udlg').close();await doSave(true)};
 $('dlg').addEventListener('cancel',e=>{if(!AUTO&&!asOff&&stateSig()!==lastSig){e.preventDefault();$('udlg').showModal()}});
-$('del').onclick=()=>{if(confirm('Delete '+data[cur].name+'?')){asOff=true;clearTimeout(asT);(data[cur].atts||[]).forEach(a=>attDel(a.key).catch(()=>{}));data.splice(cur,1);cur=null;persist();$('dlg').close();render()}};
+$('del').onclick=()=>{if(confirm('Move '+data[cur].name+' to Trash?')){asOff=true;clearTimeout(asT);trash.unshift({...data[cur],deletedAt:new Date().toISOString()});data.splice(cur,1);cur=null;persist();saveTrash();$('dlg').close();render()}};
 $('cx').onclick=$('x').onclick=tryClose;
 $('add').onclick=()=>openEd(null);
-$('tb').onclick=e=>{const r=e.target.closest('tr.row');if(r)openEd(+r.dataset.i)};
+$('tb').onclick=e=>{
+ if(e.target.classList&&e.target.classList.contains('rchk')){const id=e.target.dataset.id;if(e.target.checked)selIds.add(id);else selIds.delete(id);updBulkBar();return}
+ if(e.target.closest('input,button,a,label'))return;
+ const r=e.target.closest('tr.row');if(r)openEd(+r.dataset.i)};
 $('q').oninput=render;
+$('wao').onclick=()=>{const o=curOp(),h=waHref(o);if(!h)return alert('Enter a valid 10-digit Mobile Number first.');window.open(h,'_blank')};
 function dl(name,mime,txt){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:mime}));a.download=name;a.click()}
 function exportTable(){
  const head=['SR NO',...SCH.map(f=>UP(f.l)),'PHOTO UPLOADED'];
@@ -665,7 +1008,7 @@ async function parseXlsxBuf(buf){
   for(const c of rowEl.getElementsByTagName('c')){
    const ci=c.getAttribute('r')?cIdx(c.getAttribute('r')):nc;if(ci>=0)nc=ci+1;
    const t=c.getAttribute('t')||'',s=c.getAttribute('s');let val='';
-   if(t==='inlineStr'){const is=c.getElementsByTagName('is')[0];if(is)for(const te of is.getElementsByTagName('t'))val+=te.textContent}
+   if(t==='inlineStr'){const is=c.getElementsByTagName('is')[0];if(is)for(const te of is.getElementsByTagName('t'))val+=t.textContent}
    else{const ve=c.getElementsByTagName('v')[0],raw=ve?ve.textContent:'';
     if(t==='s')val=ss[+raw]??'';
     else if(t==='b')val=raw==='1'?'TRUE':'FALSE';
@@ -679,7 +1022,7 @@ async function parseXlsxBuf(buf){
    if(ci>=0)r[ci]=String(val).trim()}
   if(r.some(x=>x))out.push(r)}
  return out}
-const IMP_ALIAS={'OPERATOR NAME':'name','NAME':'name','OPERATOR':'name','OPERATOR ID':'opid','OP ID':'opid','OPID':'opid','STATION ID':'stid','STATION':'stid','OLD STATION ID':'oldstid','OLD STATION':'oldstid','OLD STID':'oldstid','MACHINE ID':'mcid','MACHINE':'mcid','BLOCK NAME':'block','BLOCK':'block','TEHSIL NAME':'tehsil','TEHSIL':'tehsil','AADHAAR KENDRA LOCATION':'kloc','KENDRA LOCATION':'kloc','LOCATION':'kloc','NSEIT CERTIFICATE NO':'nsit','NSEIT NO':'nsit','CERTIFICATE NO':'nsit','NSEIT CERTIFICATE VALIDITY':'nsvalid','CERTIFICATE VALIDITY':'nsvalid','VALIDITY':'nsvalid','MOBILE NUMBER':'mobile','MOBILE NO':'mobile','MOBILE':'mobile','EMAIL ID':'email','EMAIL':'email','AADHAAR NUMBER':'aadhaar','AADHAAR NO':'aadhaar','AADHAAR':'aadhaar','PAN CARD NUMBER':'pan','PAN CARD NO':'pan','PAN NO':'pan','PAN':'pan','BANK ACCOUNT NUMBER':'acno','BANK ACCOUNT NO':'acno','ACCOUNT NUMBER':'acno','ACCOUNT NO':'acno','BANK NAME':'bank','BANK':'bank','BRANCH NAME':'branch','BRANCH':'branch','IFSC CODE':'ifsc','IFSC':'ifsc','FULL ADDRESS':'addr','ADDRESS':'addr','SECURITY DEPOSIT STATUS':'secdep','SECURITY DEPOSIT':'secdep','SECURITY DEPOSIT DATE':'secdate','BANK TARNSECTION NUMBER':'banktxn','BANK TRANSACTION NUMBER':'banktxn','TRANSACTION NUMBER':'banktxn','LOCALITY':'locality','18+ PERMIT':'permit18','ADDHAAR CENTER VERIFICATION DATE':'verdate','AADHAAR CENTER VERIFICATION DATE':'verdate','VERIFICATION DATE':'verdate','AADHAAR KENDRA NAME':'kendra','AADHAAR KENDRA':'kendra'};
+const IMP_ALIAS={'OPERATOR NAME':'name','NAME':'name','OPERATOR':'name','OPERATOR ID':'opid','OP ID':'opid','OPID':'opid','STATION ID':'stid','STATION':'stid','OLD STATION ID':'oldstid','OLD STATION':'oldstid','OLD STID':'oldstid','MACHINE ID':'mcid','MACHINE':'mcid','BLOCK NAME':'block','BLOCK':'block','TEHSIL NAME':'tehsil','TEHSIL':'tehsil','AADHAAR KENDRA LOCATION':'kloc','KENDRA LOCATION':'kloc','LOCATION':'kloc','LAT':'lat','LATITUDE':'lat','LONG':'long','LONGITUDE':'long','LNG':'long','NSEIT CERTIFICATE NO':'nsit','NSEIT NO':'nsit','CERTIFICATE NO':'nsit','NSEIT CERTIFICATE VALIDITY':'nsvalid','CERTIFICATE VALIDITY':'nsvalid','VALIDITY':'nsvalid','MOBILE NUMBER':'mobile','MOBILE NO':'mobile','MOBILE':'mobile','EMAIL ID':'email','EMAIL':'email','AADHAAR NUMBER':'aadhaar','AADHAAR NO':'aadhaar','AADHAAR':'aadhaar','PAN CARD NUMBER':'pan','PAN CARD NO':'pan','PAN NO':'pan','PAN':'pan','BANK ACCOUNT NUMBER':'acno','BANK ACCOUNT NO':'acno','ACCOUNT NUMBER':'acno','ACCOUNT NO':'acno','BANK NAME':'bank','BANK':'bank','BRANCH NAME':'branch','BRANCH':'branch','IFSC CODE':'ifsc','IFSC':'ifsc','FULL ADDRESS':'addr','ADDRESS':'addr','SECURITY DEPOSIT STATUS':'secdep','SECURITY DEPOSIT':'secdep','SECURITY DEPOSIT DATE':'secdate','BANK TARNSECTION NUMBER':'banktxn','BANK TRANSACTION NUMBER':'banktxn','TRANSACTION NUMBER':'banktxn','LOCALITY':'locality','18+ PERMIT':'permit18','ADDHAAR CENTER VERIFICATION DATE':'verdate','AADHAAR CENTER VERIFICATION DATE':'verdate','VERIFICATION DATE':'verdate','AADHAAR KENDRA NAME':'kendra','AADHAAR KENDRA':'kendra'};
 const IMP_IGN=new Set(['SR NO','SR. NO','SR. NO.','S NO','S.NO','S.NO.','SR','PHOTO UPLOADED','PHOTO','LAST SAVED']);
 const nh=s=>NORM(s).replace(/[.:\-*]+$/g,'').trim();
 function mapImpCols(hdr){
@@ -752,26 +1095,32 @@ $('iok').onclick=()=>{
 
 const b2d=b=>new Promise(r=>{const f=new FileReader;f.onload=()=>r(f.result);f.readAsDataURL(b)});
 async function doBackup(){const out=[];for(const o of data){const c={...o};if(o.atts&&o.atts.length){c.attsData={};for(const a of o.atts){try{const b=await attGet(a.key);if(b)c.attsData[a.key]=await b2d(b)}catch(_){}}}out.push(c)}
- dl('operators_backup_'+new Date().toISOString().slice(0,16).replace(/[:T]/g,'-')+'.json','application/json',JSON.stringify({fields:SCH,attTypes:ATYPES,operators:out}));
+ dl('operators_backup_'+new Date().toISOString().slice(0,16).replace(/[:T]/g,'-')+'.json','application/json',JSON.stringify({fields:SCH,devices:DEVICES,attTypes:ATYPES,pdfCfg:PDFCFG,operators:out}));
  try{localStorage.setItem('aadhaarLastBackup',new Date().toISOString())}catch(_){}}
 $('bk').onclick=doBackup;
 const readJ=f=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>{try{res(JSON.parse(r.result))}catch(e){rej(e)}};r.onerror=rej;r.readAsText(f)});
 let pend=null;
 $('rs').onchange=async e=>{const fs=[...e.target.files];e.target.value='';if(!fs.length)return;
- const ops=[],flds=[],atys=[];let ok=0,bad=0;
- for(const f of fs){try{const d0=await readJ(f),d=Array.isArray(d0)?d0:d0.operators;if(!Array.isArray(d))throw 0;ops.push(...d);ok++;if(!Array.isArray(d0)&&Array.isArray(d0.fields))flds.push(...d0.fields.filter(x=>x&&x.k&&x.l));if(!Array.isArray(d0)&&Array.isArray(d0.attTypes))atys.push(...d0.attTypes.filter(x=>Array.isArray(x)&&x[0]&&x[1]))}catch(_){bad++}}
+ const ops=[],flds=[],atys=[];let devs=null,pcfg=null,ok=0,bad=0;
+ for(const f of fs){try{const d0=await readJ(f),d=Array.isArray(d0)?d0:d0.operators;if(!Array.isArray(d))throw 0;ops.push(...d);ok++;
+  if(!Array.isArray(d0)&&Array.isArray(d0.fields))flds.push(...d0.fields.filter(x=>x&&x.k&&x.l));
+  if(!Array.isArray(d0)&&Array.isArray(d0.attTypes))atys.push(...d0.attTypes.filter(x=>Array.isArray(x)&&x[0]&&x[1]));
+  if(!Array.isArray(d0)&&Array.isArray(d0.devices)&&d0.devices.length)devs=d0.devices;
+  if(!Array.isArray(d0)&&d0.pdfCfg)pcfg=d0.pdfCfg}catch(_){bad++}}
  if(!ok){alert('Invalid backup file'+(fs.length>1?'s':''));return}
- pend={ops,flds,atys};
+ pend={ops,flds,atys,devs,pcfg};
  $('rinfo').textContent=ok+' backup file'+(ok>1?'s':'')+' selected ('+ops.length+' operator entries)'+(bad?' — '+bad+' invalid file(s) skipped':'');
  $('rdlg').showModal()};
 async function applyRestore(mode){
- if(!pend)return;const{ops,flds,atys}=pend;pend=null;$('rdlg').close();
+ if(!pend)return;const{ops,flds,atys,devs,pcfg}=pend;pend=null;$('rdlg').close();
  const map=new Map();for(const o of ops){if(!o.id)o.id=uid();map.set(o.id,o)}
  const inc=[...map.values()];
  for(const o of inc){if(o.attsData){for(const [k,v] of Object.entries(o.attsData)){try{await attPut(k,await (await fetch(v)).blob())}catch(_){}}delete o.attsData}
   if(o.attData){try{await attPut(o.id,await (await fetch(o.attData)).blob())}catch(_){}delete o.attData}}
  flds.forEach(f=>{if(!SCH.some(x=>x.k==f.k)&&!DELK.includes(f.k)){f.l=UP(f.l);if(f.pl)f.pl=UP(f.pl);SCH.push(f)}});saveSchema();
  (atys||[]).forEach(([k,l])=>{if(!ATYPES.some(x=>x[0]==k))ATYPES.push([k,l])});saveAttTypes();
+ if(mode=='replace'&&devs){DEVICES=devs;saveDevices()}
+ if(mode=='replace'&&pcfg){PDFCFG={...DEF_PDFCFG,...pcfg};savePdfCfg()}
  let add=0,upd=0;
  if(mode=='replace'){data=inc;add=inc.length}
  else inc.forEach(o=>{const ad=(o.aadhaar||'').trim();let i=data.findIndex(x=>x.id==o.id);if(i<0&&ad)i=data.findIndex(x=>(x.aadhaar||'').trim()==ad);
@@ -781,6 +1130,41 @@ async function applyRestore(mode){
 $('rmg').onclick=()=>applyRestore('merge');
 $('rrp').onclick=()=>{if(confirm('Delete ALL existing data and keep only the backup data?'))applyRestore('replace')};
 $('rcx').onclick=()=>{pend=null;$('rdlg').close()};
+
+function renderTrash(){
+ $('trlist').innerHTML=trash.length?trash.map((o,i)=>`<div class="mr"><div><b>${esc(o.name||'(no name)')}</b><div class="hint">ID: ${esc(o.opid||'—')} · Deleted: ${esc(fmtDT(o.deletedAt))}</div></div><span class="sp"></span><button type="button" class="sec sm" data-tr="res" data-i="${i}">♻ Restore</button><button type="button" class="danger sm" data-tr="del" data-i="${i}">Delete Forever</button></div>`).join(''):'<div class="hint" style="padding:12px 0">Trash is empty.</div>';
+}
+$('trb').onclick=()=>{renderTrash();$('trdlg').showModal()};
+$('trx').onclick=$('trcl').onclick=()=>$('trdlg').close();
+$('trlist').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;
+ if(b.dataset.tr==='res'){const o=trash.splice(i,1)[0];delete o.deletedAt;data.push(o);persist();saveTrash();renderTrash();render()}
+ else if(b.dataset.tr==='del'){if(!confirm('Delete permanently? Attachments will also be removed.'))return;const o=trash.splice(i,1)[0];(o.atts||[]).forEach(a=>attDel(a.key).catch(()=>{}));saveTrash();renderTrash()}};
+$('tremp').onclick=()=>{if(!trash.length||!confirm('Permanently delete ALL items in Trash?'))return;
+ trash.forEach(o=>(o.atts||[]).forEach(a=>attDel(a.key).catch(()=>{})));trash=[];saveTrash();renderTrash()};
+
+function openMap(){
+ $('mapdlg').showModal();
+ const pts=data.map((o,i)=>({o,i,la:parseFloat(o.lat),lo:parseFloat(o.long)})).filter(p=>isFinite(p.la)&&isFinite(p.lo)&&p.la>=-90&&p.la<=90&&p.lo>=-180&&p.lo<=180);
+ const c=$('mapcv'),x=c.getContext('2d'),W=c.width,H=c.height;
+ x.fillStyle='#f4f8fc';x.fillRect(0,0,W,H);
+ x.strokeStyle='#dce6f2';x.lineWidth=1;for(let gx=40;gx<W;gx+=60){x.beginPath();x.moveTo(gx,0);x.lineTo(gx,H);x.stroke()}for(let gy=40;gy<H;gy+=60){x.beginPath();x.moveTo(0,gy);x.lineTo(W,gy);x.stroke()}
+ if(!pts.length){x.fillStyle='#667587';x.font='14px sans-serif';x.textAlign='center';x.fillText('No valid LAT / LONG coordinates entered yet.',W/2,H/2);$('maptip').textContent='Enter LAT & LONG in any operator form (or click 📍 GPS) to view pins here.';$('maplist').innerHTML='';return}
+ const lats=pts.map(p=>p.la),lons=pts.map(p=>p.lo);
+ const minLa=Math.min(...lats),maxLa=Math.max(...lats),minLo=Math.min(...lons),maxLo=Math.max(...lons);
+ const pad=48,dLa=Math.max(0.02,maxLa-minLa),dLo=Math.max(0.02,maxLo-minLo);
+ const cols={'KAWARDHA':'#1f4e78','BODLA':'#1a7f4b','PANDARIYA':'#b45309','SAHASPUR LOHARA':'#7c3aed'};
+ pts.forEach(p=>{p.px=pad+((p.lo-minLo)/dLo)*(W-2*pad);p.py=H-pad-((p.la-minLa)/dLa)*(H-2*pad);
+  x.fillStyle=cols[p.o.block]||'#c0392b';x.beginPath();x.arc(p.px,p.py,7,0,Math.PI*2);x.fill();
+  x.strokeStyle='#fff';x.lineWidth=2;x.stroke();
+  x.fillStyle='#1c2733';x.font='10px sans-serif';x.textAlign='left';x.fillText((p.o.name||'').slice(0,14),p.px+9,p.py+3)});
+ c.onclick=ev=>{const r=c.getBoundingClientRect(),mx=(ev.clientX-r.left)*(W/r.width),my=(ev.clientY-r.top)*(H/r.height);
+  const hit=pts.find(p=>Math.hypot(p.px-mx,p.py-my)<=12);if(hit){$('mapdlg').close();openEd(hit.i)}};
+ $('maptip').textContent=`Showing ${pts.length} operator(s) with GPS coordinates (${data.length-pts.length} missing). Click a pin to edit.`;
+ $('maplist').innerHTML=`<table class="pt"><thead><tr><th>Operator</th><th>Block / Location</th><th>Lat, Long</th><th>Map</th></tr></thead><tbody>`
+  +pts.map(p=>`<tr><td><b>${esc(p.o.name)}</b></td><td>${esc(p.o.block)} · ${esc(p.o.kloc)}</td><td>${p.la}, ${p.lo}</td><td><a class="btn sec sm" style="text-decoration:none" target="_blank" href="https://www.google.com/maps?q=${p.la},${p.lo}">🗺 Google Maps</a></td></tr>`).join('')+`</tbody></table>`;
+}
+$('mapb').onclick=openMap;$('mapx').onclick=()=>$('mapdlg').close();
+
 function renderDash(){
  const n=data.length,pc=(a,b)=>b?Math.round(a*100/b):0,fl=(o,k)=>String(o[k]??'').trim()!=='';
  const comp=o=>o.photo&&['kendra','block','tehsil'].every(k=>!hasF(k)||o[k]);
@@ -802,13 +1186,17 @@ function renderDash(){
   return`<div style="margin:10px 0 14px"><b style="font-size:13px">${esc(f.l)}</b>`+(opts.length?bar('Assigned '+asg+' of '+opts.length,asg,opts.length,1):`<div class="hint">${used.size} entered</div>`)
    +(dup.length?`<div class="dwarn">⚠ Duplicate: ${dup.map(([v,a])=>esc(v)+' → '+a.map(esc).join(', ')).join(' &nbsp;|&nbsp; ')}</div>`:'')
    +(opts.length?`<details><summary>Available / unused (${av.length})</summary><div class="chips">${av.map(x=>`<span>${esc(x)}</span>`).join('')||'<span>None left</span>'}</div></details>`:'')+`</div>`}).join('')+`</div>`;
- const pend=data.map((o,i)=>({o,i,m:[!o.photo&&'Photo',hasF('kendra')&&!o.kendra&&'Kendra',hasF('block')&&!o.block&&'Block',hasF('tehsil')&&!o.tehsil&&'Tehsil'].filter(Boolean)})).filter(x=>x.m.length);
- h+=`<div class="dsec"><h3>Pending operators (${pend.length})</h3>`+(pend.length?`<table class="pt"><thead><tr><th>#</th><th>Operator</th><th>Pending</th></tr></thead><tbody>${pend.map(x=>`<tr class="pr" data-i="${x.i}"><td>${x.i+1}</td><td><b>${esc(x.o.name)}</b></td><td class="miss">${x.m.join(', ')}</td></tr>`).join('')}</tbody></table><div class="hint">Click a row to open and complete it.</div>`:'<div class="okc" style="padding:8px 0">✔ All operators are complete</div>')+`</div>`;
+ const kMap=new Map();
+ data.forEach(o=>(o.kit||[]).forEach((r,k)=>{const sn=NORM(r[1]);if(!SKIP_SN.has(sn)){if(!kMap.has(sn))kMap.set(sn,[]);kMap.get(sn).push(`${o.name||'Operator'} (${DEVICES[k]||'Kit'})`)}}));
+ const kDup=[...kMap.entries()].filter(([,a])=>a.length>1);
+ h+=`<div class="dsec"><h3>Kit Serial Numbers — Duplicate Check</h3>`+(kDup.length?kDup.map(([sn,a])=>`<div class="dwarn">⚠ <b>${esc(sn)}</b> → ${a.map(esc).join(' &nbsp;|&nbsp; ')}</div>`).join(''):'<div class="okc" style="padding:6px 0">✔ No duplicate kit serial numbers found</div>')+`</div>`;
+ const pend=data.map((o,i)=>({o,i,m:missArr(o)})).filter(x=>x.m.length);
+ h+=`<div class="dsec"><h3>Pending operators (${pend.length})</h3>`+(pend.length?`<table class="pt"><thead><tr><th>#</th><th>Operator</th><th>Pending</th><th>Remind</th></tr></thead><tbody>${pend.map(x=>{const w=waHref(x.o);return`<tr class="pr" data-i="${x.i}"><td>${x.i+1}</td><td><b>${esc(x.o.name)}</b></td><td class="miss">${x.m.join(', ')}</td><td>${w?`<a class="wab" href="${w}" target="_blank">💬</a>`:''}</td></tr>`}).join('')}</tbody></table><div class="hint">Click a row to open and complete it.</div>`:'<div class="okc" style="padding:8px 0">✔ All operators are complete</div>')+`</div>`;
  $('dbody').innerHTML=h}
 $('dbb').onclick=()=>{renderDash();$('ddlg').showModal();$('ddlg').scrollTop=0};
 $('dx').onclick=()=>$('ddlg').close();
-$('dbody').onclick=e=>{const r=e.target.closest('tr.pr');if(r){$('ddlg').close();openEd(+r.dataset.i)}};
-function askBackup(){let t='No backup has been taken on this device yet.';try{const s=localStorage.getItem('aadhaarLastBackup');if(s)t='Last backup: '+new Date(s).toLocaleString('en-IN')}catch(_){}
+$('dbody').onclick=e=>{if(e.target.closest('a'))return;const r=e.target.closest('tr.pr');if(r){$('ddlg').close();openEd(+r.dataset.i)}};
+function askBackup(){if($('lockscr').classList.contains('on'))return;let t='No backup has been taken on this device yet.';try{const s=localStorage.getItem('aadhaarLastBackup');if(s)t='Last backup: '+new Date(s).toLocaleString('en-IN')}catch(_){}
  $('binfo').textContent=t+'  ('+data.length+' operators)';$('bdlg').showModal()}
 $('bsk').onclick=()=>$('bdlg').close();
 $('bnow').onclick=async()=>{await doBackup();$('bdlg').close()};
@@ -818,7 +1206,14 @@ const PWd=595.28,PHt=841.89,S=2.5;
 const latin=v=>/^[\x20-\x7E\xA0-\xFF]*$/.test(v||'');
 function loadSrc(src){return new Promise(r=>{if(!src)return r(null);const i=new Image;i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src})}
 function fitText(c,t,x,y,w,size,bold){let s=size;do{c.font=`${bold?'bold ':''}${s}px ${FONT}`;s-=.5}while(c.measureText(t).width>w&&s>5);c.fillText(t,x,y)}
-function wrap(c,t,x,y,w,lh){let line='';for(const word of t.split(' ')){const test=line?line+' '+word:word;if(c.measureText(test).width>w&&line){c.fillText(line,x,y);y+=lh;line=word}else line=test}c.fillText(line,x,y);return y}
+function wrap(c,t,x,y,w,lh){let line='';for(const word of String(t||'').split(' ')){const test=line?line+' '+word:word;if(c.measureText(test).width>w&&line){c.fillText(line,x,y);y+=lh;line=word}else line=test}c.fillText(line,x,y);return y}
+function drawQr(c,txt,x,y,sz){
+ if(typeof qrcode=='undefined'){c.strokeRect(x,y,sz,sz);c.font=`9px ${FONT}`;c.fillText('QR',x+sz/2-7,y+sz/2+3);return}
+ const q=qrcode(0,'M');q.addData(String(txt||'NA'));q.make();
+ const n=q.getModuleCount(),cs=sz/n;
+ c.fillStyle='#fff';c.fillRect(x,y,sz,sz);c.fillStyle='#000';
+ for(let r=0;r<n;r++)for(let col=0;col<n;col++)if(q.isDark(r,col))c.fillRect(x+col*cs,y+r*cs,Math.ceil(cs),Math.ceil(cs));
+}
 const LX=30,FX=215,PHX=460,PHY=176,PHW=105,PHH=135,FW=PHX-12-FX,FY0=176,FBOT=790;
 const FS=14,LH=18,FHMIN=24,GAP=5;
 const K2={h:24,c:[[30,28],[58,190],[248,155],[403,162]]};
@@ -845,11 +1240,12 @@ async function drawPage(o,mode,pg,LY){
  const cv=document.createElement('canvas');cv.width=Math.round(PWd*S);cv.height=Math.round(PHt*S);
  const c=cv.getContext('2d');c.scale(S,S);c.fillStyle='#fff';c.fillRect(0,0,PWd,PHt);c.fillStyle='#000';c.strokeStyle='#444';c.lineWidth=.8;
  c.textBaseline='alphabetic';c.textAlign='center';
- c.font=`${pg==1?18:15}px ${FONT}`;c.fillText('AADHAAR OPERATOR IN HOUSE KIT DETAILS',PWd/2,44);
- c.font=`${pg==1?12:11}px ${FONT}`;c.fillText('District e-Governance Society, Kabirdham',PWd/2,62);
+ c.font=`${pg==1?18:15}px ${FONT}`;c.fillText(PDFCFG.title,PWd/2,44);
+ c.font=`${pg==1?12:11}px ${FONT}`;c.fillText(PDFCFG.sub,PWd/2,62);
  c.textAlign='left';
- const signBox=async sy=>{c.fillStyle='#000';c.font=`14px ${FONT}`;c.fillText('Signature with Date:',LX,sy+14);c.strokeRect(PWd-30-200,sy,200,60);
-  const sg=await loadSrc(o.sign);if(sg){const bw=188,bh=50,r=Math.min(bw/sg.width,bh/sg.height),w=sg.width*r,h=sg.height*r;c.drawImage(sg,PWd-30-200+(200-w)/2,sy+(60-h)/2,w,h)}};
+ const signBox=async sy=>{c.fillStyle='#000';c.font=`13px ${FONT}`;c.fillText('Operator Signature with Date:',LX,sy+14);c.strokeRect(PWd-30-190,sy,190,56);
+  const sg=await loadSrc(o.sign);if(sg){const bw=178,bh=46,r=Math.min(bw/sg.width,bh/sg.height),w=sg.width*r,h=sg.height*r;c.drawImage(sg,PWd-30-190+(190-w)/2,sy+(56-h)/2,w,h)}
+  if(PDFCFG.offSign){const os=await loadSrc(PDFCFG.offSign);if(os){const r=Math.min(110/os.width,42/os.height);c.drawImage(os,LX,sy+20,os.width*r,os.height*r);c.font=`9px ${FONT}`;c.fillText(PDFCFG.offLabel,LX,sy+70)}}};
  const drawField=i=>{const [k,lab]=FLD[i],r=LY.rects[i];
   c.fillStyle='#000';fitText(c,UP(lab),LX,r.y+r.h/2+FS*.36,FX-LX-8,FS,false);
   c.strokeRect(r.x,r.y,r.w,r.h);
@@ -857,7 +1253,7 @@ async function drawPage(o,mode,pg,LY){
    r.lines.forEach((t,j)=>c.fillText(t,r.x+5,st+j*LH+LH/2+FS*.36))}};
  if(pg==1){
   c.font=`14px ${FONT}`;
-  wrap(c,'It is certified that on date ......................................... at time ............................ the Aadhaar kit has been received from the District e-Governance Society, Kabirdham. The complete responsibility for the Aadhaar kit shall be mine.',LX,92,PWd-60,18);
+  wrap(c,PDFCFG.cert,LX,92,PWd-60,18);
   c.font=`14px ${FONT}`;c.fillText("Receiver's Details:",LX,PHY-12);
   c.strokeRect(PHX,PHY,PHW,PHH);
   const im=await loadSrc(o.photo);
@@ -907,12 +1303,12 @@ async function addAttachment(doc,blob){
  const W=land?PHt:PWd,H=land?PWd:PHt,pg=doc.addPage([W,H]),m=30,r=Math.min((W-2*m)/img.width,(H-2*m)/img.height);
  pg.drawImage(img,{x:(W-img.width*r)/2,y:(H-img.height*r)/2,width:img.width*r,height:img.height*r})}
 async function makePdf(items,editable,fname){
- if(typeof PDFLib=='undefined'){alert('PDF library failed to load. Please check internet connection or embed offline pdf-lib.');return}
+ if(typeof PDFLib=='undefined'){alert('PDF library failed to load. Please check internet connection.');return}
  calcLayout();
  const busy=document.body.style.cursor;document.body.style.cursor='wait';
  try{const doc=await PDFLib.PDFDocument.create();let i=0;const bad=[];for(const {o,blobs} of items){await addPage(doc,o,i++,editable);for(const x of (blobs||[])){try{await addAttachment(doc,x.b)}catch(_){bad.push(x.name||'attachment')}}}
    if(bad.length)alert('These attachments could not be added to the PDF: '+bad.join(', '));
-  doc.setTitle('AADHAAR OPERATOR IN HOUSE KIT DETAILS');saveBytes(fname,await doc.save())}
+  doc.setTitle(PDFCFG.title);saveBytes(fname,await doc.save())}
  catch(e){alert('Problem creating PDF: '+e.message)}finally{document.body.style.cursor=busy}}
 function pdfOpName(o,idx,editable,used){
  const cl=s=>safe(String(s||'').trim()).replace(/^_+|_+$/g,'');
@@ -924,25 +1320,26 @@ function pdfOpName(o,idx,editable,used){
  used.add(fname.toLowerCase());
  return fname;
 }
-async function makeBulkPdfZip(editable){
- if(typeof PDFLib=='undefined'){alert('PDF library failed to load. Please check internet connection or embed offline pdf-lib.');return}
- if(!data.length){alert('No operators found');return}
+async function makeBulkPdfZip(editable,list){
+ if(typeof PDFLib=='undefined'){alert('PDF library failed to load. Please check internet connection.');return}
+ const src=list||data;
+ if(!src.length){alert('No operators found');return}
  calcLayout();
  const busy=document.body.style.cursor;document.body.style.cursor='wait';
  const zbtn=$(editable?'ze':'zn'),obtn=$(editable?'zn':'ze'),oldTxt=zbtn.textContent;
  zbtn.disabled=true;obtn.disabled=true;
  try{
   const files=[],used=new Set(),bad=[];
-  for(let i=0;i<data.length;i++){
-   const o=data[i];
-   zbtn.textContent=`⏳ PDF ${i+1}/${data.length}…`;
-   $('ms').textContent=`📦 Generating PDF ${i+1} of ${data.length}: ${o.name||'Operator'}…`;
+  for(let i=0;i<src.length;i++){
+   const o=src[i];
+   zbtn.textContent=`⏳ PDF ${i+1}/${src.length}…`;
+   $('ms').textContent=`📦 Generating PDF ${i+1} of ${src.length}: ${o.name||'Operator'}…`;
    if(i%2===0)await new Promise(r=>setTimeout(r,0));
    const doc=await PDFLib.PDFDocument.create();
    await addPage(doc,o,0,editable);
    const blobs=await atBlobs(o.atts);
    for(const x of blobs){try{await addAttachment(doc,x.b)}catch(_){bad.push((o.name||'Operator')+': '+(x.name||'attachment'))}}
-   doc.setTitle('AADHAAR OPERATOR IN HOUSE KIT DETAILS');
+   doc.setTitle(PDFCFG.title);
    const bytes=await doc.save();
    files.push({name:pdfOpName(o,i,editable,used),data:bytes,store:true});
   }
@@ -951,21 +1348,142 @@ async function makeBulkPdfZip(editable){
   await new Promise(r=>setTimeout(r,0));
   const zb=await makeZip(files,'application/zip');
   const u=URL.createObjectURL(zb),a=document.createElement('a');
-  a.href=u;a.download=`All_Operators_PDFs_${editable?'Editable':'NonEditable'}.zip`;
+  a.href=u;a.download=`${list?'Selected':'All'}_Operators_PDFs_${editable?'Editable':'NonEditable'}.zip`;
   document.body.appendChild(a);a.click();a.remove();
   setTimeout(()=>URL.revokeObjectURL(u),4000);
   if(bad.length)alert('Some attachments could not be added:\n'+bad.join('\n'));
  }catch(e){alert('Problem creating Bulk PDF ZIP: '+(e.message||e))}
  finally{zbtn.disabled=false;obtn.disabled=false;zbtn.textContent=oldTxt;document.body.style.cursor=busy;setMS()}
 }
+async function makeIdCard(o){
+ if(typeof PDFLib=='undefined')return alert('PDF library failed to load.');
+ const cv=document.createElement('canvas');cv.width=Math.round(PWd*S);cv.height=Math.round(PHt*S);
+ const c=cv.getContext('2d');c.scale(S,S);c.fillStyle='#fff';c.fillRect(0,0,PWd,PHt);
+ const cw=252,ch=380,x1=35,x2=308,y0=80;
+ const qrTxt=`NAME:${o.name}\nOPID:${o.opid||''}\nSTID:${o.stid||''}\nLOC:${o.kloc||''}\nMOB:${o.mobile||''}\nGPS:${o.lat||''},${o.long||''}`;
+ c.strokeStyle='#1f4e78';c.lineWidth=1.5;c.strokeRect(x1,y0,cw,ch);c.strokeRect(x2,y0,cw,ch);
+ c.fillStyle='#1f4e78';c.fillRect(x1,y0,cw,52);c.fillRect(x2,y0,cw,36);
+ c.fillStyle='#fff';c.textAlign='center';c.font=`bold 11px ${FONT}`;c.fillText('AADHAAR OPERATOR ID CARD',x1+cw/2,y0+22);
+ c.font=`9px ${FONT}`;c.fillText(PDFCFG.sub,x1+cw/2,y0+38);
+ c.font=`bold 10px ${FONT}`;c.fillText('OPERATOR DETAILS & QR VERIFICATION',x2+cw/2,y0+22);
+ c.strokeStyle='#d5dce5';c.strokeRect(x1+76,y0+66,100,126);
+ const ph=await loadSrc(o.photo);
+ if(ph)c.drawImage(ph,x1+76,y0+66,100,126);else{c.fillStyle='#777';c.font=`10px ${FONT}`;c.fillText('PHOTO',x1+cw/2,y0+132)}
+ c.fillStyle='#1c2733';fitText(c,UP(o.name),x1+cw/2,y0+214,cw-20,13,true);
+ c.font=`10px ${FONT}`;c.fillStyle='#2b6cb0';c.fillText('ID: '+(o.opid||'—')+'  |  STN: '+(o.stid||'—'),x1+cw/2,y0+232);
+ c.fillStyle='#1c2733';fitText(c,'BLOCK: '+(o.block||'—')+'  |  TEHSIL: '+(o.tehsil||'—'),x1+cw/2,y0+250,cw-20,9.5,false);
+ fitText(c,'KENDRA: '+(o.kloc||'—'),x1+cw/2,y0+266,cw-20,9,false);
+ c.fillText('MOBILE: '+(o.mobile||'—'),x1+cw/2,y0+284);
+ c.fillText('NSEIT CERT: '+(o.nsit||'—')+' (EXP: '+(o.nsvalid||'—')+')',x1+cw/2,y0+300);
+ const sg=await loadSrc(o.sign);if(sg){const r=Math.min(100/sg.width,30/sg.height);c.drawImage(sg,x1+20,y0+322,sg.width*r,sg.height*r)}
+ if(PDFCFG.offSign){const os=await loadSrc(PDFCFG.offSign);if(os){const r=Math.min(90/os.width,30/os.height);c.drawImage(os,x1+140,y0+322,os.width*r,os.height*r)}}
+ c.font=`8px ${FONT}`;c.fillStyle='#667587';c.fillText('Operator Sign',x1+56,y0+366);c.fillText('Issuing Authority',x1+186,y0+366);
+ c.textAlign='left';drawQr(c,qrTxt,x2+66,y0+56,120);
+ c.fillStyle='#1c2733';c.font=`9.5px ${FONT}`;
+ let yy=y0+202;[['ADDRESS',o.addr],['LAT / LONG',(o.lat||'')+(o.long?', '+o.long:'')],['MACHINE ID',o.mcid],['18+ PERMIT',o.permit18]].forEach(([k,v])=>{c.font=`bold 9px ${FONT}`;c.fillText(k+':',x2+14,yy);c.font=`9px ${FONT}`;yy=wrap(c,String(v||'—'),x2+14,yy+12,cw-28,12)+16});
+ c.fillStyle='#667587';c.font=`8px ${FONT}`;c.textAlign='center';c.fillText('If found, please return to '+PDFCFG.sub,x2+cw/2,y0+362);
+ const doc=await PDFLib.PDFDocument.create(),pg=doc.addPage([PWd,PHt]),im=await doc.embedJpg(cv.toDataURL('image/jpeg',.92));
+ pg.drawImage(im,{x:0,y:0,width:PWd,height:PHt});saveBytes(safe(o.name)+'_ID_Card.pdf',await doc.save());
+}
+async function makeAllotmentLetter(o){
+ if(typeof PDFLib=='undefined')return alert('PDF library failed to load.');
+ const cv=document.createElement('canvas');cv.width=Math.round(PWd*S);cv.height=Math.round(PHt*S);
+ const c=cv.getContext('2d');c.scale(S,S);c.fillStyle='#fff';c.fillRect(0,0,PWd,PHt);c.fillStyle='#000';c.strokeStyle='#444';c.lineWidth=.8;
+ c.textAlign='center';c.font=`bold 16px ${FONT}`;c.fillText(PDFCFG.sub.toUpperCase(),PWd/2,44);
+ c.font=`bold 13px ${FONT}`;c.fillText('AADHAAR KIT ALLOTMENT & AUTHORIZATION LETTER',PWd/2,66);
+ c.beginPath();c.moveTo(30,76);c.lineTo(PWd-30,76);c.stroke();
+ c.textAlign='left';c.font=`10.5px ${FONT}`;
+ c.fillText('Ref / Operator ID: '+(o.opid||'—')+'   |   Station ID: '+(o.stid||'—'),30,96);
+ c.textAlign='right';c.fillText('Date: '+new Date().toLocaleDateString('en-IN'),PWd-30,96);c.textAlign='left';
+ c.strokeRect(PWd-130,110,96,120);const ph=await loadSrc(o.photo);if(ph)c.drawImage(ph,PWd-130,110,96,120);
+ drawQr(c,`OP:${o.name}|ID:${o.opid}|STN:${o.stid}|LOC:${o.kloc}`,PWd-130,238,88);
+ let y=120;
+ [['Operator Name',o.name],['Operator ID',o.opid],['Station / Machine',`${o.stid||'—'} / ${o.mcid||'—'}`],['Block / Tehsil',`${o.block||'—'} / ${o.tehsil||'—'}`],['Aadhaar Kendra',o.kloc],['GPS (Lat, Long)',`${o.lat||'—'}, ${o.long||'—'}`],['NSEIT Cert / Valid',`${o.nsit||'—'} (${o.nsvalid||'—'})`],['Mobile / Email',`${o.mobile||'—'} / ${o.email||'—'}`]].forEach(([k,v])=>{
+  c.font=`bold 10.5px ${FONT}`;c.fillText(k+':',30,y);c.font=`10.5px ${FONT}`;fitText(c,String(v||'—'),155,y,280,10.5,false);y+=18});
+ y=Math.max(y+10,336);c.font=`10.5px ${FONT}`;y=wrap(c,PDFCFG.cert,30,y,PWd-60,15)+18;
+ c.font=`bold 11px ${FONT}`;c.fillText('Allotted Aadhaar Kit Hardware Details:',30,y);y+=8;
+ c.fillStyle='#e8eef5';c.fillRect(30,y,PWd-60,20);c.fillStyle='#000';c.strokeRect(30,y,PWd-60,20);
+ c.font=`bold 9.5px ${FONT}`;c.fillText('Sr',35,y+13);c.fillText('Device',62,y+13);c.fillText('Model',260,y+13);c.fillText('Serial No.',410,y+13);y+=20;
+ const rh=Math.min(20,Math.max(13,Math.floor((710-y)/DEVICES.length)));
+ DEVICES.forEach((d,k)=>{c.strokeRect(30,y,30,rh);c.strokeRect(60,y,195,rh);c.strokeRect(255,y,150,rh);c.strokeRect(405,y,160,rh);
+  c.font=`8.5px ${FONT}`;c.fillText(String(k+1),36,y+rh/2+3);fitText(c,d,64,y+rh/2+3,186,8.5,false);
+  fitText(c,o.kit?.[k]?.[0]||'',260,y+rh/2+3,140,8.5,false);fitText(c,o.kit?.[k]?.[1]||'',410,y+rh/2+3,150,8.5,false);y+=rh});
+ const sy=Math.max(y+18,740);
+ const sg=await loadSrc(o.sign);if(sg){const r=Math.min(110/sg.width,36/sg.height);c.drawImage(sg,40,sy,sg.width*r,sg.height*r)}
+ if(PDFCFG.offSign){const os=await loadSrc(PDFCFG.offSign);if(os){const r=Math.min(110/os.width,36/os.height);c.drawImage(os,PWd-160,sy,os.width*r,os.height*r)}}
+ c.font=`bold 10px ${FONT}`;c.fillText('Operator Signature & Date',35,sy+50);
+ c.textAlign='right';c.fillText(PDFCFG.offLabel,PWd-35,sy+50);
+ const doc=await PDFLib.PDFDocument.create(),pg=doc.addPage([PWd,PHt]),im=await doc.embedJpg(cv.toDataURL('image/jpeg',.92));
+ pg.drawImage(im,{x:0,y:0,width:PWd,height:PHt});saveBytes(safe(o.name)+'_Allotment_Letter.pdf',await doc.save());
+}
+
 const curOp=()=>collect({});
 const allItems=async()=>{const r=[];for(const o of data)r.push({o,blobs:await atBlobs(o.atts)});return r};
 $('pe').onclick=async()=>{if(!$('name').value.trim())return alert('Please enter the OPERATOR NAME first');const o=curOp();makePdf([{o,blobs:await atBlobs(atl)}],true,safe(o.name)+'_Editable.pdf')};
 $('pn').onclick=async()=>{if(!$('name').value.trim())return alert('Please enter the OPERATOR NAME first');const o=curOp();makePdf([{o,blobs:await atBlobs(atl)}],false,safe(o.name)+'_NonEditable.pdf')};
+$('idc').onclick=()=>{if(!$('name').value.trim())return alert('Please enter the OPERATOR NAME first');makeIdCard(curOp())};
+$('alt').onclick=()=>{if(!$('name').value.trim())return alert('Please enter the OPERATOR NAME first');makeAllotmentLetter(curOp())};
 $('ae').onclick=async()=>makePdf(await allItems(),true,'All_Operators_Editable.pdf');
 $('an').onclick=async()=>makePdf(await allItems(),false,'All_Operators_NonEditable.pdf');
 $('ze').onclick=()=>makeBulkPdfZip(true);
 $('zn').onclick=()=>makeBulkPdfZip(false);
+
+$('pdfcfgb').onclick=()=>{$('pc_t').value=PDFCFG.title;$('pc_s').value=PDFCFG.sub;$('pc_c').value=PDFCFG.cert;$('pc_ol').value=PDFCFG.offLabel;
+ $('pc_osv').textContent=PDFCFG.offSign?'Officer signature/seal loaded ✔':'No signature image uploaded';$('pdfcfgdlg').showModal()};
+$('pc_osf').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
+ try{const im=await loadImg(f),[w0,h0]=dims(im),k=Math.min(1,400/w0),c=document.createElement('canvas');c.width=Math.round(w0*k);c.height=Math.round(h0*k);
+  c.getContext('2d').drawImage(im,0,0,c.width,c.height);PDFCFG.offSign=c.toDataURL('image/png');$('pc_osv').textContent='Officer signature/seal loaded ✔'}
+ catch(_){alert('Could not load image.')}};
+$('pcrst').onclick=()=>{if(!confirm('Reset PDF Template to default?'))return;PDFCFG={...DEF_PDFCFG};savePdfCfg();$('pdfcfgdlg').close()};
+$('pccx').onclick=()=>$('pdfcfgdlg').close();
+$('pcok').onclick=()=>{PDFCFG.title=$('pc_t').value.trim()||DEF_PDFCFG.title;PDFCFG.sub=$('pc_s').value.trim()||DEF_PDFCFG.sub;PDFCFG.cert=$('pc_c').value.trim()||DEF_PDFCFG.cert;PDFCFG.offLabel=$('pc_ol').value.trim()||DEF_PDFCFG.offLabel;savePdfCfg();$('pdfcfgdlg').close()};
+
+async function hashPin(p){
+ if(window.crypto&&crypto.subtle){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('degs:'+p));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+ let h=2166136261;for(let i=0;i<p.length;i++){h^=p.charCodeAt(i);h=Math.imul(h,16777619)}return 'fb_'+(h>>>0).toString(16);
+}
+function chkPinUI(){const on=!!localStorage.getItem(PINKEY);$('pinb').textContent=on?'🔒 PIN Set':'🔓 PIN Lock';$('pinrm').style.display=on?'':'none';$('pinlk').style.display=on?'':'none';$('pinst').textContent=on?'PIN Lock is currently ACTIVE.':'PIN Lock is OFF.'}
+function initPin(){chkPinUI();if(localStorage.getItem(PINKEY)){$('lockscr').classList.add('on');$('pinin').value='';$('pinerr').textContent='';setTimeout(()=>$('pinin').focus(),50)}}
+$('pinb').onclick=()=>{chkPinUI();$('pin1').value='';$('pin2').value='';$('pindlg').showModal()};
+$('pincx').onclick=()=>$('pindlg').close();
+$('pinsv').onclick=async()=>{const p1=$('pin1').value.trim(),p2=$('pin2').value.trim();if(!/^\d{4,8}$/.test(p1))return alert('PIN must be 4 to 8 digits.');if(p1!==p2)return alert('PINs do not match.');
+ localStorage.setItem(PINKEY,await hashPin(p1));chkPinUI();$('pindlg').close();alert('PIN saved!')};
+$('pinrm').onclick=()=>{if(!confirm('Remove PIN Lock?'))return;localStorage.removeItem(PINKEY);chkPinUI();$('pindlg').close()};
+$('pinlk').onclick=()=>{$('pindlg').close();initPin()};
+async function tryUnlock(){const h=await hashPin($('pinin').value.trim());if(h===localStorage.getItem(PINKEY)){$('lockscr').classList.remove('on');askBackup()}else{$('pinerr').textContent='Incorrect PIN';$('pinin').select()}}
+$('pinbtn').onclick=tryUnlock;$('pinin').onkeydown=e=>{if(e.key==='Enter')tryUnlock()};
+
+async function updateMeter(){
+ let ls=0;try{for(const k of Object.keys(localStorage))ls+=(k.length+localStorage.getItem(k).length)*2}catch(_){}
+ const kb=Math.round(ls/1024),pct=Math.min(100,Math.round((ls/(5*1024*1024))*100));
+ let txt=`📊 Storage: ${kb} KB / 5 MB (${pct}%)`;
+ if(navigator.storage&&navigator.storage.estimate){try{const e=await navigator.storage.estimate();if(e.usage)txt+=` · Attachments+Cache: ${(e.usage/1048576).toFixed(1)} MB`}catch(_){}}
+ if($('stmeter'))$('stmeter').textContent=txt;
+}
+
+$('syncb').onclick=()=>{try{const s=JSON.parse(localStorage.getItem(SYKEY)||'{}');$('syurl').value=s.url||'';$('sykey').value=s.key||'';$('syst').textContent=s.last?'Last synced: '+fmtDT(s.last):'Not synced yet'}catch(_){}$('syncdlg').showModal()};
+$('sycx').onclick=()=>$('syncdlg').close();
+$('sypush').onclick=async()=>{const url=$('syurl').value.trim(),key=$('sykey').value.trim();if(!url)return alert('Enter Web App URL');
+ try{localStorage.setItem(SYKEY,JSON.stringify({url,key,last:new Date().toISOString()}));$('syst').textContent='Uploading…';
+  const r=await fetch(url,{method:'POST',body:JSON.stringify({key,payload:{fields:SCH,devices:DEVICES,attTypes:ATYPES,pdfCfg:PDFCFG,operators:data}})});
+  const j=await r.json();if(!j.ok)throw new Error(j.err||'Upload failed');$('syst').textContent='✔ Pushed to Cloud at '+fmtDT(new Date().toISOString())}
+ catch(e){$('syst').textContent='⚠ Sync error: '+(e.message||e)}};
+$('sypull').onclick=async()=>{const url=$('syurl').value.trim(),key=$('sykey').value.trim();if(!url)return alert('Enter Web App URL');
+ try{$('syst').textContent='Downloading…';const r=await fetch(url);const d0=await r.json();const inc=d0.operators||[];if(!Array.isArray(inc))throw new Error('Invalid cloud payload');
+  let add=0,upd=0;inc.forEach(o=>{const ad=(o.aadhaar||'').trim();let i=data.findIndex(x=>x.id==o.id);if(i<0&&ad)i=data.findIndex(x=>(x.aadhaar||'').trim()==ad);if(i>=0){o.id=data[i].id;if(!o.atts&&data[i].atts)o.atts=data[i].atts;data[i]=o;upd++}else{data.push(o);add++}});
+  ensureIds();fixCase();persist();render();localStorage.setItem(SYKEY,JSON.stringify({url,key,last:new Date().toISOString()}));
+  $('syst').textContent=`✔ Pulled: ${add} added, ${upd} updated`}
+ catch(e){$('syst').textContent='⚠ Pull error: '+(e.message||e)}};
+
+function initPWA(){
+ try{
+  const man={name:'Aadhaar Kit Details - DeGS Kabirdham',short_name:'AadhaarKit',start_url:'.',display:'standalone',background_color:'#f4f6f9',theme_color:'#1f4e78'};
+  const lk=document.createElement('link');lk.rel='manifest';lk.href=URL.createObjectURL(new Blob([JSON.stringify(man)],{type:'application/manifest+json'}));document.head.appendChild(lk);
+  if('serviceWorker'in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){
+   const sw=`const C='aadhaar-kit-v1';self.addEventListener('install',e=>self.skipWaiting());self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;e.respondWith(caches.open(C).then(c=>c.match(e.request).then(r=>r||fetch(e.request).then(res=>{if(res&&res.ok)c.put(e.request,res.clone());return res}).catch(()=>r))))});`;
+   navigator.serviceWorker.register(URL.createObjectURL(new Blob([sw],{type:'text/javascript'}))).catch(()=>{})}
+ }catch(_){}
+}
 
 const XL=[{"m":"Laxmikant","v":{"name":"LAXMI KANT NIRMALKAR","stid":"54263","mcid":"INSYDE CORP.55B93690-E71B-4762-89B6-C2E490646BC3","opid":"2084_S_Laxmikant","mobile":"9424137277","block":"BODLA","kloc":"TEHSIL OFFICE RENGAKHAR KALA","secdep":"YES","locality":"URBAN","permit18":"YES"}},{"m":"Chhabi","v":{"name":"CHHABILAL PATEL","stid":"54264","mcid":"INSYDE CORP.D72E5394-0C16-96F3-63A0-24D6CAFEFDBC","opid":"Chhbp_GovKbdm","mobile":"9981337681","block":"BODLA","kloc":"GRAM PANCHAYAT BHAVAN BHONDA","secdep":"YES","locality":"URBAN","permit18":"NO"}},{"m":"Mukesh","v":{"name":"MUKESH KUMAR BAGHEL","stid":"54265","mcid":"INSYDE CORP.015A523B-3095-7E71-F3FE-2240767DBCE4","opid":"2084_S_mukeshkam","mobile":"8319885580","block":"BODLA","kloc":"JANPAD PANCHAYAT BODLA","secdep":"YES","locality":"URBAN","permit18":"NO"}},{"m":"Pramod","v":{"name":"PRAMOD KHARE","stid":"54266","mcid":"INSYDE CORP.EF014C5A-EB08-7F37-51BC-88365A891085","opid":"Pramdk_GovKbdm","mobile":"8349231888","block":"BODLA","kloc":"NAGAR PANCHAYAT BODLA","secdep":"YES","locality":"URBAN","permit18":"YES"}},{"m":"Vishun","v":{"name":"VISHNU SAHU","stid":"54267","mcid":"INSYDE CORP.DA68C18D-E297-B22C-CB9D-0E22333A1A25","opid":"2084_S_KWDHAVINU","mobile":"7697479412","block":"BODLA","kloc":"SDM OFFICE BODLA","secdep":"YES","locality":"URBAN","permit18":"YES"}},{"m":"Govind","v":{"name":"GOVIND RAM","stid":"54268","mcid":"INSYDE CORP.B2349ECE-E464-24DF-E1ED-D4D5BD21DFBD","opid":"2084_S_KWDRAVIGO","mobile":"6261565940","block":"BODLA","kloc":"GRAM PANCHAYAT BAIJALPUR BODLA","secdep":"YES","locality":"RURAL","permit18":"NO"}},{"m":"Suresh Chandeswar","v":{"name":"SURESH KUMAR CHANDESHWAR","stid":"54269","mcid":"INSYDE CORP.7F1FC0C9-BB7B-B4B6-593E-DE471321BCA6","opid":"2084_S_Sureshkc","mobile":"9691161144","block":"SAHASPUR LOHARA","kloc":"GRAM PANCHAYAT BIDORA S LOHARA","secdep":"YES","locality":"RURAL","permit18":"NO"}},{"m":"Samim","v":{"name":"SAMIMUDDIN KHAN","stid":"54270","mcid":"INSYDE CORP.EF68ADDB-8CEA-06A4-7F98-0F9F97A2BAD8","opid":"2084_S_Samimkhan","mobile":"9630869401","block":"KAWARDHA","kloc":"NAGAR PALIKA KAWARDHA","secdep":"YES","locality":"URBAN","permit18":"YES"}},{"m":"Pooja","v":{"name":"POOJA","stid":"54271","mcid":"INSYDE CORP.9F3ADAD8-C05C-43D3-24A8-E6ED741ABB62","opid":"2084_S_KWDJAPOOS","mobile":"8085038505","block":"KAWARDHA","kloc":"COLLECTOR OFFICE KAWARDHA","secdep":"YES","locality":"URBAN","permit18":"NO"}},{"m":"Ankush","v":{"name":"POOJA KESHARWANI","stid":"54272","mcid":"INSYDE CORP.A62F9C93-ED67-41F0-F87B-7414B1E09281","opid":"2084_S_KWDPOOJKE","mobile":"7489498396","block":"KAWARDHA","kloc":"DEO OFFICE KAWARDHA","secdep":"YES","locality":"URBAN","permit18":"NO"}},{"m":"Hemlal","v":{"name":"TANKESHVAR PATEL","stid":"54273","mcid":"INSYDE CORP.689AC7E7-958D-8479-95E7-3F9F370BCF24","opid":"2084_S_KWDTANKPT","mobile":"7898775728","block":"KAWARDHA","kloc":"TEHSIL OFFICE KAWARDHA","secdep":"YES","locality":"URBAN","permit18":"YES"}},{"m":"Zakir","v":{"name":"MOHAMMAD JAKIR","stid":"54274","mcid":"INSYDE CORP.DA0E3776-4A49-547E-2C46-DD626FA68452","opid":"2084_S_KWDJAKMOH","mobile":"7771884947","block":"KAWARDHA","kloc":"JANPAD PANCHAYAT KAWARDHA","secdep":"YES","locality":"URBAN","permit18":"NO"}},{"m":"Raghu","v":{"name":"RAGHAVENDRA SINGH SONI","stid":"54275","mcid":"INSYDE CORP.68B53870-49C8-28DE-2878-D96EF2354C2C","opid":"Ragss_GovKbdm","mobile":"9406208005","block":"KAWARDHA","kloc":"NAGAR PANCHAYAT PIPARIYA","secdep":"YES","locality":"URBAN","permit18":"YES"}},{"m":"Durgesh","v":{"name":"DURGESH KUMAR SAHU","stid":"54276","mcid":"INSYDE CORP.F0705034-B64B-7FB9-E2A9-A29281A5AB8D","opid":"2084_S_Dusaheskw","mobile":"9993224668","block":"KAWARDHA","kloc":"NAGAR PANCHAYAT INDOURI","secdep":"YES","locality":"URBAN","permit18":"YES"}},{"m":"Kamal","v":{"name":"KAMAL KANT NAVIK","stid":"54277","mcid":"INSYDE CORP.754BC018-7FCB-FD48-E8AF-2F82BCF460E8","opid":"2084_S_MALKANTNA","mobile":"8817911400","block":"KAWARDHA","kloc":"TEHSIL OFFICE PIPARIYA","secdep":"YES","locality":"URBAN","permit18":"YES"}},{"m":"Laxman","v":{"name":"LAXMAN PATEL","stid":"54278","mcid":"INSYDE CORP.3A2FE5BF-9DF1-DA92-9D36-562B14CC95A8","opid":"2084_S_laxmanpat","mobile":"8463072057","block":"SAHASPUR LOHARA","kloc":"SDM OFFICE S LOHARA","secdep":"YES","locality":"URBAN","permit18":"NO"}},{"m":"Narrotam","v":{"name":"NAROTTAM PATEL","stid":"54281","mcid":"INSYDE CORP.B791CF52-2C46-DB92-1EDF-3493EDB06545","opid":"Narp_GovKbdm","mobile":"8234871052","block":"SAHASPUR LOHARA","kloc":"TEHSIL OFFICE S LOHARA","secdep":"YES","locality":"URBAN","permit18":"YES"}},{"m":"Rohit Rajak","v":{"name":"ROHIT NIRMALKAR","stid":"54282","mcid":"INSYDE CORP.09DA345E-D0BA-0006-0E8C-94357B2BCD60","opid":"2084_S_Rohitknir","mobile":"7898369707","block":"PANDARIYA","kloc":"TEHSIL OFFICE KUNDA","secdep":"YES","locality":"URBAN","permit18":"YES"}},{"m":"Deepak","v":{"name":"DEEPAK KUMAR","stid":"54283","mcid":"INSYDE CORP.E7594BC1-49AA-6E06-FAF6-0EF7847CF929","opid":"2084_S_KWDKRDPAE","mobile":"9754968685","block":"PANDARIYA","kloc":"JANPAD PANCHAYAT PANDARIYA","secdep":"YES","locality":"URBAN","permit18":"NO"}},{"m":"Ramnarayan","v":{"name":"RAMNARAYAN SAHU","stid":"54284","mcid":"INSYDE CORP.CEA1727C-8699-C55D-9824-B33289170CB8","opid":"2084_S_Ramnarkwd","mobile":"7898280532","block":"PANDARIYA","kloc":"TEHSIL OFFICE PANDARIYA","secdep":"YES","locality":"URBAN","permit18":"YES"}},{"m":"Jugesh","v":{"name":"JUGESH KUMAR NISHAD","stid":"54285","mcid":"INSYDE CORP.66ECFDE5-1B2C-5D81-F214-E3F2A676CCB4","opid":"2084_S_KWDNISGUJ","mobile":"9516654010","block":"PANDARIYA","kloc":"SDM OFFICE PANDARIYA","secdep":"YES","locality":"URBAN","permit18":"NO"}},{"m":"Vinod Panda","v":{"name":"VINOD KUMAR GUPTA","stid":"54286","mcid":"INSYDE CORP.7F7BAFDA-9611-EC81-7F53-F1077EEA3FD7","opid":"Vindk_GovKbdm","mobile":"9981697769","block":"PANDARIYA","kloc":"NAGAR PANCHAYAT PANDATARI","secdep":"YES","locality":"URBAN","permit18":"NO"}},{"m":"Kamod","v":{"name":"KAMOD KUMAR","stid":"54287","mcid":"INSYDE CORP.DF1F8BB7-608D-7CB7-F1B9-D3B783BAC2F0","opid":"2084_S_KWDKMRODM","mobile":"9179469891","block":"PANDARIYA","kloc":"NAGAR PALIKA PANDARIYA","secdep":"YES","locality":"URBAN","permit18":"YES"}},{"m":"Kailash","v":{"name":"KAILASH KUMAR SAHU","stid":"54289","mcid":"INSYDE CORP.16AB9EBD-7D34-E03A-9C6B-4D3EEED277CF","opid":"2084_S_KWDKAILSA","mobile":"7898025930","block":"SAHASPUR LOHARA","kloc":"JANPAD PANCHAYAT S LOHARA","secdep":"YES","locality":"URBAN","permit18":"NO"}},{"m":"Balkrish","v":{"name":"ROHIT KUMAR SAKAT","stid":"54291","mcid":"INSYDE CORP.1003E14B-F9E3-16C0-F92A-B67BD2ECF5DE","opid":"2084_S_Rohitkuma","mobile":"7999698085","block":"PANDARIYA","kloc":"GRAM PANCHAYAT KODVAGODAN","secdep":"YES","locality":"RURAL","permit18":"NO"}},{"m":"Jitendra","v":{"name":"JITENDRA PALI","stid":"54295","mcid":"INSYDE CORP.4B397FB4-FCBF-D04C-4443-BFEDDCC79F82","opid":"2084_S_Jitenpali","mobile":"9098915007","block":"BODLA","kloc":"GRAM PANCHAYAT CHILPHI","secdep":"YES","locality":"RURAL","permit18":"NO"}},{"m":"Uttam","v":{"name":"UTTAM KUMAR BHATT","stid":"54296","mcid":"INSYDE CORP.55CFF49A-480D-BB23-8BAB-1570CCFD9EB6","opid":"2084_S_Uttamkkwd","mobile":"9981941597","block":"PANDARIYA","kloc":"TEHSIL OFFICE KUKDUR","secdep":"YES","locality":"URBAN","permit18":"NO"}},{"m":"Rohit Jaiswal","v":{"name":"ROHIT KUMAR JAISWAL","stid":"54297","mcid":"INSYDE CORP.5529FEB0-8955-ED86-DBA7-BDD13B87989A","opid":"Rohk_GovKbdm","mobile":"9754957187","block":"KAWARDHA","kloc":"GRAM PANCHAYAT KOSMONDA","secdep":"YES","locality":"RURAL","permit18":"NO"}},{"m":"Ashok Singroll","v":{"name":"ASHOK KUMAR SINGROUL","stid":"54298","mcid":"INSYDE CORP.24CAC306-B5BA-93A1-08E1-116B5EB700FB","opid":"2084_S_Ashoksi","mobile":"7509362929","block":"PANDARIYA","kloc":"GRAM PANCHAYAT DAMAPUR","secdep":"YES","locality":"RURAL","permit18":"NO"}},{"m":"Mordhawaj","v":{"name":"MORADHWAJ SAHU","stid":"54299","mcid":"INSYDE CORP.F133C584-82CC-2A0F-BE3F-B14CC3077AE1","opid":"2084_S_moradhwaj","mobile":"8224838463","block":"KAWARDHA","kloc":"GRAM PANCHAYAT KOYLARI","secdep":"YES","locality":"RURAL","permit18":"NO"}},{"m":"Birendra","v":{"name":"BIRENDRA KUMAR SAHU","stid":"54300","mcid":"INSYDE CORP.5F039BD8-DBE0-19C7-EAA9-1CAB3EE313F0","opid":"Birek_GovKbdm","mobile":"8719850351","block":"SAHASPUR LOHARA","kloc":"GRAM PANCHAYAT SINGHANPURI JUNGLE","secdep":"YES","locality":"RURAL","permit18":"NO"}},{"m":"Basant","v":{"name":"BASANT KUMAR GUPTA","stid":"54301","mcid":"INSYDE CORP.BFFD021E-D805-D8EE-3668-988BC4F973AD","opid":"2084_S_KWDBASKGU","mobile":"9685926296","block":"BODLA","kloc":"GRAM PANCHAYAT PODI","secdep":"YES","locality":"RURAL","permit18":"NO"}},{"m":"Panch Ram","v":{"name":"PANCH RAM","stid":"54302","mcid":"INSYDE CORP.6EB58777-612B-EB2C-E5F1-5A1D11E6EB6B","opid":"2084_S_KWDMATEPA","mobile":"9399027359","block":"BODLA","kloc":"GRAM PANCHAYAT TARGAON JUNGLE","secdep":"YES","locality":"RURAL","permit18":"NO"}},{"m":"Pramanad","v":{"name":"PARMANAND SAHU","stid":"54304","mcid":"INSYDE CORP.4042F43C-02AE-13CA-0369-655E88614820","opid":"2084_S_KWDSAHPAR","mobile":"9399544937","block":"SAHASPUR LOHARA","kloc":"NAGAR PANCHAYAT S LOHARA","secdep":"YES","locality":"URBAN","permit18":"NO"}},{"m":"Tiwan Patel","v":{"name":"TIWAN PATEL","stid":"54305","mcid":"AMI25BBB602-CA98-48C6-1CC0-D048B49A3804","opid":"2084_S_Tiwanpate","mobile":"7869062750","block":"BODLA","kloc":"GRAM PANCHAYAT BHAVAN CHIKHALI","secdep":"YES","locality":"RURAL","permit18":"NO"}},{"m":"Manoj","v":{"name":"MANOJ KUMAR","stid":"54306","mcid":"AMIFC5AA03D-940A-8EA6-8156-22333CBAC8B1","opid":"2084_S_KWDKUMMAN","mobile":"7509374665","block":"KAWARDHA","kloc":"GRAM PANCHAYAT BHAVAN BIRKONA","secdep":"YES","locality":"RURAL","permit18":"NO"}},{"m":"Bhuvan","v":{"name":"BHUVAN SAHU","stid":"54307","mcid":"AMI6965944F-971D-69CF-33C6-1D9A482FE961","opid":"2084_S_KWDUHAHUB","mobile":"9131356129","block":"KAWARDHA","kloc":"GRAM PANCHAYAT BHAVAN BHAGUTOLA","secdep":"YES","locality":"RURAL","permit18":"NO"}},{"m":"Mitlesh","v":{"name":"MITHLESH PATLE","stid":"54308","mcid":"AMI2956D107-EE7B-8FD0-2D9D-1C97A650AE05","opid":"2084_S_KWDPAHTIM","mobile":"7772949353","block":"BODLA","kloc":"GRAM PANCHAYAT JHALMALA","secdep":"YES","locality":"RURAL","permit18":"NO"}},{"m":"Bhikham","v":{"name":"BHIKHAM YADAV","stid":"54309","mcid":"AMIF28F9035-444C-18C8-2FC3-9D7AE0937584","opid":"2084_S_Bhikhakwd","mobile":"9993089389","block":"BODLA","kloc":"GRAM PANCHAYAT BHAVAN KHARA","secdep":"YES","locality":"RURAL","permit18":"NO"}},{"m":"Gopi","v":{"name":"GOPICHAND PATEL","stid":"54310","mcid":"AMI3EA10233-1519-F79E-0BB9-F98296967E33","opid":"2084_S_Gopichkwd","mobile":"7224976787","block":"PANDARIYA","kloc":"GRAM PANCHAYAT BHAVAN MAHLI","secdep":"YES","locality":"RURAL","permit18":"NO"}},{"m":"Bhupendra","v":{"name":"BHUPENDRA SAHU","stid":"54311","mcid":"AMI90A7574E-7D81-F81A-2239-F2C1FF4285DF","opid":"2084_S_KWDBHUSAU","mobile":"9993493774","block":"SAHASPUR LOHARA","kloc":"GRAM PANCHAYAT BHAVAN UDIYA KALA","secdep":"YES","locality":"RURAL","permit18":"NO"}}];
 function applyExcel(){const k='aadhaarImp_inent';let done=0;try{done=localStorage.getItem(k)}catch(_){}
@@ -992,5 +1510,5 @@ function applyNseit(){const k='aadhaarImp_nseit';
   if(hasF('nsit'))o.nsit=no;if(hasF('nsvalid'))o.nsvalid=valid;
   const f=SCH.find(x=>x.k=='nsit');if(f&&f.t=='sel'&&f.o&&!f.o.some(x=>UP(x)===no))f.o.push(no)});
  saveSchema();try{localStorage.setItem(KEY,JSON.stringify(data));localStorage.setItem(k,'1')}catch(e){alert('Could not save (storage may be full). Please take a backup.')}}
-load();const nImp=applyImports();applyExcel();applyRenames();applyNseit();applyValidity();applyScreenshotFields();ensureIds();fixCase();render();setMS();if(nImp)alert(nImp+' new operators were added from Device_Details.xlsx.');askBackup();
+load();loadTrash();saveTrash();const nImp=applyImports();applyExcel();applyRenames();applyNseit();applyValidity();applyScreenshotFields();ensureIds();fixCase();render();setMS();updateMeter();initPin();initPWA();if(nImp)alert(nImp+' new operators were added from Device_Details.xlsx.');askBackup();
 </script></body></html>
