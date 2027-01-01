@@ -4,6 +4,7 @@
 <style>
 :root{--bg:#f4f6f9;--card:#fff;--ink:#1c2733;--mut:#667587;--pri:#1f4e78;--pri2:#2b6cb0;--bd:#d5dce5;--ok:#1a7f4b;--bad:#c0392b}
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Devanagari",sans-serif;background:var(--bg);color:var(--ink)}
+body.op-role .adm-only{display:none!important}
 header{background:var(--pri);color:#fff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}header h1{margin:0;font-size:20px}header p{margin:2px 0 0;font-size:13px;opacity:.85}
 .bar{display:flex;flex-wrap:wrap;gap:8px;padding:12px 20px 6px;align-items:center}
 .bar input[type=search]{flex:1;min-width:200px;padding:9px 12px;border:1px solid var(--bd);border-radius:8px;font-size:15px}
@@ -14,6 +15,7 @@ header{background:var(--pri);color:#fff;padding:14px 20px;display:flex;justify-c
 button,.btn{background:var(--pri2);color:#fff;border:0;border-radius:8px;padding:9px 14px;font-size:14px;cursor:pointer;font-family:inherit}
 button.sec,.btn.sec{background:#fff;color:var(--pri);border:1px solid var(--bd)}button.danger{background:var(--bad)}
 button.sm{padding:5px 10px;font-size:12.5px}
+button.roleact{background:#1a7f4b!important;color:#fff!important;border-color:#1a7f4b!important}
 button:hover{filter:brightness(.95)}
 .wrap{padding:0 20px 30px;overflow-x:auto}
 table.list{width:100%;border-collapse:collapse;background:var(--card);border-radius:10px;overflow:hidden;box-shadow:0 1px 3px #0001}
@@ -78,24 +80,27 @@ input.badf{border-color:var(--bad);background:#fff9f9}
 .stbar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding:8px 20px 2px;font-size:12.5px}
 .wab{background:#25d366;color:#fff;border:0;border-radius:6px;padding:3px 8px;font-size:12px;cursor:pointer;text-decoration:none;display:inline-block}
 .klogi{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:5px 8px;border:1px solid var(--bd);border-radius:6px;margin-top:4px;font-size:12px;background:#f9fbfd}
-#lockscr{position:fixed;inset:0;z-index:9999;background:var(--pri);color:#fff;display:none;align-items:center;justify-content:center;padding:20px}
-#lockscr.on{display:flex}
-.lbox{background:#fff;color:var(--ink);padding:24px;border-radius:14px;width:min(350px,94vw);box-shadow:0 14px 40px #0006;text-align:center}
+#lockscr,#roleovr{position:fixed;inset:0;z-index:9999;background:var(--pri);color:#fff;display:none;align-items:center;justify-content:center;padding:20px}
+#roleovr{z-index:9990;background:rgba(18,41,66,.92)}
+#lockscr.on,#roleovr.on{display:flex}
+.lbox{background:#fff;color:var(--ink);padding:24px;border-radius:14px;width:min(380px,94vw);box-shadow:0 14px 40px #0006;text-align:center}
+.rbtn{padding:14px 16px;font-size:15px;font-weight:600;border-radius:10px;width:100%;margin-top:10px}
 #mapcv{width:100%;height:340px;border:1px solid var(--bd);border-radius:8px;background:#f6f9fc;cursor:pointer}
-</style></head><body>
+</style></head><body class="op-role">
 <div id="lockscr"><div class="lbox"><h2 style="margin:0 0 6px;color:var(--pri)">🔒 App Locked</h2><p class="hint" style="margin:0 0 14px">Enter your 4–8 digit PIN to access operator records</p><input type="password" id="pinin" inputmode="numeric" maxlength="8" placeholder="Enter PIN" style="text-align:center;font-size:18px;letter-spacing:4px"><div id="pinerr" class="vh bad" style="margin:8px 0"></div><button id="pinbtn" style="width:100%;margin-top:6px">Unlock</button></div></div>
-<header><div><h1>AADHAAR OPERATOR IN HOUSE KIT DETAILS</h1><p>District e-Governance Society, Kabirdham — Kit Details</p></div><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="sec sm" id="mapb">🗺 District Map</button><button class="sec sm" id="pdfcfgb">⚙ PDF Template</button><button class="sec sm" id="syncb">☁ Cloud Sync</button><button class="sec sm" id="pinb">🔓 PIN Lock</button><button class="sec sm" id="trb">🗑 Trash (0)</button></div></header>
+<div id="roleovr"><div class="lbox"><h2 style="margin:0 0 6px;color:var(--pri)">Select Role / भूमिका चुनें</h2><p class="hint" style="margin:0 0 12px">AADHAAR OPERATOR IN HOUSE KIT DETAILS</p><button type="button" class="rbtn" id="pickOp">👤 Operator Role</button><div class="hint" style="margin-top:4px">डेटा देखने व एंट्री करने के लिए (बिना डाउनलोड/WhatsApp विकल्प)</div><button type="button" class="sec rbtn" id="pickAdm">🛡 Admin Role (6-Digit Passcode)</button><div class="hint" style="margin-top:4px">सभी एक्सपोर्ट, PDF, ID Card, Letter, WhatsApp व एडमिन विकल्पों के लिए</div></div></div>
+<header><div><h1>AADHAAR OPERATOR IN HOUSE KIT DETAILS</h1><p>District e-Governance Society, Kabirdham — Kit Details</p></div><div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center"><button class="sec sm roleact" id="roleOpB">👤 Operator</button><button class="sec sm" id="roleAdmB">🛡 Admin</button><button class="sec sm adm-only" id="admpassb">🔑 Admin Passcode</button><button class="sec sm" id="mapb">🗺 District Map</button><button class="sec sm adm-only" id="pdfcfgb">⚙ PDF Template</button><button class="sec sm" id="syncb">☁ Cloud Sync</button><button class="sec sm" id="pinb">🔓 PIN Lock</button><button class="sec sm" id="trb">🗑 Trash (0)</button></div></header>
 <div class="bar">
  <input type="search" id="q" placeholder="Search by operator / centre / block / tehsil / serial…">
  <button id="add">+ New Operator</button><button class="sec" id="mfb">⚙ Manage Fields</button><button class="sec" id="mdb">🧰 Manage Devices</button><button class="sec" id="dbb">📊 Dashboard</button><button class="sec" id="smb" title="Switch between automatic and manual saving">💾 Save Mode: Auto</button>
- <button id="xl">⬇ Download Excel (.xlsx)</button>
- <button class="sec" id="xlf">⬇ Excel (Form Fields Only)</button>
+ <button class="adm-only" id="xl">⬇ Download Excel (.xlsx)</button>
+ <button class="sec adm-only" id="xlf">⬇ Excel (Form Fields Only)</button>
  <label class="btn sec" style="margin:0;font-weight:400">📥 Import Excel (.xlsx/.csv)<input type="file" id="xli" accept=".xlsx,.xls,.csv" hidden></label>
- <button class="sec" id="csv">⬇ CSV Export</button>
+ <button class="sec adm-only" id="csv">⬇ CSV Export</button>
  <button class="sec" id="bk">💾 Backup</button>
  <label class="btn sec" style="margin:0;font-weight:400">⬆ Restore (1 or more files)<input type="file" id="rs" accept=".json" multiple hidden></label>
- <button class="sec" id="ae">📚 All PDFs (Editable)</button><button class="sec" id="an">📚 All PDFs (Non-Editable)</button>
- <button class="sec" id="ze">📦 Bulk PDF ZIP (Editable)</button><button class="sec" id="zn">📦 Bulk PDF ZIP (Non-Editable)</button><span class="count" id="cnt"></span>
+ <button class="sec adm-only" id="ae">📚 All PDFs (Editable)</button><button class="sec adm-only" id="an">📚 All PDFs (Non-Editable)</button>
+ <button class="sec adm-only" id="ze">📦 Bulk PDF ZIP (Editable)</button><button class="sec adm-only" id="zn">📦 Bulk PDF ZIP (Non-Editable)</button><span class="count" id="cnt"></span>
 </div>
 <div class="fbar">
  <select id="fblk"><option value="">All Blocks</option></select>
@@ -110,9 +115,9 @@ input.badf{border-color:var(--bad);background:#fff9f9}
  <b id="bkcnt">0 selected</b>
  <button type="button" class="sec sm" id="bksel">Select All Filtered</button>
  <button type="button" class="sec sm" id="bkclr">Clear</button>
- <button type="button" class="sm" id="bkxl">⬇ Excel (Selected)</button>
- <button type="button" class="sec sm" id="bkze">📦 ZIP Editable</button>
- <button type="button" class="sec sm" id="bkzn">📦 ZIP Non-Editable</button>
+ <button type="button" class="sm adm-only" id="bkxl">⬇ Excel (Selected)</button>
+ <button type="button" class="sec sm adm-only" id="bkze">📦 ZIP Editable</button>
+ <button type="button" class="sec sm adm-only" id="bkzn">📦 ZIP Non-Editable</button>
  <button type="button" class="sec sm" id="bkupd">✏ Bulk Update Field</button>
  <button type="button" class="danger sm" id="bkdel">🗑 Move to Trash</button>
 </div>
@@ -128,8 +133,8 @@ input.badf{border-color:var(--bad);background:#fff9f9}
     <div style="display:flex;gap:6px;margin-top:8px"><button type="button" class="sec" id="pu" style="padding:6px 10px;font-size:12px">Upload</button><button type="button" class="sec" id="pd" style="padding:6px 10px;font-size:12px">Remove</button></div>
     <div class="hint">Upload any photo — it will be auto-cropped to passport size (35×45)<div style="margin-top:12px"><label>SIGNATURE</label><div class="photo" id="sgv" style="width:140px;height:60px" title="Signature upload"></div>
     <input type="file" id="sgf" accept="image/*" hidden>
-    <div style="display:flex;gap:6px;margin-top:6px"><button type="button" class="sec" id="sgu" style="padding:6px 10px;font-size:12px">Upload</button><button type="button" class="sec" id="sgd" style="padding:6px 10px;font-size:12px">Remove</button></div>
-    <div class="hint">Upload a photo of your signature on white paper — the background is removed automatically</div></div></div></div>
+    <div style="display:flex;gap:4px;margin-top:6px;flex-wrap:wrap"><button type="button" class="sec" id="sgu" style="padding:6px 8px;font-size:12px">Upload</button><button type="button" class="sec" id="sgc" style="padding:6px 8px;font-size:12px" title="Auto-clean grey/shadow background">✨ Clean</button><button type="button" class="sec" id="sgd" style="padding:6px 8px;font-size:12px">Remove</button></div>
+    <div class="hint">Upload a photo of your signature on white paper — background &amp; shadows are removed automatically</div></div></div></div>
    <div class="fields" id="fl"></div>
 </div>
   <h3>Attachments (all will be added to the PDF)</h3>
@@ -142,8 +147,19 @@ input.badf{border-color:var(--bad);background:#fff9f9}
   <table class="kit" style="margin-top:6px"><thead><tr><th>Device</th><th>Model</th><th>Serial No.</th><th>Tools</th></tr></thead><tbody id="kb"></tbody></table>
   <div id="klogw" style="margin-top:10px"></div>
  </div>
- <div class="df"><button type="button" class="danger" id="del">🗑 Trash</button><span class="sp"></span><button type="button" class="sec" id="wao" title="Send WhatsApp Reminder">💬 WhatsApp</button><button type="button" class="sec" id="idc">🪪 ID Card</button><button type="button" class="sec" id="alt">📜 Letter</button><button type="button" class="sec" id="xlo">📊 Excel (.xlsx)</button><button type="button" class="sec" id="pe">📄 PDF (Editable)</button><button type="button" class="sec" id="pn">📄 PDF (Non-Editable)</button><button type="button" class="sec" id="cx">Close</button><button type="button" class="sec" id="svo" style="display:none">💾 Save</button><button type="button" id="sv">Save &amp; Close</button></div>
+ <div class="df"><button type="button" class="danger" id="del">🗑 Trash</button><span class="sp"></span><button type="button" class="sec adm-only" id="wao" title="Send WhatsApp Reminder">💬 WhatsApp</button><button type="button" class="sec adm-only" id="idc">🪪 ID Card</button><button type="button" class="sec adm-only" id="alt">📜 Letter</button><button type="button" class="sec adm-only" id="xlo">📊 Excel (.xlsx)</button><button type="button" class="sec adm-only" id="pe">📄 PDF (Editable)</button><button type="button" class="sec adm-only" id="pn">📄 PDF (Non-Editable)</button><button type="button" class="sec" id="cx">Close</button><button type="button" class="sec" id="svo" style="display:none">💾 Save</button><button type="button" id="sv">Save &amp; Close</button></div>
 </form></dialog>
+
+<dialog id="admlogdlg" style="width:min(360px,94vw)"><div class="dh"><h2>🛡 Admin Role Login</h2><button type="button" id="apassX" aria-label="Close">✕</button></div>
+<div class="db"><p class="hint" style="margin:0 0 10px">Enter 6-digit Admin Passcode to unlock Admin Role:</p><input type="password" id="apassIn" inputmode="numeric" maxlength="6" placeholder="••••••" style="text-align:center;font-size:22px;letter-spacing:8px"><div id="apassErr" class="vh bad" style="margin-top:8px"></div></div>
+<div class="df"><button type="button" class="sec" id="apassCx">Cancel</button><button type="button" id="apassOk">✔ Open Admin Role</button></div></dialog>
+<dialog id="apassdlg" style="width:min(380px,94vw)"><div class="dh"><h2>🔑 Change Admin Passcode</h2></div>
+<div class="db"><div style="display:grid;gap:10px">
+ <div><label>CURRENT 6-DIGIT PASSCODE</label><input type="password" id="apOld" inputmode="numeric" maxlength="6" placeholder="••••••"></div>
+ <div><label>NEW 6-DIGIT PASSCODE</label><input type="password" id="apNew1" inputmode="numeric" maxlength="6" placeholder="6 digits"></div>
+ <div><label>CONFIRM NEW PASSCODE</label><input type="password" id="apNew2" inputmode="numeric" maxlength="6" placeholder="6 digits"></div>
+</div></div>
+<div class="df"><button type="button" class="sec" id="apCx">Cancel</button><button type="button" id="apSv">✔ Update Passcode</button></div></dialog>
 
 <dialog id="crop" style="width:min(380px,96vw)"><div class="dh"><h2>Photo — Passport Size</h2></div>
 <div class="db" style="text-align:center"><canvas id="cv" width="413" height="531" style="width:min(280px,80vw);aspect-ratio:413/531;border:1px solid #d5dce5;touch-action:none;cursor:grab;background:#fff"></canvas>
@@ -301,7 +317,8 @@ const SEED=[
 {"name":"Bhupendra","kit":[["HP","5CD550457q"],["HP","3CQ54301WC"],["EPSON","XCYL009298"],["Reputed Brand","YES"],["Reputed Brand","YES"],["Reputed Brand","YES"],["BIOENABLE","E201124113000734"],["LOGITECH","2606APSGNWF9"],["THALESH","D9RKHU05011"],["BIO ENABLE","193115P0YV09"],["FM","M250653450"],["BIO ENABLE","E101125054000597"],["Reputed Brand","YES"]]},
 {"name":"Tiwan Patel","kit":[["HP","5CD55021BP"],["HP","3CQ54301YK"],["EPSON","XCYL009172"],["Reputed Brand","YES"],["Reputed Brand","YES"],["Reputed Brand","YES"],["BIOENABLE","E201124113000672"],["LOGITECH","2606APK8FSS9"],["THALESH","D9RKHU04385"],["BIO ENABLE","522107P0YV09"],["FM","M250653539"],["BIO ENABLE","E101125054000575"],["Reputed Brand","YES"]]},
 {"name":"Manoj","kit":[["HP","5CD55021BH"],["HP","3CQ5420LV9"],["EPSON","XCYL009451"],["Reputed Brand","YES"],["Reputed Brand","YES"],["Reputed Brand","YES"],["BIOENABLE","E201124113000733"],["LOGITECH","2606APY8FYS9"],["THALESH","D9RKHU04984"],["BIO ENABLE","402C0CP0YV09"],["FM","M250679071"],["BIO ENABLE","E101125054000592"],["Reputed Brand","YES"]]}];
-const KEY='aadhaarOperators_v1',FKEY='aadhaarFields_v1',TKEY='aadhaarTrash_v1',PCKEY='aadhaarPdfCfg_v1',PINKEY='aadhaarPin_v1',SYKEY='aadhaarCloudUrl_v1';
+const KEY='aadhaarOperators_v1',FKEY='aadhaarFields_v1',TKEY='aadhaarTrash_v1',PCKEY='aadhaarPdfCfg_v1',PINKEY='aadhaarPin_v1',SYKEY='aadhaarCloudUrl_v1',APASSKEY='aadhaarAdminPass_v1';
+let ROLE='operator';
 const BLOCKS=["KAWARDHA","BODLA","PANDARIYA","SAHASPUR LOHARA"],TEHSILS=["KAWARDHA","PIPARIYA","BODLA","REMGAKHAR","PANDARIYA","KUNDA","KUKDUR","SAHASPUR LOHARA"];
 const STATIONS=["54263","54264","54265","54266","54267","54268","54269","54270","54271","54272","54273","54274","54275","54276","54277","54278","54281","54282","54283","54284","54285","54286","54287","54289","54291","54295","54296","54297","54298","54299","54300","54301","54302","54304","54305","54306","54307","54308","54309","54310","54311"],MACHINES=["INSYDE CORP.55B93690-E71B-4762-89B6-C2E490646BC3","INSYDE CORP.D72E5394-0C16-96F3-63A0-24D6CAFEFDBC","INSYDE CORP.015A523B-3095-7E71-F3FE-2240767DBCE4","INSYDE CORP.EF014C5A-EB08-7F37-51BC-88365A891085","INSYDE CORP.DA68C18D-E297-B22C-CB9D-0E22333A1A25","INSYDE CORP.B2349ECE-E464-24DF-E1ED-D4D5BD21DFBD","INSYDE CORP.7F1FC0C9-BB7B-B4B6-593E-DE471321BCA6","INSYDE CORP.EF68ADDB-8CEA-06A4-7F98-0F9F97A2BAD8","INSYDE CORP.9F3ADAD8-C05C-43D3-24A8-E6ED741ABB62","INSYDE CORP.A62F9C93-ED67-41F0-F87B-7414B1E09281","INSYDE CORP.689AC7E7-958D-8479-95E7-3F9F370BCF24","INSYDE CORP.DA0E3776-4A49-547E-2C46-DD626FA68452","INSYDE CORP.68B53870-49C8-28DE-2878-D96EF2354C2C","INSYDE CORP.F0705034-B64B-7FB9-E2A9-A29281A5AB8D","INSYDE CORP.754BC018-7FCB-FD48-E8AF-2F82BCF460E8","INSYDE CORP.3A2FE5BF-9DF1-DA92-9D36-562B14CC95A8","INSYDE CORP.B791CF52-2C46-DB92-1EDF-3493EDB06545","INSYDE CORP.09DA345E-D0BA-0006-0E8C-94357B2BCD60","INSYDE CORP.E7594BC1-49AA-6E06-FAF6-0EF7847CF929","INSYDE CORP.CEA1727C-8699-C55D-9824-B33289170CB8","INSYDE CORP.66ECFDE5-1B2C-5D81-F214-E3F2A676CCB4","INSYDE CORP.7F7BAFDA-9611-EC81-7F53-F1077EEA3FD7","INSYDE CORP.DF1F8BB7-608D-7CB7-F1B9-D3B783BAC2F0","INSYDE CORP.16AB9EBD-7D34-E03A-9C6B-4D3EEED277CF","INSYDE CORP.1003E14B-F9E3-16C0-F92A-B67BD2ECF5DE","INSYDE CORP.4B397FB4-FCBF-D04C-4443-BFEDDCC79F82","INSYDE CORP.55CFF49A-480D-BB23-8BAB-1570CCFD9EB6","INSYDE CORP.5529FEB0-8955-ED86-DBA7-BDD13B87989A","INSYDE CORP.24CAC306-B5BA-93A1-08E1-116B5EB700FB","INSYDE CORP.F133C584-82CC-2A0F-BE3F-B14CC3077AE1","INSYDE CORP.5F039BD8-DBE0-19C7-EAA9-1CAB3EE313F0","INSYDE CORP.BFFD021E-D805-D8EE-3668-988BC4F973AD","INSYDE CORP.6EB58777-612B-EB2C-E5F1-5A1D11E6EB6B","INSYDE CORP.4042F43C-02AE-13CA-0369-655E88614820","AMI25BBB602-CA98-48C6-1CC0-D048B49A3804","AMIFC5AA03D-940A-8EA6-8156-22333CBAC8B1","AMI6965944F-971D-69CF-33C6-1D9A482FE961","AMI2956D107-EE7B-8FD0-2D9D-1C97A650AE05","AMIF28F9035-444C-18C8-2FC3-9D7AE0937584","AMI3EA10233-1519-F79E-0BB9-F98296967E33","AMI90A7574E-7D81-F81A-2239-F2C1FF4285DF"];
 const OPIDS=["2084_S_KWDMATEPA","2084_S_KWDKAILSA","2084_S_KWDSAHPAR","2084_S_Rohitkuma","2084_S_Jitenpali","2084_S_Uttamkkwd","Rohk_GovKbdm","2084_S_Ashoksi","2084_S_moradhwaj","Birek_GovKbdm","2084_S_KWDBASKGU","2084_S_KWDKMRODM","2084_S_Gopichkwd","2084_S_Tiwanpate","2084_S_KWDPAHTIM","2084_S_Bhikhakwd","2084_S_KWDBHUSAU","2084_S_KWDUHAHUB","2084_S_KWDKUMMAN","Lokj_GovKbdm","2084_S_hemantsah","Pekls_GovKbdm","2084_S_KWDJAKMOH","Chhbp_GovKbdm","2084_S_mukeshkam","Pramdk_GovKbdm","2084_S_KWDHAVINU","2084_S_KWDRAVIGO","2084_S_Sureshkc","2084_S_Samimkhan","2084_S_KWDJAPOOS","2084_S_KWDPOOJKE","2084_S_KWDTANKPT","2084_S_Laxmikant","Ragss_GovKbdm","2084_S_Dusaheskw","2084_S_MALKANTNA","2084_S_laxmanpat","Narp_GovKbdm","2084_S_Rohitknir","2084_S_KWDKRDPAE","2084_S_Ramnarkwd","2084_S_KWDNISGUJ","Vindk_GovKbdm"],MOBILES=["9399027359","7898025930","9399544937","7999698085","9098915007","9981941597","9754957187","7509362929","8224838463","8719850351","9685926296","9179469891","7224976787","7869062750","7772949353","9993089389","9993493774","9131356129","7509374665","9755710644","8821826690","9179446014","7771884947","9981337681","8319885580","8349231888","7697479412","6261565940","9691161144","9630869401","8085038505","7489498396","7898775728","9424137277","9406208005","9993224668","8817911400","8463072057","8234871052","7898369707","9754968685","7898280532","9516654010","9981697769"],KLOCS=["GRAM PANCHAYAT TARGAON JUNGLE","JANPAD PANCHAYAT S LOHARA","NAGAR PANCHAYAT S LOHARA","GRAM PANCHAYAT KODVAGODAN","GRAM PANCHAYAT CHILPHI","TEHSIL OFFICE KUKDUR","GRAM PANCHAYAT KOSMONDA","GRAM PANCHAYAT DAMAPUR","GRAM PANCHAYAT KOYLARI","GRAM PANCHAYAT SINGHANPURI JUNGLE","GRAM PANCHAYAT PODI","NAGAR PALIKA PANDARIYA","GRAM PANCHAYAT BHAVAN MAHLI","GRAM PANCHAYAT BHAVAN CHIKHALI","GRAM PANCHAYAT JHALMALA","GRAM PANCHAYAT BHAVAN KHARA","GRAM PANCHAYAT BHAVAN UDIYA KALA","GRAM PANCHAYAT BHAVAN BHAGUTOLA","GRAM PANCHAYAT BHAVAN BIRKONA","GRAM PANCHAYAT BHAVAN DASHRANGPUR","GRAM PANCHAYAT BHAVAN RUSE","GRAM PANCHAYAT BHAVAN RANVEERPUR","JANPAD PANCHAYAT KAWARDHA","GRAM PANCHAYAT BHAVAN BHONDA","JANPAD PANCHAYAT BODLA","NAGAR PANCHAYAT BODLA","SDM OFFICE BODLA","GRAM PANCHAYAT BAIJALPUR BODLA","GRAM PANCHAYAT BIDORA S LOHARA","NAGAR PALIKA KAWARDHA","COLLECTOR OFFICE KAWARDHA","DEO OFFICE KAWARDHA","TEHSIL OFFICE KAWARDHA","TEHSIL OFFICE RENGAKHAR KALA","NAGAR PANCHAYAT PIPARIYA","NAGAR PANCHAYAT INDOURI","TEHSIL OFFICE PIPARIYA","SDM OFFICE S LOHARA","TEHSIL OFFICE S LOHARA","TEHSIL OFFICE KUNDA","JANPAD PANCHAYAT PANDARIYA","TEHSIL OFFICE PANDARIYA","SDM OFFICE PANDARIYA","NAGAR PANCHAYAT PANDATARI"],NSITS=["NS835926","NS756563","NS823039","NS821023","NS870134","NS841533","NS912642","NS766864","NS784759","NS760905","NS824209","NS833212","NS833241","NS813727","NS833371","NS833344","NS841902","NS701753","NS114539","NS757641","NS930488","NS786213","NS857180","NS822437","NS817421","NS766731","NS855682","NS871689","NS763848","NS915724","NS856692","NS839287","NS917156","NS820756","NS912597","NS755768","NS918995","NS842926","NS760787","NS766204","NS817711","NS873839","NS869204","NS912631"];
@@ -360,6 +377,34 @@ let _db=null;
 function idb(){return _db||(_db=new Promise((res,rej)=>{try{const r=indexedDB.open('aadhaarAtt',1);r.onupgradeneeded=()=>r.result.createObjectStore('a');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}}))}
 async function idbDo(mode,fn){const d=await idb();return new Promise((res,rej)=>{const t=d.transaction('a',mode),rq=fn(t.objectStore('a'));t.oncomplete=()=>res(rq&&rq.result);t.onerror=()=>rej(t.error)})}
 const attPut=(id,b)=>idbDo('readwrite',s=>s.put(b,id)),attGet=id=>idbDo('readonly',s=>s.get(id)),attDel=id=>idbDo('readwrite',s=>s.delete(id));
+function stripMedia(arr){
+ return arr.map(o=>{const c={...o};
+  if(c.id){
+   if(c.photo&&c.photo.startsWith('data:')){attPut('ph:'+c.id,c.photo).catch(()=>{});c.photo='__idb__'}else if(!c.photo){attDel('ph:'+c.id).catch(()=>{});c.photo=''}
+   if(c.sign&&c.sign.startsWith('data:')){attPut('sg:'+c.id,c.sign).catch(()=>{});c.sign='__idb__'}else if(!c.sign){attDel('sg:'+c.id).catch(()=>{});c.sign=''}
+  }
+  return c});
+}
+async function ensureMedia(o){
+ if(!o||!o.id)return o;
+ if(o.photo==='__idb__'){try{o.photo=(await attGet('ph:'+o.id))||''}catch(_){o.photo=''}}
+ if(o.sign==='__idb__'){try{o.sign=(await attGet('sg:'+o.id))||''}catch(_){o.sign=''}}
+ return o;
+}
+async function hydrateMedia(){
+ let mig=0;
+ for(const arr of [data,trash]){
+  for(const o of arr){
+   if(!o.id)continue;
+   if(o.photo&&o.photo.startsWith('data:')){try{await attPut('ph:'+o.id,o.photo);mig=1}catch(_){}}
+   else if(o.photo==='__idb__'){try{o.photo=(await attGet('ph:'+o.id))||''}catch(_){o.photo=''}}
+   if(o.sign&&o.sign.startsWith('data:')){try{await attPut('sg:'+o.id,o.sign);mig=1}catch(_){}}
+   else if(o.sign==='__idb__'){try{o.sign=(await attGet('sg:'+o.id))||''}catch(_){o.sign=''}}
+  }
+ }
+ if(mig){persist();saveTrash()}
+ render();updateMeter();
+}
 const $=id=>document.getElementById(id);
 const IMPORT_DEV8=[{"id":"dev8-1","name":"GAJENDRA SAHU","photo":"","kit":[["HP","5CG1200GRB"],["AOC","EG7OSWDN5AOC"],["HP","CN1ADCD37C"],["NA","NA"],["REPUTED BRAND","NA"],["REPUTED BRAND","NA"],["IRI MAGIC","DF0059000011961A"],["HP","2W00121081009056"],["THALES","F5RIET01188"],["GNSS","1871000928"],["NA","NA"],["NA","NA"],["REPUTED BRAND","NA"]]},{"id":"dev8-2","name":"MAHENDRA KURRE","photo":"","kit":[["HP","5CG1200G7HF"],["AOC","AOCITF2M3450790"],["HP","CN1AD6D29C"],["NA","NA"],["REPUTED BRAND","NA"],["REPUTED BRAND","NA"],["IRI MAGIC","DF0059000011956A"],["HP","WC003086"],["THALES","F5RIET01378"],["GNSS","1871000932"],["NA","NA"],["NA","NA"],["REPUTED BRAND","NA"]]},{"id":"dev8-3","name":"UMEDLAL SAHU","photo":"","kit":[["HP","5CG1200GK1"],["AOC","AOCWITF2M3001909"],["HP","CN1AD6D39N"],["NA","NA"],["REPUTED BRAND","NA"],["REPUTED BRAND","NA"],["IRI MAGIC","DF0059000011963A"],["HP","WC003088"],["THALES","F5RIET01689"],["GNSS","1871000942"],["NA","NA"],["NA","NA"],["REPUTED BRAND","NA"]]},{"id":"dev8-4","name":"HAFFIZUDIN KHAN","photo":"","kit":[["HP","5CG1200GRQ"],["AOC","AOCWITF2M3001932"],["HP","CN1AD6D36D"],["NA","NA"],["REPUTED BRAND","NA"],["REPUTED BRAND","NA"],["IRI MAGIC","DF0059000011958A"],["HP","WC003087"],["THALES","F5RIET01949"],["GNSS","1871000920"],["NA","NA"],["NA","NA"],["REPUTED BRAND","NA"]]},{"id":"dev8-5","name":"AARTI GUPTA","photo":"","kit":[["HP","5CG1200GLB"],["AOC","AOCWITF2M3201779"],["HP","CN1AD6D29G"],["NA","NA"],["REPUTED BRAND","NA"],["REPUTED BRAND","NA"],["IRI MAGIC","DF0059000011955A"],["HP","WC003043"],["THALES","F5RIET01824"],["GNSS","1871000962"],["NA","NA"],["NA","NA"],["REPUTED BRAND","NA"]]},{"id":"dev8-6","name":"MAHENDRA MATHALE","photo":"","kit":[["HP","5CG1200G7M"],["AOC","AOCWITF2M3001934"],["HP","CN1AD6D2T8"],["NA","NA"],["REPUTED BRAND","NA"],["REPUTED BRAND","NA"],["IRI MAGIC","DF0059000011954A"],["HP","WC003093"],["THALES","F5RIET01374"],["GNSS","1871000750"],["NA","NA"],["NA","NA"],["REPUTED BRAND","NA"]]},{"id":"dev8-7","name":"GOPAL RAM SAHU","photo":"","kit":[["HP","5CG1200C5"],["AOC","AOCITF2M3450017"],["HP","CN1AD6D2SV"],["NA","NA"],["REPUTED BRAND","NA"],["REPUTED BRAND","NA"],["IRI MAGIC","DF0059000011959A"],["HP","WC003084"],["THALES","F5RIET01386"],["GNSS","1871000954"],["NA","NA"],["NA","NA"],["REPUTED BRAND","NA"]]},{"id":"dev8-8","name":"ANIL DAS PATHE","photo":"","kit":[["HP","5CG1200GBL"],["AOC","AOCWITF2M3001919"],["HP","CN1AD6D2SJ"],["NA","NA"],["REPUTED BRAND","NA"],["REPUTED BRAND","NA"],["IRI MAGIC","DF0059000011960A"],["HP","WC003038"],["THALES","F5RIET01173"],["GNSS","1871001102"],["NA","NA"],["NA","NA"],["REPUTED BRAND","NA"]]}];
 function applyImports(){let k='aadhaarImp_dev8',done=0;try{done=localStorage.getItem(k)}catch(_){}if(done)return 0;
@@ -368,9 +413,9 @@ function applyImports(){let k='aadhaarImp_dev8',done=0;try{done=localStorage.get
 function load(){try{const s=localStorage.getItem(KEY);if(s){data=JSON.parse(s);return}}catch(e){}data=JSON.parse(JSON.stringify(SEED));persist()}
 function loadTrash(){try{const s=JSON.parse(localStorage.getItem(TKEY)||'[]');const cut=Date.now()-30*86400000;
  const keep=s.filter(x=>!x.deletedAt||new Date(x.deletedAt).getTime()>cut);
- s.filter(x=>x.deletedAt&&new Date(x.deletedAt).getTime()<=cut).forEach(x=>(x.atts||[]).forEach(a=>attDel(a.key).catch(()=>{})));
+ s.filter(x=>x.deletedAt&&new Date(x.deletedAt).getTime()<=cut).forEach(x=>{if(x.id){attDel('ph:'+x.id).catch(()=>{});attDel('sg:'+x.id).catch(()=>{})}(x.atts||[]).forEach(a=>attDel(a.key).catch(()=>{}))});
  trash=keep;if(keep.length!==s.length)saveTrash()}catch(_){trash=[]}}
-const saveTrash=()=>{try{localStorage.setItem(TKEY,JSON.stringify(trash))}catch(_){};$('trb').textContent=`🗑 Trash (${trash.length})`};
+const saveTrash=()=>{try{localStorage.setItem(TKEY,JSON.stringify(stripMedia(trash)))}catch(_){};$('trb').textContent=`🗑 Trash (${trash.length})`};
 const UP=v=>String(v||'').toUpperCase();
 const NORM=v=>String(v||'').trim().replace(/\s+/g,' ').toUpperCase();
 const SKIP_SN=new Set(['','NA','N/A','YES','NO','NG','NOT GIVEN','1','NIL','-']);
@@ -381,14 +426,14 @@ function ensureIds(){let ch=0;data.forEach(o=>{if(!o.id){o.id=uid();ch=1}
  FIELDS.forEach(f=>{const u=KEEP(f)?String(o[f]||''):UP(o[f]);if(u!==(o[f]||'')){o[f]=u;ch=1}});
  (o.kit||[]).forEach(r=>[0,1].forEach(j=>{const u=UP(r[j]);if(u!==r[j]){r[j]=u;ch=1}}))});if(ch)persist()}
 document.addEventListener('input',e=>{const t=e.target;if(t.tagName=='INPUT'&&t.type=='text'&&!t.dataset.nc){const a=t.selectionStart,b=t.selectionEnd,u=t.value.toUpperCase();if(u!==t.value){t.value=u;try{t.setSelectionRange(a,b)}catch(_){}}}});
-function persist(){try{localStorage.setItem(KEY,JSON.stringify(data));updateMeter()}catch(e){alert('Could not save (storage may be full). Please take a backup.')}}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(stripMedia(data)));updateMeter()}catch(e){alert('Could not save (storage may be full). Please take a backup.')}}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function fixCase(){let ch=0;SCH.forEach(f=>{if(!f.nc||!f.o)return;const m={};f.o.forEach(x=>{m[String(x).toUpperCase()]=x});
  data.forEach(o=>{const v=o[f.k];if(v){const t=m[String(v).toUpperCase()];if(t&&t!==v){o[f.k]=t;ch=1}}})});if(ch)persist()}
-const vKey=()=>{const f=SCH.find(x=>x.k!='nsvalid'&&/valid/i.test(x.l))||SCH.find(x=>x.k=='nsvalid');return f&&f.k};
+const vKey=()=>{const f=SCH.find(x=>x.k=='nsvalid')||SCH.find(x=>/valid/i.test(x.l));return f&&f.k};
 function applyValidity(){const k=vKey();if(!k)return;const f=SCH.find(x=>x.k==k);
  if(k=='nsvalid'){if(!f.rn)f.l='NSEIT CERTIFICATE VALIDITY'}
- else if(hasF('nsvalid')){data.forEach(o=>{if(o.nsvalid)o[k]=o.nsvalid;delete o.nsvalid});SCH=SCH.filter(x=>x.k!='nsvalid');if(!DELK.includes('nsvalid')){DELK.push('nsvalid');saveDel()}persist()}
+ else{const other=SCH.find(x=>x.k!='nsvalid'&&/valid/i.test(x.l));if(other){data.forEach(o=>{if(!o.nsvalid&&o[other.k])o.nsvalid=o[other.k]});}}
  saveSchema()}
 function applyScreenshotFields(){
  const add=(k,l,after,afterRx,rx)=>{
@@ -406,6 +451,28 @@ function applyScreenshotFields(){
  SCH.forEach(f=>{f.l=UP(f.l);if(f.pl)f.pl=UP(f.pl)});
  saveSchema();
 }
+function syncFmtOnce(){
+ const mk='aadhaarFmtSync2';try{if(localStorage.getItem(mk))return}catch(_){}
+ if(DELK.includes('nsvalid')){DELK=DELK.filter(x=>x!=='nsvalid');saveDel()}
+ const altV=SCH.find(x=>x.k!=='nsvalid'&&/valid/i.test(x.l));
+ if(altV){data.forEach(o=>{if(!o.nsvalid&&o[altV.k])o.nsvalid=o[altV.k]});if(!hasF('nsvalid'))SCH=SCH.filter(x=>x.k!==altV.k)}
+ const byK=new Map(SCH.map(f=>[f.k,f])),used=new Set(),out=[];
+ DEFSCH.forEach(d=>{
+  if(DELK.includes(d.k))return;
+  const ex=byK.get(d.k);
+  if(ex){
+   if(!ex.rn){ex.l=d.l;if(d.pl)ex.pl=d.pl;else delete ex.pl}
+   if(d.w)ex.w=1;else delete ex.w;
+   out.push(ex);used.add(d.k);
+  }else out.push(JSON.parse(JSON.stringify(d)));
+ });
+ SCH.forEach(f=>{if(!used.has(f.k))out.push(f)});
+ SCH=out;saveSchema();
+ NSX.forEach(([id,name,short,no,valid])=>{const by=n=>n&&data.find(d=>UP(d.name).trim()===n);
+  const o=data.find(d=>UP(d.opid)===UP(id))||by(name)||by(short);if(o&&!o.nsvalid)o.nsvalid=valid});
+ persist();
+ try{localStorage.setItem(mk,'1')}catch(_){}
+}
 function parseD(s){s=String(s||'').trim();let m,y,mo,d;
  if(m=s.match(/^(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{4}|\d{2})$/)){d=+m[1];mo=+m[2];y=+m[3];if(y<100)y+=2000}
  else if(m=s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/)){y=+m[1];mo=+m[2];d=+m[3]}else return null;
@@ -416,6 +483,7 @@ function valState(o){const t=parseD(o[vKey()]);if(!t)return '';
  return t<=lim?' expiring':''}
 const missArr=o=>[!o.photo&&'Photo',hasF('kendra')&&!o.kendra&&'Kendra',hasF('block')&&!o.block&&'Block',hasF('tehsil')&&!o.tehsil&&'Tehsil'].filter(Boolean);
 function waHref(o){
+ if(ROLE!=='admin')return '';
  const m=String(o.mobile||'').replace(/\D/g,'').slice(-10);if(m.length!==10)return '';
  const miss=missArr(o),vs=valState(o),vd=o[vKey()]||'';
  const pts=[`Namaste ${o.name||'Operator'} ji,`];
@@ -462,9 +530,10 @@ function render(){
  const cols=[['name','OPERATOR NAME'],['kendra','AADHAAR KENDRA'],['opid','OPERATOR ID'],['block','BLOCK'],['tehsil','TEHSIL']].filter(c=>hasF(c[0])).map(c=>{const f=SCH.find(x=>x.k==c[0]);return[c[0],f.rn?f.l:c[1]]});
  const ar=k=>sortCol===k?(sortDir>0?' ▲':' ▼'):'';
  const allChk=list.length&&list.every(o=>selIds.has(o.id))?' checked':'';
- $('tb').parentNode.tHead.innerHTML=`<tr><th><input type="checkbox" id="chkall" title="Select all filtered"${allChk}></th><th class="srt" data-s="idx">#${ar('idx')}</th><th>Photo</th>`+cols.map(c=>`<th class="srt" data-s="${c[0]}">${c[1]}${ar(c[0])}</th>`).join('')+`<th>Kit</th><th class="srt" data-s="savedAt">Last Saved${ar('savedAt')}</th><th>Action</th></tr>`;
+ $('tb').parentNode.tHead.innerHTML=`<tr><th><input type="checkbox" id="chkall" title="Select all filtered"${allChk}></th><th class="srt" data-s="idx">#${ar('idx')}</th><th>Photo</th>`+cols.map(c=>`<th class="srt" data-s="${c[0]}">${c[1]}${ar(c[0])}</th>`).join('')+`<th>Kit</th><th class="srt" data-s="savedAt">Last Saved${ar('savedAt')}</th><th class="adm-only">Action</th></tr>`;
  $('tb').innerHTML=list.map(o=>{const i=data.indexOf(o),miss=missArr(o),wa=waHref(o);
-  return `<tr class="row${valState(o)}" data-i="${i}"><td><input type="checkbox" class="rchk" data-id="${esc(o.id)}"${selIds.has(o.id)?' checked':''}></td><td>${i+1}</td><td>${o.photo?`<img class="thumb" src="${o.photo}">`:'<div class="thumb ph0">No<br>photo</div>'}</td>${cols.map(c=>c[0]=='name'?`<td><b>${esc(o.name)}</b></td>`:`<td>${esc(o[c[0]])}</td>`).join('')}<td>${miss.length?`<span class="miss">Pending: ${miss.join(', ')}</span>`:'<span class="okc">✔ Complete</span>'}${o.atts&&o.atts.length?' <span title="'+esc(o.atts.map(a=>a.name).join(', '))+'">📎'+(o.atts.length>1?o.atts.length:'')+'</span>':''}</td><td style="white-space:nowrap;font-size:12px">${o.savedAt?esc(fmtDT(o.savedAt)):'—'}</td><td>${wa?`<a class="wab" href="${wa}" target="_blank" title="WhatsApp Reminder">💬</a>`:''}</td></tr>`}).join('')||`<tr><td colspan="${cols.length+6}" style="text-align:center;color:#667587;padding:24px">No operators found</td></tr>`;
+  const phHtml=!o.photo?'<div class="thumb ph0">No<br>photo</div>':(o.photo==='__idb__'?'<div class="thumb ph0">…</div>':`<img class="thumb" src="${o.photo}">`);
+  return `<tr class="row${valState(o)}" data-i="${i}"><td><input type="checkbox" class="rchk" data-id="${esc(o.id)}"${selIds.has(o.id)?' checked':''}></td><td>${i+1}</td><td>${phHtml}</td>${cols.map(c=>c[0]=='name'?`<td><b>${esc(o.name)}</b></td>`:`<td>${esc(o[c[0]])}</td>`).join('')}<td>${miss.length?`<span class="miss">Pending: ${miss.join(', ')}</span>`:'<span class="okc">✔ Complete</span>'}${o.atts&&o.atts.length?' <span title="'+esc(o.atts.map(a=>a.name).join(', '))+'">📎'+(o.atts.length>1?o.atts.length:'')+'</span>':''}</td><td style="white-space:nowrap;font-size:12px">${o.savedAt?esc(fmtDT(o.savedAt)):'—'}</td><td class="adm-only">${wa?`<a class="wab" href="${wa}" target="_blank" title="WhatsApp Reminder">💬</a>`:''}</td></tr>`}).join('')||`<tr><td colspan="${cols.length+6}" style="text-align:center;color:#667587;padding:24px">No operators found</td></tr>`;
  updBulkBar();
 }
 document.querySelector('table.list thead').onclick=e=>{
@@ -475,12 +544,12 @@ document.querySelector('table.list thead').onclick=e=>{
 $('fclr').onclick=()=>{['fblk','fteh','floc','fperm','fval','fcomp'].forEach(id=>$(id).value='');$('q').value='';render()};
 $('bksel').onclick=()=>{filteredList().forEach(o=>selIds.add(o.id));render()};
 $('bkclr').onclick=()=>{selIds.clear();render()};
-$('bkxl').onclick=()=>{const sel=data.filter(o=>selIds.has(o.id));if(!sel.length)return;
+$('bkxl').onclick=()=>{if(ROLE!=='admin')return alert('Admin access required.');const sel=data.filter(o=>selIds.has(o.id));if(!sel.length)return;
  const head=['SR NO',...SCH.map(f=>UP(f.l)),'PHOTO UPLOADED'];DEVICES.forEach(d=>head.push(d+' - MODEL',d+' - SERIAL'));
  const rows=sel.map((o,i)=>[i+1,...SCH.map(f=>o[f.k]||''),o.photo?'Yes':'No',...DEVICES.flatMap((_,k)=>[o.kit?.[k]?.[0]||'',o.kit?.[k]?.[1]||''])]);
  downloadXlsx(head,rows,'Selected_Operators.xlsx')};
-$('bkze').onclick=()=>makeBulkPdfZip(true,data.filter(o=>selIds.has(o.id)));
-$('bkzn').onclick=()=>makeBulkPdfZip(false,data.filter(o=>selIds.has(o.id)));
+$('bkze').onclick=()=>{if(ROLE!=='admin')return alert('Admin access required.');makeBulkPdfZip(true,data.filter(o=>selIds.has(o.id)))};
+$('bkzn').onclick=()=>{if(ROLE!=='admin')return alert('Admin access required.');makeBulkPdfZip(false,data.filter(o=>selIds.has(o.id)))};
 $('bkdel').onclick=()=>{const sel=data.filter(o=>selIds.has(o.id));if(!sel.length)return;
  if(!confirm(`Move ${sel.length} selected operator(s) to Trash?`))return;
  const now=new Date().toISOString();
@@ -547,8 +616,9 @@ function renderKitLog(){
   +curKitLog.map((x,i)=>`<div class="klogi"><span><b>${esc(x.dt)}</b> · <b>${esc(x.dev)}</b>: ${esc(x.os||'—')} → <b>${esc(x.ns||'—')}</b>${x.note?' ('+esc(x.note)+')':''}</span><button type="button" class="fx" data-kldel="${i}" title="Remove entry">✕</button></div>`).join('')+`</details>`;
 }
 $('klogw').onclick=e=>{const b=e.target.closest('[data-kldel]');if(!b)return;curKitLog.splice(+b.dataset.kldel,1);renderKitLog();autoCheck()};
-function openEd(i){
+async function openEd(i){
  cur=i;const o=i==null?{name:'',kit:DEVICES.map(()=>['','']),photo:'',kitLog:[]}:data[i];
+ if(i!=null)await ensureMedia(o);
  curKitLog=JSON.parse(JSON.stringify(o.kitLog||[]));
  $('dt').textContent=i==null?'New Operator':'Edit: '+o.name;
  renderFields(o);
@@ -778,17 +848,59 @@ let sign='';
 function setSign(p){sign=p;autoCheck();$('sgv').innerHTML=p?`<img src="${p}">`:'Signature<br>Click here'}
 $('sgv').onclick=$('sgu').onclick=()=>$('sgf').click();
 $('sgd').onclick=()=>setSign('');
+function cleanSignImg(im,forceBg){
+ const[w0,h0]=dims(im),k=Math.min(1,450/w0,260/h0),w=Math.max(1,Math.round(w0*k)),h=Math.max(1,Math.round(h0*k));
+ const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');
+ if(forceBg){x.fillStyle='#fff';x.fillRect(0,0,w,h)}
+ x.drawImage(im,0,0,w,h);
+ const d=x.getImageData(0,0,w,h),p=d.data;
+ let trans=0;for(let i=3;i<p.length;i+=16)if(p[i]<200)trans++;
+ const hasAlpha=!forceBg&&trans>(p.length/16)*0.08;
+ if(!hasAlpha){
+  const bs=Math.max(20,Math.round(Math.max(w,h)/10)),gw=Math.ceil(w/bs),gh=Math.ceil(h/bs),grid=new Float32Array(gw*gh);
+  for(let gy=0;gy<gh;gy++)for(let gx=0;gx<gw;gx++){
+   const ys=gy*bs,ye=Math.min(h,ys+bs),xs=gx*bs,xe=Math.min(w,xs+bs),arr=[];
+   for(let py=ys;py<ye;py+=2)for(let px=xs;px<xe;px+=2){const idx=(py*w+px)*4;arr.push(.299*p[idx]+.587*p[idx+1]+.114*p[idx+2])}
+   arr.sort((a,b)=>a-b);grid[gy*gw+gx]=arr.length?arr[Math.floor(arr.length*.85)]:240;
+  }
+  for(let py=0;py<h;py++)for(let px=0;px<w;px++){
+   const gx=px/bs-.5,gy=py/bs-.5,xA=Math.max(0,Math.min(gw-1,Math.floor(gx))),yA=Math.max(0,Math.min(gh-1,Math.floor(gy))),
+         xB=Math.min(gw-1,xA+1),yB=Math.min(gh-1,yA+1),fx=Math.max(0,Math.min(1,gx-xA)),fy=Math.max(0,Math.min(1,gy-yA));
+   const bg=(grid[yA*gw+xA]*(1-fx)+grid[yA*gw+xB]*fx)*(1-fy)+(grid[yB*gw+xA]*(1-fx)+grid[yB*gw+xB]*fx)*fy;
+   const idx=(py*w+px)*4,r=p[idx],g=p[idx+1],b=p[idx+2],lum=.299*r+.587*g+.114*b,sat=Math.max(r,g,b)-Math.min(r,g,b);
+   const ink=(bg-lum)+sat*0.55;
+   if(ink<=22){p[idx+3]=0}
+   else if(ink<46){p[idx+3]=Math.round(255*(ink-22)/24)}
+   else{p[idx+3]=255}
+  }
+ }
+ let x0=w,y0=h,x1=0,y1=0;
+ for(let py=0;py<h;py++)for(let px=0;px<w;px++){
+  const idx=(py*w+px)*4;if(p[idx+3]<65)continue;
+  const nb=(px>0&&p[idx-4+3]>40)||(px<w-1&&p[idx+4+3]>40)||(py>0&&p[idx-w*4+3]>40)||(py<h-1&&p[idx+w*4+3]>40);
+  if(!nb){p[idx+3]=0;continue}
+  if(px<x0)x0=px;if(px>x1)x1=px;if(py<y0)y0=py;if(py>y1)y1=py;
+ }
+ if(x1<=x0||y1<=y0)return null;
+ x.putImageData(d,0,0);
+ const m=6;x0=Math.max(0,x0-m);y0=Math.max(0,y0-m);x1=Math.min(w-1,x1+m);y1=Math.min(h-1,y1+m);
+ const o=document.createElement('canvas');o.width=x1-x0+1;o.height=y1-y0+1;
+ o.getContext('2d').drawImage(c,x0,y0,o.width,o.height,0,0,o.width,o.height);
+ return o.toDataURL('image/png');
+}
 $('sgf').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
- try{const im=await loadImg(f),[w0,h0]=dims(im),k=Math.min(1,900/w0),w=Math.round(w0*k),h=Math.round(h0*k);
-  const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.drawImage(im,0,0,w,h);
-  const d=x.getImageData(0,0,w,h),p=d.data;let x0=w,y0=h,x1=0,y1=0;
-  for(let i=0;i<p.length;i+=4){const lum=.299*p[i]+.587*p[i+1]+.114*p[i+2];
-   if(p[i+3]<10||lum>205){p[i+3]=0}else{if(lum>150)p[i+3]=Math.round(255*(205-lum)/55);const j=i/4,px=j%w,py=(j/w)|0;if(px<x0)x0=px;if(px>x1)x1=px;if(py<y0)y0=py;if(py>y1)y1=py}}
-  if(x1<=x0||y1<=y0){alert('No signature found in this photo. Please upload a signature written with a dark pen on white paper.');return}
-  x.putImageData(d,0,0);const m=6;x0=Math.max(0,x0-m);y0=Math.max(0,y0-m);x1=Math.min(w-1,x1+m);y1=Math.min(h-1,y1+m);
-  const o=document.createElement('canvas');o.width=x1-x0+1;o.height=y1-y0+1;o.getContext('2d').drawImage(c,x0,y0,o.width,o.height,0,0,o.width,o.height);
-  setSign(o.toDataURL('image/png'))}
+ try{const out=cleanSignImg(await loadImg(f),false);
+  if(!out){alert('No signature found in this photo. Please upload a signature written with a dark pen on white paper.');return}
+  setSign(out)}
  catch(_){alert('This photo could not be opened. Please upload a JPG/PNG.')}};
+$('sgc').onclick=async()=>{
+ if(!sign)return alert('Please upload a signature first.');
+ try{const im=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=sign});
+  const out=cleanSignImg(im,true);
+  if(!out)return alert('No signature found.');
+  setSign(out)}
+ catch(_){alert('Could not clean signature.')}
+};
 const PW=413,PH=531;let ci=null,cz=1,cx=0,cy=0,cbase=1,drag=null;
 const cv=$('cv'),cc=cv.getContext('2d');
 function loadImg(f){return new Promise((res,rej)=>{
@@ -830,7 +942,7 @@ function setMode(a){AUTO=a;try{localStorage.setItem('aadhaarSaveMode',a?'auto':'
 $('smb').onclick=$('amb').onclick=()=>setMode(!AUTO);
 function markSaved(o){const t=new Date().toISOString();o.savedAt=t;try{localStorage.setItem('aadhaarLastSave',t)}catch(_){}setMS();return t}
 const stateSig=()=>JSON.stringify([FIELDS.map(k=>{const e=$(k);return e?e.value:''}),[...document.querySelectorAll('#kb input')].map(i=>i.value),photo.length,sign.length,atl.map(a=>a.t+(a.key||'new')+(a.meta&&a.meta.name)),curKitLog]);
-const persistQ=()=>{try{localStorage.setItem(KEY,JSON.stringify(data));updateMeter();return true}catch(e){return false}};
+const persistQ=()=>{try{localStorage.setItem(KEY,JSON.stringify(stripMedia(data)));updateMeter();return true}catch(e){return false}};
 const setAS=t=>{const e=$('as');if(e)e.textContent=t};
 function autoCheck(){if(!$('dlg').open||asOff)return;const dirty=stateSig()!==lastSig;
  if(!AUTO){setAS(dirty?'● Unsaved changes — press Save':openMsg(cur==null,cur==null?null:data[cur]));return}
@@ -876,7 +988,7 @@ $('tb').onclick=e=>{
  if(e.target.closest('input,button,a,label'))return;
  const r=e.target.closest('tr.row');if(r)openEd(+r.dataset.i)};
 $('q').oninput=render;
-$('wao').onclick=()=>{const o=curOp(),h=waHref(o);if(!h)return alert('Enter a valid 10-digit Mobile Number first.');window.open(h,'_blank')};
+$('wao').onclick=()=>{if(ROLE!=='admin')return alert('Admin access required.');const o=curOp(),h=waHref(o);if(!h)return alert('Enter a valid 10-digit Mobile Number first.');window.open(h,'_blank')};
 function dl(name,mime,txt){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:mime}));a.download=name;a.click()}
 function exportTable(){
  const head=['SR NO',...SCH.map(f=>UP(f.l)),'PHOTO UPLOADED'];
@@ -886,6 +998,7 @@ function exportTable(){
  const txt=new Set();SCH.forEach((f,i)=>{if(f.t=='num'||f.num)txt.add(i+1)});for(let c=base+1;c<head.length;c+=2)txt.add(c);
  return{head,rows,txt}}
 $('csv').onclick=()=>{
+ if(ROLE!=='admin')return alert('Admin access required.');
  const{head,rows,txt}=exportTable();
  const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
  const t=[head,...rows].map((r,ri)=>r.map((v,ci)=>ri>0&&txt.has(ci)&&v?`="${String(v).replace(/"/g,'')}"`:q(v)).join(',')).join('\r\n');
@@ -914,6 +1027,7 @@ async function makeZip(files,mime){
 const xe=s=>{let t=String(s??'');if(t.toWellFormed)t=t.toWellFormed();return t.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F\uFFFE\uFFFF]/g,'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')};
 const colL=n=>{let s='';n++;while(n>0){const m=(n-1)%26;s=String.fromCharCode(65+m)+s;n=Math.floor((n-1)/26)}return s};
 async function downloadXlsx(head,rows,fname){
+ if(ROLE!=='admin')return alert('Admin access required.');
  if(typeof XLSX!=='undefined'){
   const aoa=[head,...rows].map(r=>r.map(v=>(typeof v=='number'&&isFinite(v))?v:String(v??'')));
   const ws=XLSX.utils.aoa_to_sheet(aoa);
@@ -945,12 +1059,14 @@ async function downloadXlsx(head,rows,fname){
   {name:'xl/worksheets/sheet1.xml',data:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="${ns}"><dimension ref="${dim}"/><sheetViews><sheetView tabSelected="1" workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/><selection pane="bottomLeft" activeCell="A2" sqref="A2"/></sheetView></sheetViews><sheetFormatPr defaultRowHeight="15"/><cols>${cols}</cols><sheetData>${sheetRows}</sheetData></worksheet>`}];
  const b=await makeZip(files,'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
  const u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=fname;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}
-$('xl').onclick=()=>{const{head,rows}=exportTable();downloadXlsx(head,rows,'Operator_Kit_Details.xlsx')};
+$('xl').onclick=()=>{if(ROLE!=='admin')return alert('Admin access required.');const{head,rows}=exportTable();downloadXlsx(head,rows,'Operator_Kit_Details.xlsx')};
 $('xlf').onclick=()=>{
+ if(ROLE!=='admin')return alert('Admin access required.');
  const head=['SR NO',...SCH.map(f=>UP(f.l))];
  const rows=data.map((o,i)=>[i+1,...SCH.map(f=>o[f.k]||'')]);
  downloadXlsx(head,rows,'Operator_Form_Details.xlsx')};
 $('xlo').onclick=()=>{
+ if(ROLE!=='admin')return alert('Admin access required.');
  if(!$('name').value.trim())return alert('Please enter the OPERATOR NAME first');
  const o=curOp(),head=['SR NO',...SCH.map(f=>UP(f.l))],rows=[[1,...SCH.map(f=>o[f.k]||'')]] ;
  downloadXlsx(head,rows,safe(o.name)+'_Details.xlsx')};
@@ -1094,7 +1210,7 @@ $('iok').onclick=()=>{
  alert(`Excel import complete: ${upd} operator(s) updated, ${add} added.`)};
 
 const b2d=b=>new Promise(r=>{const f=new FileReader;f.onload=()=>r(f.result);f.readAsDataURL(b)});
-async function doBackup(){const out=[];for(const o of data){const c={...o};if(o.atts&&o.atts.length){c.attsData={};for(const a of o.atts){try{const b=await attGet(a.key);if(b)c.attsData[a.key]=await b2d(b)}catch(_){}}}out.push(c)}
+async function doBackup(){const out=[];for(const o of data){await ensureMedia(o);const c={...o};if(o.atts&&o.atts.length){c.attsData={};for(const a of o.atts){try{const b=await attGet(a.key);if(b)c.attsData[a.key]=await b2d(b)}catch(_){}}}out.push(c)}
  dl('operators_backup_'+new Date().toISOString().slice(0,16).replace(/[:T]/g,'-')+'.json','application/json',JSON.stringify({fields:SCH,devices:DEVICES,attTypes:ATYPES,pdfCfg:PDFCFG,operators:out}));
  try{localStorage.setItem('aadhaarLastBackup',new Date().toISOString())}catch(_){}}
 $('bk').onclick=doBackup;
@@ -1138,9 +1254,9 @@ $('trb').onclick=()=>{renderTrash();$('trdlg').showModal()};
 $('trx').onclick=$('trcl').onclick=()=>$('trdlg').close();
 $('trlist').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;
  if(b.dataset.tr==='res'){const o=trash.splice(i,1)[0];delete o.deletedAt;data.push(o);persist();saveTrash();renderTrash();render()}
- else if(b.dataset.tr==='del'){if(!confirm('Delete permanently? Attachments will also be removed.'))return;const o=trash.splice(i,1)[0];(o.atts||[]).forEach(a=>attDel(a.key).catch(()=>{}));saveTrash();renderTrash()}};
+ else if(b.dataset.tr==='del'){if(!confirm('Delete permanently? Attachments will also be removed.'))return;const o=trash.splice(i,1)[0];if(o.id){attDel('ph:'+o.id).catch(()=>{});attDel('sg:'+o.id).catch(()=>{})}(o.atts||[]).forEach(a=>attDel(a.key).catch(()=>{}));saveTrash();renderTrash()}};
 $('tremp').onclick=()=>{if(!trash.length||!confirm('Permanently delete ALL items in Trash?'))return;
- trash.forEach(o=>(o.atts||[]).forEach(a=>attDel(a.key).catch(()=>{})));trash=[];saveTrash();renderTrash()};
+ trash.forEach(o=>{if(o.id){attDel('ph:'+o.id).catch(()=>{});attDel('sg:'+o.id).catch(()=>{})}(o.atts||[]).forEach(a=>attDel(a.key).catch(()=>{}))});trash=[];saveTrash();renderTrash()};
 
 function openMap(){
  $('mapdlg').showModal();
@@ -1191,12 +1307,12 @@ function renderDash(){
  const kDup=[...kMap.entries()].filter(([,a])=>a.length>1);
  h+=`<div class="dsec"><h3>Kit Serial Numbers — Duplicate Check</h3>`+(kDup.length?kDup.map(([sn,a])=>`<div class="dwarn">⚠ <b>${esc(sn)}</b> → ${a.map(esc).join(' &nbsp;|&nbsp; ')}</div>`).join(''):'<div class="okc" style="padding:6px 0">✔ No duplicate kit serial numbers found</div>')+`</div>`;
  const pend=data.map((o,i)=>({o,i,m:missArr(o)})).filter(x=>x.m.length);
- h+=`<div class="dsec"><h3>Pending operators (${pend.length})</h3>`+(pend.length?`<table class="pt"><thead><tr><th>#</th><th>Operator</th><th>Pending</th><th>Remind</th></tr></thead><tbody>${pend.map(x=>{const w=waHref(x.o);return`<tr class="pr" data-i="${x.i}"><td>${x.i+1}</td><td><b>${esc(x.o.name)}</b></td><td class="miss">${x.m.join(', ')}</td><td>${w?`<a class="wab" href="${w}" target="_blank">💬</a>`:''}</td></tr>`}).join('')}</tbody></table><div class="hint">Click a row to open and complete it.</div>`:'<div class="okc" style="padding:8px 0">✔ All operators are complete</div>')+`</div>`;
+ h+=`<div class="dsec"><h3>Pending operators (${pend.length})</h3>`+(pend.length?`<table class="pt"><thead><tr><th>#</th><th>Operator</th><th>Pending</th><th class="adm-only">Remind</th></tr></thead><tbody>${pend.map(x=>{const w=waHref(x.o);return`<tr class="pr" data-i="${x.i}"><td>${x.i+1}</td><td><b>${esc(x.o.name)}</b></td><td class="miss">${x.m.join(', ')}</td><td class="adm-only">${w?`<a class="wab" href="${w}" target="_blank">💬</a>`:''}</td></tr>`}).join('')}</tbody></table><div class="hint">Click a row to open and complete it.</div>`:'<div class="okc" style="padding:8px 0">✔ All operators are complete</div>')+`</div>`;
  $('dbody').innerHTML=h}
 $('dbb').onclick=()=>{renderDash();$('ddlg').showModal();$('ddlg').scrollTop=0};
 $('dx').onclick=()=>$('ddlg').close();
 $('dbody').onclick=e=>{if(e.target.closest('a'))return;const r=e.target.closest('tr.pr');if(r){$('ddlg').close();openEd(+r.dataset.i)}};
-function askBackup(){if($('lockscr').classList.contains('on'))return;let t='No backup has been taken on this device yet.';try{const s=localStorage.getItem('aadhaarLastBackup');if(s)t='Last backup: '+new Date(s).toLocaleString('en-IN')}catch(_){}
+function askBackup(){if(ROLE!=='admin'||$('lockscr').classList.contains('on'))return;let t='No backup has been taken on this device yet.';try{const s=localStorage.getItem('aadhaarLastBackup');if(s)t='Last backup: '+new Date(s).toLocaleString('en-IN')}catch(_){}
  $('binfo').textContent=t+'  ('+data.length+' operators)';$('bdlg').showModal()}
 $('bsk').onclick=()=>$('bdlg').close();
 $('bnow').onclick=async()=>{await doBackup();$('bdlg').close()};
@@ -1228,20 +1344,24 @@ function wrapLines(text,maxW,meas){text=String(text||'');if(!text)return[''];con
    line=w}
   out.push(line)}
  return out}
-function computeLayout(o,meas1){const n=FLD.length,rects=[];let y=FY0,pg=0,y2=128;
+function computeLayout(o,meas1){const n=FLD.length,rects=[];let y=FY0,pg=0;
  for(let i=0;i<n;i++){const v=String(o[FLD[i][0]]||'');
-  const place=(g,yy)=>{const w=(g==1||yy>=PHY+PHH)?PWd-30-FX:FW,lines=wrapLines(v,w-10,t=>meas1(t,v));return{pg:g,x:FX,y:yy,w,h:Math.max(FHMIN,lines.length*LH+8),lines}};
-  let r=place(pg,pg?y2:y);if(!pg&&r.y+r.h>FBOT){pg=1;r=place(1,y2)}
-  rects.push(r);if(pg)y2=r.y+r.h+GAP;else y=r.y+r.h+GAP}
- const m=rects.filter(r=>r.pg==1).length,ky=m?y2+30:134;
- return{rects,m,ky,kr:Math.max(14,Math.min(28,(702-ky)/DEVICES.length)),sign1:!m&&y+8+60<=808,ys1:y+8}}
-const kitRect=(LY,k,j)=>({pg:1,x:K2.c[2+j][0],y:LY.ky+K2.h+k*LY.kr+1,w:K2.c[2+j][1],h:LY.kr-2});
+  const place=(g,yy)=>{const w=(g>0||yy>=PHY+PHH)?PWd-30-FX:FW,lines=wrapLines(v,w-10,t=>meas1(t,v));return{pg:g,x:FX,y:yy,w,h:Math.max(FHMIN,lines.length*LH+8),lines}};
+  let r=place(pg,y);if(r.y+r.h>FBOT){pg++;y=128;r=place(pg,y)}
+  rects.push(r);y=r.y+r.h+GAP}
+ const needKit=K2.h+DEVICES.length*16+95;
+ let kitPg=pg,ky=y+26;
+ if(ky+needKit>795){kitPg=pg+1;ky=124}
+ const kr=Math.max(15,Math.min(26,Math.floor((795-ky-K2.h-95)/DEVICES.length)));
+ const signY=ky+K2.h+DEVICES.length*kr+(kr<20?12:18);
+ return{rects,totalPgs:kitPg+1,kitPg,ky,kr,signY}}
+const kitRect=(LY,k,j)=>({pg:LY.kitPg,x:K2.c[2+j][0],y:LY.ky+K2.h+k*LY.kr+1,w:K2.c[2+j][1],h:LY.kr-2});
 async function drawPage(o,mode,pg,LY){
  const cv=document.createElement('canvas');cv.width=Math.round(PWd*S);cv.height=Math.round(PHt*S);
  const c=cv.getContext('2d');c.scale(S,S);c.fillStyle='#fff';c.fillRect(0,0,PWd,PHt);c.fillStyle='#000';c.strokeStyle='#444';c.lineWidth=.8;
  c.textBaseline='alphabetic';c.textAlign='center';
- c.font=`${pg==1?18:15}px ${FONT}`;c.fillText(PDFCFG.title,PWd/2,44);
- c.font=`${pg==1?12:11}px ${FONT}`;c.fillText(PDFCFG.sub,PWd/2,62);
+ c.font=`${pg==0?18:15}px ${FONT}`;c.fillText(PDFCFG.title,PWd/2,44);
+ c.font=`${pg==0?12:11}px ${FONT}`;c.fillText(PDFCFG.sub,PWd/2,62);
  c.textAlign='left';
  const signBox=async sy=>{c.fillStyle='#000';c.font=`13px ${FONT}`;c.fillText('Operator Signature with Date:',LX,sy+14);c.strokeRect(PWd-30-190,sy,190,56);
   const sg=await loadSrc(o.sign);if(sg){const bw=178,bh=46,r=Math.min(bw/sg.width,bh/sg.height),w=sg.width*r,h=sg.height*r;c.drawImage(sg,PWd-30-190+(190-w)/2,sy+(56-h)/2,w,h)}
@@ -1251,36 +1371,37 @@ async function drawPage(o,mode,pg,LY){
   c.strokeRect(r.x,r.y,r.w,r.h);
   if(mode=='flat'||!latin(o[k])){c.fillStyle='#000';c.font=`${FS}px ${FONT}`;const st=r.y+(r.h-r.lines.length*LH)/2;
    r.lines.forEach((t,j)=>c.fillText(t,r.x+5,st+j*LH+LH/2+FS*.36))}};
- if(pg==1){
+ if(pg==0){
   c.font=`14px ${FONT}`;
   wrap(c,PDFCFG.cert,LX,92,PWd-60,18);
   c.font=`14px ${FONT}`;c.fillText("Receiver's Details:",LX,PHY-12);
   c.strokeRect(PHX,PHY,PHW,PHH);
   const im=await loadSrc(o.photo);
   if(im)c.drawImage(im,PHX,PHY,PHW,PHH);else{c.fillStyle='#777';c.font=`10px ${FONT}`;c.textAlign='center';c.fillText('Passport Size Photo',PHX+PHW/2,PHY+PHH/2-2);c.fillText('35 x 45 mm',PHX+PHW/2,PHY+PHH/2+12);c.textAlign='left'}
-  LY.rects.forEach((r,i)=>{if(!r.pg)drawField(i)});
-  if(LY.sign1)await signBox(LY.ys1);
+  LY.rects.forEach((r,i)=>{if(r.pg===0)drawField(i)});
  }else{
-  c.fillStyle='#000';fitText(c,'Receiver: '+(o.name||''),LX,92,PWd-60,14,false);
-  if(LY.m){c.font=`14px ${FONT}`;c.fillText("Receiver's Details (continued):",LX,116);LY.rects.forEach((r,i)=>{if(r.pg)drawField(i)})}
-  c.fillStyle='#000';c.font=`14px ${FONT}`;c.fillText('Kit Details (Model / Serial No.)',LX,LY.ky-14);
+  c.fillStyle='#000';fitText(c,'Receiver: '+(o.name||''),LX,90,PWd-60,14,false);
+  if(LY.rects.some(r=>r.pg===pg)){c.font=`14px ${FONT}`;c.fillText("Receiver's Details (continued):",LX,114);LY.rects.forEach((r,i)=>{if(r.pg===pg)drawField(i)})}
+ }
+ if(pg===LY.kitPg){
+  c.fillStyle='#000';c.font=`14px ${FONT}`;c.fillText('Kit Details (Model / Serial No.)',LX,LY.ky-12);
   c.fillStyle='#e8eef5';c.fillRect(30,LY.ky,535,K2.h);c.fillStyle='#000';c.strokeRect(30,LY.ky,535,K2.h);
   ['Sr','Device','Model','Serial No.'].forEach((t,i)=>{c.font=`11px ${FONT}`;c.fillText(t,K2.c[i][0]+5,LY.ky+16)});
   const kf=Math.min(11,LY.kr-4);
   DEVICES.forEach((d,k)=>{const y=LY.ky+K2.h+k*LY.kr,by=y+LY.kr/2+kf*.36;K2.c.forEach(([x,w])=>c.strokeRect(x,y,w,LY.kr));
    c.font=`${kf}px ${FONT}`;c.fillStyle='#000';c.fillText(String(k+1),K2.c[0][0]+6,by);fitText(c,d,K2.c[1][0]+5,by,K2.c[1][1]-10,kf,false);
    [0,1].forEach(j=>{const v=o.kit[k]?.[j]||'';if(mode=='flat'||!latin(v))fitText(c,v,K2.c[2+j][0]+5,by,K2.c[2+j][1]-10,kf,false)})});
-  await signBox(LY.ky+K2.h+DEVICES.length*LY.kr+(LY.kr<20?12:22));
+  await signBox(LY.signY);
  }
- c.font=`8px ${FONT}`;c.fillStyle='#777';c.fillText('Generated: '+new Date().toLocaleDateString('en-IN'),LX,PHt-24);
- c.textAlign='right';c.fillText('Page '+pg+' of 2',PWd-30,PHt-24);
+ c.font=`8px ${FONT}`;c.fillStyle='#777';c.fillText('Generated: '+new Date().toLocaleDateString('en-IN'),LX,PHt-20);
+ c.textAlign='right';c.fillText('Page '+(pg+1)+' of '+LY.totalPgs,PWd-30,PHt-20);
  return cv}
 async function addPage(doc,o,idx,editable){
  let fR=null;if(editable){fR=await doc.embedFont(PDFLib.StandardFonts.Helvetica)}
  const sc=document.createElement('canvas').getContext('2d');sc.font=`${FS}px ${FONT}`;
  const LY=computeLayout(o,(t,v)=>editable&&latin(v)?fR.widthOfTextAtSize(t,FS):sc.measureText(t).width);
  const pgs=[];
- for(const n of [1,2]){const page=doc.addPage([PWd,PHt]);const cv=await drawPage(o,editable?'form':'flat',n,LY);
+ for(let n=0;n<LY.totalPgs;n++){const page=doc.addPage([PWd,PHt]);const cv=await drawPage(o,editable?'form':'flat',n,LY);
   const img=await doc.embedJpg(cv.toDataURL('image/jpeg',.88));page.drawImage(img,{x:0,y:0,width:PWd,height:PHt});pgs.push(page)}
  if(!editable)return;
  const form=doc.getForm(),rgb=PDFLib.rgb;
@@ -1303,6 +1424,7 @@ async function addAttachment(doc,blob){
  const W=land?PHt:PWd,H=land?PWd:PHt,pg=doc.addPage([W,H]),m=30,r=Math.min((W-2*m)/img.width,(H-2*m)/img.height);
  pg.drawImage(img,{x:(W-img.width*r)/2,y:(H-img.height*r)/2,width:img.width*r,height:img.height*r})}
 async function makePdf(items,editable,fname){
+ if(ROLE!=='admin')return alert('Admin access required.');
  if(typeof PDFLib=='undefined'){alert('PDF library failed to load. Please check internet connection.');return}
  calcLayout();
  const busy=document.body.style.cursor;document.body.style.cursor='wait';
@@ -1321,6 +1443,7 @@ function pdfOpName(o,idx,editable,used){
  return fname;
 }
 async function makeBulkPdfZip(editable,list){
+ if(ROLE!=='admin')return alert('Admin access required.');
  if(typeof PDFLib=='undefined'){alert('PDF library failed to load. Please check internet connection.');return}
  const src=list||data;
  if(!src.length){alert('No operators found');return}
@@ -1331,7 +1454,7 @@ async function makeBulkPdfZip(editable,list){
  try{
   const files=[],used=new Set(),bad=[];
   for(let i=0;i<src.length;i++){
-   const o=src[i];
+   const o=src[i];await ensureMedia(o);
    zbtn.textContent=`⏳ PDF ${i+1}/${src.length}…`;
    $('ms').textContent=`📦 Generating PDF ${i+1} of ${src.length}: ${o.name||'Operator'}…`;
    if(i%2===0)await new Promise(r=>setTimeout(r,0));
@@ -1356,6 +1479,7 @@ async function makeBulkPdfZip(editable,list){
  finally{zbtn.disabled=false;obtn.disabled=false;zbtn.textContent=oldTxt;document.body.style.cursor=busy;setMS()}
 }
 async function makeIdCard(o){
+ if(ROLE!=='admin')return alert('Admin access required.');
  if(typeof PDFLib=='undefined')return alert('PDF library failed to load.');
  const cv=document.createElement('canvas');cv.width=Math.round(PWd*S);cv.height=Math.round(PHt*S);
  const c=cv.getContext('2d');c.scale(S,S);c.fillStyle='#fff';c.fillRect(0,0,PWd,PHt);
@@ -1386,53 +1510,105 @@ async function makeIdCard(o){
  pg.drawImage(im,{x:0,y:0,width:PWd,height:PHt});saveBytes(safe(o.name)+'_ID_Card.pdf',await doc.save());
 }
 async function makeAllotmentLetter(o){
+ if(ROLE!=='admin')return alert('Admin access required.');
  if(typeof PDFLib=='undefined')return alert('PDF library failed to load.');
- const cv=document.createElement('canvas');cv.width=Math.round(PWd*S);cv.height=Math.round(PHt*S);
- const c=cv.getContext('2d');c.scale(S,S);c.fillStyle='#fff';c.fillRect(0,0,PWd,PHt);c.fillStyle='#000';c.strokeStyle='#444';c.lineWidth=.8;
- c.textAlign='center';c.font=`bold 16px ${FONT}`;c.fillText(PDFCFG.sub.toUpperCase(),PWd/2,44);
- c.font=`bold 13px ${FONT}`;c.fillText('AADHAAR KIT ALLOTMENT & AUTHORIZATION LETTER',PWd/2,66);
- c.beginPath();c.moveTo(30,76);c.lineTo(PWd-30,76);c.stroke();
- c.textAlign='left';c.font=`10.5px ${FONT}`;
- c.fillText('Ref / Operator ID: '+(o.opid||'—')+'   |   Station ID: '+(o.stid||'—'),30,96);
- c.textAlign='right';c.fillText('Date: '+new Date().toLocaleDateString('en-IN'),PWd-30,96);c.textAlign='left';
- c.strokeRect(PWd-130,110,96,120);const ph=await loadSrc(o.photo);if(ph)c.drawImage(ph,PWd-130,110,96,120);
- drawQr(c,`OP:${o.name}|ID:${o.opid}|STN:${o.stid}|LOC:${o.kloc}`,PWd-130,238,88);
- let y=120;
- [['Operator Name',o.name],['Operator ID',o.opid],['Station / Machine',`${o.stid||'—'} / ${o.mcid||'—'}`],['Block / Tehsil',`${o.block||'—'} / ${o.tehsil||'—'}`],['Aadhaar Kendra',o.kloc],['GPS (Lat, Long)',`${o.lat||'—'}, ${o.long||'—'}`],['NSEIT Cert / Valid',`${o.nsit||'—'} (${o.nsvalid||'—'})`],['Mobile / Email',`${o.mobile||'—'} / ${o.email||'—'}`]].forEach(([k,v])=>{
-  c.font=`bold 10.5px ${FONT}`;c.fillText(k+':',30,y);c.font=`10.5px ${FONT}`;fitText(c,String(v||'—'),155,y,280,10.5,false);y+=18});
- y=Math.max(y+10,336);c.font=`10.5px ${FONT}`;y=wrap(c,PDFCFG.cert,30,y,PWd-60,15)+18;
- c.font=`bold 11px ${FONT}`;c.fillText('Allotted Aadhaar Kit Hardware Details:',30,y);y+=8;
+ const pages=[];let cv,c,y=0;
+ const newPg=cont=>{
+  cv=document.createElement('canvas');cv.width=Math.round(PWd*S);cv.height=Math.round(PHt*S);
+  c=cv.getContext('2d');c.scale(S,S);c.fillStyle='#fff';c.fillRect(0,0,PWd,PHt);c.fillStyle='#000';c.strokeStyle='#444';c.lineWidth=.8;
+  c.textBaseline='alphabetic';c.textAlign='center';
+  c.font=`bold 15px ${FONT}`;c.fillText(PDFCFG.sub.toUpperCase(),PWd/2,40);
+  c.font=`bold 12.5px ${FONT}`;c.fillText(cont?'AADHAAR KIT ALLOTMENT & AUTHORIZATION LETTER (CONTD.)':'AADHAAR KIT ALLOTMENT & AUTHORIZATION LETTER',PWd/2,60);
+  c.beginPath();c.moveTo(30,70);c.lineTo(PWd-30,70);c.stroke();
+  c.textAlign='left';c.font=`10px ${FONT}`;
+  if(!cont){
+   c.fillText('Ref / Operator ID: '+(o.opid||'—')+'   |   Station ID: '+(o.stid||'—'),30,88);
+   c.textAlign='right';c.fillText('Date: '+new Date().toLocaleDateString('en-IN'),PWd-30,88);c.textAlign='left';
+  }else{
+   c.fillText('Operator: '+(o.name||'—')+'   |   Operator ID: '+(o.opid||'—'),30,88);
+  }
+  y=102;pages.push(cv);
+ };
+ newPg(false);
+ c.strokeRect(469,102,96,120);const ph=await loadSrc(o.photo);
+ if(ph)c.drawImage(ph,469,102,96,120);else{c.fillStyle='#777';c.font=`9px ${FONT}`;c.textAlign='center';c.fillText('Photo',517,164);c.textAlign='left'}
+ drawQr(c,`OP:${o.name||''}|ID:${o.opid||''}|STN:${o.stid||''}|LOC:${o.kloc||''}|GPS:${o.lat||''},${o.long||''}`,473,230,88);
+ const fRows=[];
+ for(let i=0;i<SCH.length;){
+  if(SCH[i].w){fRows.push([SCH[i]]);i++}
+  else{const p=[SCH[i]];if(i+1<SCH.length&&!SCH[i+1].w){p.push(SCH[i+1]);i+=2}else i++;fRows.push(p)}
+ }
+ const prepRow=(row,tw)=>{
+  const gap=row.length>1?6:0,cw=(tw-gap)/row.length;c.font=`8.5px ${FONT}`;
+  const cells=row.map((f,ci)=>{const lbl=UP(f.pl||f.l),val=String(o[f.k]??'').trim()||'—',lines=wrapLines(val,cw-10,t=>c.measureText(t).width);
+   return{x:30+ci*(cw+gap),w:cw,lbl,lines,h:Math.max(25,14+lines.length*10.5+3)}});
+  return{cells,rh:Math.max(...cells.map(x=>x.h))};
+ };
+ for(const row of fRows){
+  let tw=(pages.length===1&&y<324)?430:535,pr=prepRow(row,tw);
+  if(y+pr.rh>785){newPg(true);pr=prepRow(row,535)}
+  pr.cells.forEach(cl=>{
+   c.fillStyle='#f4f7fb';c.fillRect(cl.x,y,cl.w,12);c.strokeStyle='#b8c4d4';c.strokeRect(cl.x,y,cl.w,pr.rh);
+   c.fillStyle='#1f4e78';fitText(c,cl.lbl,cl.x+4,y+9.5,cl.w-8,7.5,true);
+   c.fillStyle='#000';c.font=`8.5px ${FONT}`;cl.lines.forEach((ln,j)=>c.fillText(ln,cl.x+4,y+21+j*10.5));
+  });
+  c.strokeStyle='#444';y+=pr.rh+3;
+ }
+ c.font=`10px ${FONT}`;
+ const certLines=wrapLines(PDFCFG.cert,PWd-60,t=>c.measureText(t).width);
+ if(y+certLines.length*14+24>785)newPg(true);
+ y+=8;c.fillStyle='#000';c.font=`10px ${FONT}`;
+ certLines.forEach(ln=>{c.fillText(ln,30,y+10);y+=14});
+ y+=8;
+ if(y+108+DEVICES.length*15>785)newPg(true);
+ c.fillStyle='#1f4e78';c.font=`bold 11px ${FONT}`;c.fillText('Allotted Aadhaar Kit Hardware Details:',30,y+10);y+=16;
  c.fillStyle='#e8eef5';c.fillRect(30,y,PWd-60,20);c.fillStyle='#000';c.strokeRect(30,y,PWd-60,20);
  c.font=`bold 9.5px ${FONT}`;c.fillText('Sr',35,y+13);c.fillText('Device',62,y+13);c.fillText('Model',260,y+13);c.fillText('Serial No.',410,y+13);y+=20;
- const rh=Math.min(20,Math.max(13,Math.floor((710-y)/DEVICES.length)));
- DEVICES.forEach((d,k)=>{c.strokeRect(30,y,30,rh);c.strokeRect(60,y,195,rh);c.strokeRect(255,y,150,rh);c.strokeRect(405,y,160,rh);
-  c.font=`8.5px ${FONT}`;c.fillText(String(k+1),36,y+rh/2+3);fitText(c,d,64,y+rh/2+3,186,8.5,false);
+ const rh=Math.min(20,Math.max(15,Math.floor((710-y)/DEVICES.length)));
+ DEVICES.forEach((d,k)=>{
+  if(y+rh>785){newPg(true);c.fillStyle='#e8eef5';c.fillRect(30,y,PWd-60,20);c.fillStyle='#000';c.strokeRect(30,y,PWd-60,20);c.font=`bold 9.5px ${FONT}`;c.fillText('Sr',35,y+13);c.fillText('Device',62,y+13);c.fillText('Model',260,y+13);c.fillText('Serial No.',410,y+13);y+=20}
+  c.strokeRect(30,y,30,rh);c.strokeRect(60,y,195,rh);c.strokeRect(255,y,150,rh);c.strokeRect(405,y,160,rh);
+  c.fillStyle='#000';c.font=`8.5px ${FONT}`;c.fillText(String(k+1),36,y+rh/2+3);fitText(c,d,64,y+rh/2+3,186,8.5,false);
   fitText(c,o.kit?.[k]?.[0]||'',260,y+rh/2+3,140,8.5,false);fitText(c,o.kit?.[k]?.[1]||'',410,y+rh/2+3,150,8.5,false);y+=rh});
- const sy=Math.max(y+18,740);
+ if(o.kitLog&&o.kitLog.length){
+  if(y+30>785)newPg(true);
+  y+=10;c.fillStyle='#1f4e78';c.font=`bold 10px ${FONT}`;c.fillText('Kit Replacement / Repair Log:',30,y+10);y+=16;
+  o.kitLog.forEach(x=>{if(y+14>785)newPg(true);c.fillStyle='#000';fitText(c,`${x.dt} | ${x.dev}: ${x.os||'—'} -> ${x.ns||'—'}${x.note?' ('+x.note+')':''}`,30,y+10,PWd-60,8.5,false);y+=14});
+ }
+ if(y+72>795)newPg(true);
+ const sy=y<=715?725:y+12;
  const sg=await loadSrc(o.sign);if(sg){const r=Math.min(110/sg.width,36/sg.height);c.drawImage(sg,40,sy,sg.width*r,sg.height*r)}
  if(PDFCFG.offSign){const os=await loadSrc(PDFCFG.offSign);if(os){const r=Math.min(110/os.width,36/os.height);c.drawImage(os,PWd-160,sy,os.width*r,os.height*r)}}
- c.font=`bold 10px ${FONT}`;c.fillText('Operator Signature & Date',35,sy+50);
- c.textAlign='right';c.fillText(PDFCFG.offLabel,PWd-35,sy+50);
- const doc=await PDFLib.PDFDocument.create(),pg=doc.addPage([PWd,PHt]),im=await doc.embedJpg(cv.toDataURL('image/jpeg',.92));
- pg.drawImage(im,{x:0,y:0,width:PWd,height:PHt});saveBytes(safe(o.name)+'_Allotment_Letter.pdf',await doc.save());
+ c.fillStyle='#000';c.font=`bold 10px ${FONT}`;c.fillText('Operator Signature & Date',35,sy+50);
+ c.textAlign='right';c.fillText(PDFCFG.offLabel,PWd-35,sy+50);c.textAlign='left';
+ const doc=await PDFLib.PDFDocument.create();
+ for(let i=0;i<pages.length;i++){
+  const fc=pages[i].getContext('2d');fc.save();fc.scale(S,S);fc.font=`8px ${FONT}`;fc.fillStyle='#777';
+  fc.fillText('Generated: '+new Date().toLocaleDateString('en-IN'),30,PHt-18);
+  fc.textAlign='right';fc.fillText('Page '+(i+1)+' of '+pages.length,PWd-30,PHt-18);fc.restore();
+  const pg=doc.addPage([PWd,PHt]),im=await doc.embedJpg(pages[i].toDataURL('image/jpeg',.9));
+  pg.drawImage(im,{x:0,y:0,width:PWd,height:PHt});
+ }
+ saveBytes(safe(o.name)+'_Allotment_Letter.pdf',await doc.save());
 }
 
 const curOp=()=>collect({});
-const allItems=async()=>{const r=[];for(const o of data)r.push({o,blobs:await atBlobs(o.atts)});return r};
-$('pe').onclick=async()=>{if(!$('name').value.trim())return alert('Please enter the OPERATOR NAME first');const o=curOp();makePdf([{o,blobs:await atBlobs(atl)}],true,safe(o.name)+'_Editable.pdf')};
-$('pn').onclick=async()=>{if(!$('name').value.trim())return alert('Please enter the OPERATOR NAME first');const o=curOp();makePdf([{o,blobs:await atBlobs(atl)}],false,safe(o.name)+'_NonEditable.pdf')};
-$('idc').onclick=()=>{if(!$('name').value.trim())return alert('Please enter the OPERATOR NAME first');makeIdCard(curOp())};
-$('alt').onclick=()=>{if(!$('name').value.trim())return alert('Please enter the OPERATOR NAME first');makeAllotmentLetter(curOp())};
-$('ae').onclick=async()=>makePdf(await allItems(),true,'All_Operators_Editable.pdf');
-$('an').onclick=async()=>makePdf(await allItems(),false,'All_Operators_NonEditable.pdf');
+const allItems=async()=>{const r=[];for(const o of data){await ensureMedia(o);r.push({o,blobs:await atBlobs(o.atts)})}return r};
+$('pe').onclick=async()=>{if(ROLE!=='admin')return alert('Admin access required.');if(!$('name').value.trim())return alert('Please enter the OPERATOR NAME first');const o=curOp();makePdf([{o,blobs:await atBlobs(atl)}],true,safe(o.name)+'_Editable.pdf')};
+$('pn').onclick=async()=>{if(ROLE!=='admin')return alert('Admin access required.');if(!$('name').value.trim())return alert('Please enter the OPERATOR NAME first');const o=curOp();makePdf([{o,blobs:await atBlobs(atl)}],false,safe(o.name)+'_NonEditable.pdf')};
+$('idc').onclick=()=>{if(ROLE!=='admin')return alert('Admin access required.');if(!$('name').value.trim())return alert('Please enter the OPERATOR NAME first');makeIdCard(curOp())};
+$('alt').onclick=()=>{if(ROLE!=='admin')return alert('Admin access required.');if(!$('name').value.trim())return alert('Please enter the OPERATOR NAME first');makeAllotmentLetter(curOp())};
+$('ae').onclick=async()=>{if(ROLE!=='admin')return alert('Admin access required.');makePdf(await allItems(),true,'All_Operators_Editable.pdf')};
+$('an').onclick=async()=>{if(ROLE!=='admin')return alert('Admin access required.');makePdf(await allItems(),false,'All_Operators_NonEditable.pdf')};
 $('ze').onclick=()=>makeBulkPdfZip(true);
 $('zn').onclick=()=>makeBulkPdfZip(false);
 
-$('pdfcfgb').onclick=()=>{$('pc_t').value=PDFCFG.title;$('pc_s').value=PDFCFG.sub;$('pc_c').value=PDFCFG.cert;$('pc_ol').value=PDFCFG.offLabel;
+$('pdfcfgb').onclick=()=>{if(ROLE!=='admin')return alert('Admin access required.');$('pc_t').value=PDFCFG.title;$('pc_s').value=PDFCFG.sub;$('pc_c').value=PDFCFG.cert;$('pc_ol').value=PDFCFG.offLabel;
  $('pc_osv').textContent=PDFCFG.offSign?'Officer signature/seal loaded ✔':'No signature image uploaded';$('pdfcfgdlg').showModal()};
 $('pc_osf').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
- try{const im=await loadImg(f),[w0,h0]=dims(im),k=Math.min(1,400/w0),c=document.createElement('canvas');c.width=Math.round(w0*k);c.height=Math.round(h0*k);
-  c.getContext('2d').drawImage(im,0,0,c.width,c.height);PDFCFG.offSign=c.toDataURL('image/png');$('pc_osv').textContent='Officer signature/seal loaded ✔'}
+ try{const im=await loadImg(f),cl=cleanSignImg(im,false);
+  if(cl){PDFCFG.offSign=cl}else{const[w0,h0]=dims(im),k=Math.min(1,350/w0),c=document.createElement('canvas');c.width=Math.round(w0*k);c.height=Math.round(h0*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);PDFCFG.offSign=c.toDataURL('image/png')}
+  $('pc_osv').textContent='Officer signature/seal loaded ✔'}
  catch(_){alert('Could not load image.')}};
 $('pcrst').onclick=()=>{if(!confirm('Reset PDF Template to default?'))return;PDFCFG={...DEF_PDFCFG};savePdfCfg();$('pdfcfgdlg').close()};
 $('pccx').onclick=()=>$('pdfcfgdlg').close();
@@ -1450,14 +1626,52 @@ $('pinsv').onclick=async()=>{const p1=$('pin1').value.trim(),p2=$('pin2').value.
  localStorage.setItem(PINKEY,await hashPin(p1));chkPinUI();$('pindlg').close();alert('PIN saved!')};
 $('pinrm').onclick=()=>{if(!confirm('Remove PIN Lock?'))return;localStorage.removeItem(PINKEY);chkPinUI();$('pindlg').close()};
 $('pinlk').onclick=()=>{$('pindlg').close();initPin()};
-async function tryUnlock(){const h=await hashPin($('pinin').value.trim());if(h===localStorage.getItem(PINKEY)){$('lockscr').classList.remove('on');askBackup()}else{$('pinerr').textContent='Incorrect PIN';$('pinin').select()}}
+async function tryUnlock(){const h=await hashPin($('pinin').value.trim());if(h===localStorage.getItem(PINKEY)){$('lockscr').classList.remove('on')}else{$('pinerr').textContent='Incorrect PIN';$('pinin').select()}}
 $('pinbtn').onclick=tryUnlock;$('pinin').onkeydown=e=>{if(e.key==='Enter')tryUnlock()};
+
+let backupAsked=false;
+async function getAdminHash(){return localStorage.getItem(APASSKEY)||await hashPin('123456')}
+function setRole(r){
+ ROLE=(r==='admin'?'admin':'operator');
+ document.body.classList.toggle('op-role',ROLE!=='admin');
+ $('roleOpB').classList.toggle('roleact',ROLE==='operator');
+ $('roleAdmB').classList.toggle('roleact',ROLE==='admin');
+ $('roleovr').classList.remove('on');
+ if(ROLE!=='admin'&&$('pdfcfgdlg').open)$('pdfcfgdlg').close();
+ if(ROLE!=='admin'&&$('apassdlg').open)$('apassdlg').close();
+ render();
+ if(ROLE==='admin'&&!backupAsked){backupAsked=true;askBackup()}
+}
+function promptAdminRole(){$('apassIn').value='';$('apassErr').textContent='';$('admlogdlg').showModal();setTimeout(()=>$('apassIn').focus(),60)}
+$('pickOp').onclick=()=>setRole('operator');
+$('roleOpB').onclick=()=>setRole('operator');
+$('pickAdm').onclick=promptAdminRole;
+$('roleAdmB').onclick=()=>{if(ROLE==='admin')return;promptAdminRole()};
+$('apassCx').onclick=$('apassX').onclick=()=>$('admlogdlg').close();
+async function tryAdminLogin(){
+ const p=$('apassIn').value.trim();
+ if(!/^\d{6}$/.test(p)){$('apassErr').textContent='Please enter a 6-digit numeric passcode.';$('apassIn').focus();return}
+ if(await hashPin(p)===await getAdminHash()){$('admlogdlg').close();setRole('admin')}
+ else{$('apassErr').textContent='Incorrect 6-digit passcode!';$('apassIn').select()}
+}
+$('apassOk').onclick=tryAdminLogin;
+$('apassIn').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();tryAdminLogin()}};
+$('admpassb').onclick=()=>{if(ROLE!=='admin')return alert('Admin access required.');$('apOld').value='';$('apNew1').value='';$('apNew2').value='';$('apassdlg').showModal()};
+$('apCx').onclick=()=>$('apassdlg').close();
+$('apSv').onclick=async()=>{
+ if(ROLE!=='admin')return;
+ const oldP=$('apOld').value.trim(),n1=$('apNew1').value.trim(),n2=$('apNew2').value.trim();
+ if(await hashPin(oldP)!==await getAdminHash())return alert('Current passcode is incorrect.');
+ if(!/^\d{6}$/.test(n1))return alert('New Admin Passcode must be exactly 6 digits.');
+ if(n1!==n2)return alert('New passcodes do not match.');
+ localStorage.setItem(APASSKEY,await hashPin(n1));$('apassdlg').close();alert('Admin 6-digit passcode updated successfully!');
+};
 
 async function updateMeter(){
  let ls=0;try{for(const k of Object.keys(localStorage))ls+=(k.length+localStorage.getItem(k).length)*2}catch(_){}
  const kb=Math.round(ls/1024),pct=Math.min(100,Math.round((ls/(5*1024*1024))*100));
- let txt=`📊 Storage: ${kb} KB / 5 MB (${pct}%)`;
- if(navigator.storage&&navigator.storage.estimate){try{const e=await navigator.storage.estimate();if(e.usage)txt+=` · Attachments+Cache: ${(e.usage/1048576).toFixed(1)} MB`}catch(_){}}
+ let txt=`📊 Text Storage: ${kb} KB / 5 MB (${pct}%)`;
+ if(navigator.storage&&navigator.storage.estimate){try{const e=await navigator.storage.estimate();if(e.usage)txt+=` · Media+Docs (IDB): ${(e.usage/1048576).toFixed(1)} MB`}catch(_){}}
  if($('stmeter'))$('stmeter').textContent=txt;
 }
 
@@ -1465,6 +1679,7 @@ $('syncb').onclick=()=>{try{const s=JSON.parse(localStorage.getItem(SYKEY)||'{}'
 $('sycx').onclick=()=>$('syncdlg').close();
 $('sypush').onclick=async()=>{const url=$('syurl').value.trim(),key=$('sykey').value.trim();if(!url)return alert('Enter Web App URL');
  try{localStorage.setItem(SYKEY,JSON.stringify({url,key,last:new Date().toISOString()}));$('syst').textContent='Uploading…';
+  for(const o of data)await ensureMedia(o);
   const r=await fetch(url,{method:'POST',body:JSON.stringify({key,payload:{fields:SCH,devices:DEVICES,attTypes:ATYPES,pdfCfg:PDFCFG,operators:data}})});
   const j=await r.json();if(!j.ok)throw new Error(j.err||'Upload failed');$('syst').textContent='✔ Pushed to Cloud at '+fmtDT(new Date().toISOString())}
  catch(e){$('syst').textContent='⚠ Sync error: '+(e.message||e)}};
@@ -1494,21 +1709,21 @@ function applyExcel(){const k='aadhaarImp_inent';let done=0;try{done=localStorag
   if(!o){o={id:uid(),photo:'',kit:DEVICES.map(()=>['',''])};data.push(o)}
   used.add(o);Object.entries(v).forEach(([f,val])=>{if(hasF(f))o[f]=val})});
  SCH.forEach(f=>{if(f.t!='sel'||!f.o)return;data.forEach(o=>{const v=o[f.k];if(v&&!f.o.some(x=>UP(x)===UP(v)))f.o.push(v)})});saveSchema();
- try{localStorage.setItem(KEY,JSON.stringify(data));localStorage.setItem(k,'1')}catch(e){alert('Excel data could not be saved (storage may be full). Please take a backup.')}}
+ persist();try{localStorage.setItem(k,'1')}catch(_){}}
 function applyRenames(){const k='aadhaarImp_rename4';try{if(localStorage.getItem(k))return}catch(_){}
  [['BALKRISH','ROHIT KUMAR SAKAT'],['HEMLAL','TANKESHVAR PATEL'],['ANKUSH','POOJA KESHARWANI'],['ROHIT RAJAK','ROHIT NIRMALKAR']].forEach(([a,b])=>{
   const by=n=>data.find(d=>UP(d.name).trim()===n),t=by(a);if(!t)return;const dup=by(b),x=XL.find(x=>x.v.name===b);
   Object.entries(x.v).forEach(([f,val])=>{if(hasF(f))t[f]=val});
   if(dup&&!dup.photo&&!dup.sign&&!(dup.atts||[]).length&&!(dup.kit||[]).some(r=>r[0]||r[1])){Object.keys(dup).forEach(f=>{if(!t[f]&&f!='id')t[f]=dup[f]});data.splice(data.indexOf(dup),1)}});
- try{localStorage.setItem(KEY,JSON.stringify(data));localStorage.setItem(k,'1')}catch(e){alert('Could not save (storage may be full). Please take a backup.')}}
+ persist();try{localStorage.setItem(k,'1')}catch(_){}}
 const NSX=[["2084_S_KWDMATEPA","PANCH RAM","","NS835926","26-10-2027"],["2084_S_KWDKAILSA","KAILASH KUMAR SAHU","","NS756563","16-05-2026"],["2084_S_KWDSAHPAR","PARMANAND SAHU","","NS823039","23-08-2027"],["2084_S_Rohitkuma","ROHIT KUMAR SAKAT","","NS821023","22-07-2027"],["2084_S_Jitenpali","JITENDRA PALI","","NS870134","31-01-2028"],["2084_S_Uttamkkwd","UTTAM KUMAR BHATT","","NS841533","19-11-2027"],["Rohk_GovKbdm","ROHIT KUMAR JAISWAL","","NS912642","31-03-2029"],["2084_S_Ashoksi","ASHOK KUMAR SINGROUL","","NS766864","22-07-2026"],["2084_S_moradhwaj","MORADHWAJ SAHU","","NS784759","19-11-2026"],["Birek_GovKbdm","BIRENDRA KUMAR SAHU","","NS760905","13-06-2026"],["2084_S_KWDBASKGU","BASANT KUMAR GUPTA","","NS824209","26-08-2027"],["2084_S_KWDKMRODM","KAMOD KUMAR","","NS833212","16-10-2027"],["2084_S_Gopichkwd","GOPICHAND PATEL","","NS833241","15-10-2027"],["2084_S_Tiwanpate","TIWAN PATEL","","NS813727","17-04-2027"],["2084_S_KWDPAHTIM","MITHLESH PATLE","","NS833371","15-10-2027"],["2084_S_Bhikhakwd","BHIKHAM YADAV","","NS833344","15-10-2027"],["2084_S_KWDBHUSAU","BHUPENDRA SAHU","","NS841902","19-11-2027"],["2084_S_KWDUHAHUB","BHUVAN SAHU","","NS701753","27-07-2025"],["2084_S_KWDKUMMAN","MANOJ KUMAR","","NS114539","12-04-2019"],["Lokj_GovKbdm","LOKNATH JAIWAL","LOKNAATH","NS757641","23-05-2026"],["2084_S_hemantsah","HEMANT SAHU","HEMANT","NS930488","25-05-2029"],["Pekls_GovKbdm","PEKHAN LAL SAHU","PEKHAN","NS786213","25-11-2026"],["2084_S_KWDJAKMOH","MOHAMMAD JAKIR","","NS857180","29-12-2027"],["Chhbp_GovKbdm","CHHABILAL PATEL","","NS822437","07-08-2027"],["2084_S_mukeshkam","MUKESH KUMAR BAGHEL","","NS817421","29-05-2027"],["Pramdk_GovKbdm","PRAMOD KHARE","","NS766731","24-07-2026"],["2084_S_KWDHAVINU","VISHNU SAHU","","NS855682","26-12-2027"],["2084_S_KWDRAVIGO","GOVIND RAM","","NS871689","08-02-2028"],["2084_S_Sureshkc","SURESH KUMAR CHANDESHWAR","","NS763848","29-06-2026"],["2084_S_Samimkhan","SAMIMUDDIN KHAN","","NS915724","31-03-2029"],["2084_S_KWDJAPOOS","POOJA","","NS856692","28-12-2027"],["2084_S_KWDPOOJKE","POOJA KESHARWANI","","NS839287","12-11-2027"],["2084_S_KWDTANKPT","TANKESHVAR PATEL","","NS917156","03-02-2029"],["2084_S_Laxmikant","LAXMI KANT NIRMALKAR","","NS820756","17-07-2027"],["Ragss_GovKbdm","RAGHAVENDRA SINGH SONI","","NS912597","31-03-2029"],["2084_S_Dusaheskw","DURGESH KUMAR SAHU","","NS755768","09-05-2026"],["2084_S_MALKANTNA","KAMAL KANT NAVIK","","NS918995","18-02-2029"],["2084_S_laxmanpat","LAXMAN PATEL","","NS842926","24-11-2027"],["Narp_GovKbdm","NAROTTAM PATEL","","NS760787","13-06-2026"],["2084_S_Rohitknir","ROHIT NIRMALKAR","","NS766204","19-07-2026"],["2084_S_KWDKRDPAE","DEEPAK KUMAR","","NS817711","31-05-2027"],["2084_S_Ramnarkwd","RAMNARAYAN SAHU","","NS873839","18-02-2028"],["2084_S_KWDNISGUJ","JUGESH KUMAR NISHAD","","NS869204","29-01-2028"],["Vindk_GovKbdm","VINOD KUMAR GUPTA","","NS912631","26-12-2028"]];
 function applyNseit(){const k='aadhaarImp_nseit';
- if(!hasF('nsvalid')&&!DELK.includes('nsvalid')){const i=SCH.findIndex(f=>f.k=='nsit');SCH.splice(i<0?SCH.length:i+1,0,{k:'nsvalid',l:'CERTIFICATE VALIDITY',t:'text'});saveSchema()}
+ if(!hasF('nsvalid')&&!DELK.includes('nsvalid')){const i=SCH.findIndex(f=>f.k=='nsit');SCH.splice(i<0?SCH.length:i+1,0,{k:'nsvalid',l:'NSEIT CERTIFICATE VALIDITY',t:'text'});saveSchema()}
  try{if(localStorage.getItem(k))return}catch(_){}
  NSX.forEach(([id,name,short,no,valid])=>{const by=n=>n&&data.find(d=>UP(d.name).trim()===n);
   const o=data.find(d=>UP(d.opid)===UP(id))||by(name)||by(short);if(!o)return;
   if(hasF('nsit'))o.nsit=no;if(hasF('nsvalid'))o.nsvalid=valid;
   const f=SCH.find(x=>x.k=='nsit');if(f&&f.t=='sel'&&f.o&&!f.o.some(x=>UP(x)===no))f.o.push(no)});
- saveSchema();try{localStorage.setItem(KEY,JSON.stringify(data));localStorage.setItem(k,'1')}catch(e){alert('Could not save (storage may be full). Please take a backup.')}}
-load();loadTrash();saveTrash();const nImp=applyImports();applyExcel();applyRenames();applyNseit();applyValidity();applyScreenshotFields();ensureIds();fixCase();render();setMS();updateMeter();initPin();initPWA();if(nImp)alert(nImp+' new operators were added from Device_Details.xlsx.');askBackup();
+ saveSchema();persist();try{localStorage.setItem(k,'1')}catch(_){}}
+load();loadTrash();saveTrash();const nImp=applyImports();applyExcel();applyRenames();applyNseit();applyValidity();applyScreenshotFields();syncFmtOnce();ensureIds();fixCase();render();setMS();updateMeter();initPin();initPWA();hydrateMedia();$('roleovr').classList.add('on');if(nImp)alert(nImp+' new operators were added from Device_Details.xlsx.');
 </script></body></html>
